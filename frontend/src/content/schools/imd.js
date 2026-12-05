@@ -52,6 +52,6 @@ const imd = {
       "url": "https://imd.widen.net/s/v5vnptdpgj/mba-career-statistics-digital"
     }
   ],
-  "checked": "2026-12-06"
+  "checked": "2026-10-18"
 };
 export default imd;

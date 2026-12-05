@@ -50,6 +50,6 @@ const ieBusinessSchool = {
       "url": "https://docs.ie.edu/career-report/business-school/Careers%20%26%20Employment%20in%20the%20new%20world%20of%20work-%20International%20MBA%202023.pdf"
     }
   ],
-  "checked": "2026-12-06"
+  "checked": "2026-10-18"
 };
 export default ieBusinessSchool;
