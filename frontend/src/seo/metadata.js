@@ -1,7 +1,6 @@
 import { guides } from "../content/guides";
 import { schools, india } from "../content/schools";
 import { indiaHub } from "../content/indiaHub";
-import { monthYear } from "../content/dates";
 import { practice } from "../content/practice";
 import * as defaults from "../content/site";
 const publicPages = {
