@@ -558,6 +558,484 @@ const guides = [
     cta: "Practise for your ISB interview",
     next: "/app/interviews",
   },
+  {
+    slug: "iim-personal-interview-questions",
+    title: "IIM personal interview: the kinds of questions panels ask",
+    description:
+      "The kinds of questions commonly asked in IIM personal interviews, grouped by background, academics, work experience, why MBA and current affairs, with how to prepare each.",
+    updated: "2026-12-05",
+    readingTime: "7 min",
+    summary:
+      "IIMs do not publish interview questions. Most panels still work from the same few areas: your background, your academics, your work, your reasons for an MBA and what you know of the world. Prepare each area with specifics.",
+    sections: [
+      {
+        id: "what-iims-publish",
+        title: "What the IIMs say, and what they do not",
+        paragraphs: [
+          "The questions below are our grouping of commonly asked kinds of questions. They are not past questions, and no IIM has said it asks them. The schools publish how the interview is scored, not what is asked.",
+        ],
+        list: [
+          "IIM Ahmedabad PGP: the 2027-29 policy weights the personal interview at 50% of the final composite. IIMA says panels use objective assessment criteria and candidates are allocated to panels at random. The policy does not state the interview's length or question format.",
+          "IIM Bangalore PGP: the PI carries 40 of the final weights, and each panel member rates the quality of your work experience on a 5-point scale, which scales the experience score.",
+          "IIM Calcutta MBA 2027-29: the PI carries 48 of 100 in the final composite. The policy page does not describe the interview format or length.",
+          "IIM Kozhikode PGP 2026-28: the panel assesses academic effort and disposition, general awareness, attitude, personality, communication and quality of work experience.",
+        ],
+        closing: [
+          "These facts are from each school's admissions policy as recorded on its MockMBA school page. Check the school's current policy before you rely on a number.",
+        ],
+      },
+      {
+        id: "background",
+        title: "1. Background and personality",
+        paragraphs: [
+          "Expect to be asked about your hometown, family, school years, hobbies and what shaped you. The panel is checking that you are specific and honest, and it is finding things to ask next.",
+          "Prepare: for each hobby or interest you list on the form, be able to say one concrete thing about it (a recent match, the last book, a technique). A hobby you cannot talk about for two minutes should come off the form.",
+        ],
+      },
+      {
+        id: "academics",
+        title: "2. Academics",
+        paragraphs: [
+          "Panels often ask about your bachelor's subject, a subject you liked and one you did poorly in. Engineers may get asked fundamentals; commerce graduates basic accounting and economics; arts graduates why they chose the subject and what they would argue in it.",
+          "Prepare: reread your final-year notes for two or three core subjects. Pick a favourite topic and explain it to a friend in plain words without jargon. If a mark dipped in a semester, have a short, true reason ready.",
+        ],
+      },
+      {
+        id: "work-experience",
+        title: "3. Work experience",
+        paragraphs: [
+          "If you have worked, this is usually the longest part. Panels ask what you did day to day, what you decided yourself, what went wrong, and how a number on your résumé was measured. Freshers get asked the same questions about internships, projects and student roles.",
+          "Prepare: for five or six résumé lines, write what happened, why you chose that approach and what you would change. Know the source of every number. Our guides on the story bank and on questions from your résumé go further.",
+        ],
+      },
+      {
+        id: "why-mba",
+        title: "4. Why an MBA, why now, why this IIM",
+        paragraphs: [
+          "Expect: why do you want an MBA, why now, what do you want to do afterwards, and why this institute. Vague answers about leadership and learning get follow-ups that expose them.",
+          "Prepare: a plain-sentence answer for each of the four. Name a skill you lack, a role you want and one real feature of the programme, taken from its official page. Be ready for what you would do if you did not get in.",
+        ],
+      },
+      {
+        id: "current-affairs",
+        title: "5. Current affairs and opinion",
+        paragraphs: [
+          "Panels may ask about a recent economic, business or policy development, or ask your view on something. They are looking for a clear position, a reason and the ability to hear a counter-argument without getting defensive.",
+          "Prepare: pick four or five live topics from the last six months, such as a Union Budget measure, an RBI decision, a major company event or a sector you work in. For each, write the facts in two lines, your view in one line and the strongest objection in one line. Read from a mix of newspapers.",
+        ],
+      },
+      {
+        id: "practise-routine",
+        title: "A practice routine",
+        ordered: true,
+        list: [
+          "Write one line of answer for each of the five areas above.",
+          "Say each answer aloud against a two-minute timer.",
+          "Ask a friend to interrupt with 'why?' twice per answer.",
+          "Record one full mock and listen for filler, long openings and unsupported claims.",
+          "Repeat on MockMBA, where follow-up questions come from your own answers.",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It is independent and not affiliated with any IIM, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/iima", "IIM Ahmedabad interview process"],
+      ["/schools/iimb", "IIM Bangalore interview process"],
+      ["/schools/iimc", "IIM Calcutta interview process"],
+      ["/schools/iimk", "IIM Kozhikode interview process"],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+    ],
+    cta: "Practise an IIM-style interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "wat-topics-2027-practice",
+    title: "WAT for 2027 admissions: how it works and 40 practice topics",
+    description:
+      "How the written ability test is run at IIMs and other schools, a bank of 40 practice WAT topics, and a structure for a 200 to 300 word answer.",
+    updated: "2026-12-05",
+    readingTime: "8 min",
+    summary:
+      "A WAT is a short essay written on the day, usually alongside the interview. Schools publish its weight and sometimes its length, not its topics. Practise with a timer and one repeatable structure.",
+    sections: [
+      {
+        id: "how-wat-runs",
+        title: "How the WAT is run",
+        paragraphs: [
+          "Names vary: WAT, AWT, writing ability test, written analysis test. What the schools say, from the policies recorded on our school pages:",
+        ],
+        list: [
+          "IIM Bangalore PGP: the PI and WAT are on the same day and place. The WAT is about 30 minutes, a written note judged on content and style, and carries 10 of the final weights.",
+          "IIM Kozhikode PGP 2026-28: Stage 3 is a half-day session with a written essay on a topic announced at the venue, then the personal interview. The WAT carries 20% of the final score.",
+          "IIM Ahmedabad PGP: shortlisted candidates take an analytical writing test (AWT) and a PI. The 2027-29 policy weights the AWT at 10%.",
+          "IIM Calcutta MBA 2027-29: the WAT carries 8 of 100 in the final composite. The policy page does not describe its format or length.",
+          "MDI Gurgaon PGDM: the Written Analysis Test carries 5% in the proposed weights for 2027-29. MDI's page does not describe its format or duration.",
+        ],
+        closing: [
+          "Several schools do not publish the word limit or the topics. The 200 to 300 word target below is our assumption, so check your call letter for the actual instruction.",
+        ],
+      },
+      {
+        id: "structure",
+        title: "A structure for 200 to 300 words",
+        paragraphs: [
+          "Plan for two minutes before writing: put the position and two reasons in the margin. Leave two minutes to read for errors. A clear, complete 220 words usually beats an unfinished 350.",
+        ],
+        ordered: true,
+        list: [
+          "Opening, 2 sentences, about 30 words: say what the topic is about and the position you will take. Do not restate the topic.",
+          "Reason one, about 60 words: one claim and one concrete fact or example.",
+          "Reason two, about 60 words: a different kind of reason (economic, social, practical).",
+          "The other side, about 50 words: the best argument against your position, stated fairly.",
+          "Your answer to it, about 40 words: why you still hold your position, or how you would qualify it.",
+          "Close, 2 sentences, about 30 words: a decision, a condition or a next step. Do not repeat the opening.",
+        ],
+      },
+      {
+        id: "topic-bank",
+        title: "Practice topics (ours, not past papers)",
+        paragraphs: [
+          "These are MockMBA practice topics. They are not from any school's past papers, and no school has said it uses them. Time yourself at 25 to 30 minutes for each.",
+        ],
+        list: [
+          "Should companies in India be required to offer a four-day work week?",
+          "Is a degree from a top institute still the best signal of ability?",
+          "Should gig workers get the same benefits as salaried employees?",
+          "Does India need more nuclear power?",
+          "Are coaching centres helping or harming school education?",
+          "Should UPI transactions carry a small fee?",
+          "Is remote work good for early-career employees?",
+          "Should there be a cap on executive pay relative to median pay?",
+          "Does the startup funding slowdown help or hurt the economy?",
+          "Should private companies be required to hire locally?",
+          "Is a cashless economy desirable for small shopkeepers?",
+          "Should social media have a minimum age of 16?",
+          "Are electric vehicles the right priority for Indian cities?",
+          "Should school students be taught personal finance?",
+          "Is the push for AI in the workplace going too fast?",
+          "Should farm loans be waived?",
+          "Do mergers of public sector banks help customers?",
+          "Should corporate social responsibility spending be voluntary?",
+          "Is India ready for a single national election cycle?",
+          "Does tourism help or harm fragile places?",
+          "Should private hospitals be price-regulated?",
+          "Is a startup better than a large company for a first job?",
+          "Should plastic packaging be banned for food products?",
+          "Should higher education be free for women?",
+          "Is work-life balance a realistic goal for new managers?",
+          "Should a company be allowed to track employees' devices?",
+          "Does a falling rupee help exporters or hurt the country?",
+          "Should metros ban private cars in the city centre?",
+          "Are online degrees equal to campus degrees?",
+          "Should sports stars be paid more than doctors?",
+          "Is the middle class carrying too much of the tax burden?",
+          "Should there be a minimum wage by city?",
+          "Do entrance exams measure ability or preparation?",
+          "Is it ethical for companies to use customer data for pricing?",
+          "Should banks be allowed to be owned by large industrial houses?",
+          "Is inflation the biggest risk to household savings today?",
+          "Should one language be required across all schools?",
+          "Are quick-commerce apps good for cities?",
+          "Is mentoring more valuable than a high salary in a first job?",
+          "Should an MBA be required to be a manager?",
+        ],
+      },
+      {
+        id: "review",
+        title: "How to review your own answer",
+        paragraphs: [
+          "Write three full answers a week from now until your date, each against the clock. Read one aloud afterwards to hear awkward sentences. Then check:",
+        ],
+        list: [
+          "Is your position in the first two sentences?",
+          "Does each reason have a fact or example, not only a claim?",
+          "Did you state the other side fairly?",
+          "Can a stranger tell your view from the last sentence alone?",
+          "Count the errors in spelling, tense and agreement. Fewer than three is the aim.",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Its interview practice helps you rehearse the speaking side of the same selection round. It is independent and not affiliated with any school, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/iimb", "IIM Bangalore interview process"],
+      ["/schools/iimk", "IIM Kozhikode interview process"],
+      ["/schools/mdi", "MDI Gurgaon interview process"],
+      [
+        "/guides/iim-personal-interview-questions",
+        "IIM personal interview: the kinds of questions panels ask",
+      ],
+    ],
+    cta: "Practise your interview round",
+    next: "/app/interviews",
+  },
+  {
+    slug: "snap-sibm-pune-ge-piwat",
+    title: "SNAP to SIBM Pune: how the GE-PIWAT works",
+    description:
+      "How SIBM Pune selects for its MBA after SNAP: what SIBM says about the Group Exercise, Personal Interview and Written Ability Test, what it does not publish, and how to prepare.",
+    updated: "2026-12-05",
+    readingTime: "5 min",
+    summary:
+      "SIBM Pune requires a SNAP score, then calls shortlisted candidates to Pune for a Group Exercise, Personal Interview and Written Ability Test. SIBM publishes no question list, weightage or 2027 dates on its admission page.",
+    sections: [
+      {
+        id: "what-sibm-says",
+        title: "What SIBM Pune says",
+        paragraphs: [
+          "These facts are for the SIBM Pune two-year MBA, from SIBM's own pages (checked 22 November 2026). The dates it gives are for the 2025 intake.",
+        ],
+        list: [
+          "Step I: SNAP is required. Appearing for SNAP does not automatically qualify an applicant for the next step.",
+          "Step II: candidates shortlisted on SNAP scores are called for the Group Exercise, Personal Interview and Written Ability Test (GE-PIWAT), held in Pune only.",
+          "For the 2025 intake the process ran over 10 days in two windows, 5 to 9 and 12 to 16 February 2025.",
+          "The group exercise assessed teamwork, communication, consensus-building, conceptual clarity and awareness of current trends.",
+          "The personal interaction was one-on-one with a panelist, focused on communication skills and cultural fit.",
+          "An Immersive Assessment of emotional intelligence, personality, focus and conflict management also fed into the GE-PI rounds.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What SIBM does not publish",
+        paragraphs: [
+          "SIBM's admission process page gives no weightage, round durations, interview format (online or in person), documents list or 2027 dates. It directs queries to its Aspirant Relations Team. Treat any figure you see elsewhere for these as unverified, and recheck the page when your call letter arrives.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not SIBM's)",
+        ordered: true,
+        list: [
+          "Group exercise: practise speaking up early with a point that moves the group forward, and summarising where the group agrees. SIBM names consensus-building and awareness of current trends, so keep a short list of topics you can speak on.",
+          "Personal interaction: SIBM says it focuses on communication and cultural fit. Prepare a clear two-minute introduction, your reasons for choosing SIBM from its programme page, and a story about working with others.",
+          "Written ability test: practise 200 to 300 word answers against a timer. Our WAT guide has a structure and a topic bank.",
+          "Know your own form. Every line on your application is fair material.",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It practises the personal interview side by voice or text. It is independent and not affiliated with SIBM or Symbiosis, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/sibm-pune", "SIBM Pune: programme and interview facts"],
+      [
+        "/guides/wat-topics-2027-practice",
+        "WAT for 2027 admissions: how it works and 40 practice topics",
+      ],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+    ],
+    cta: "Practise a personal interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "xat-xlri-interview",
+    title:
+      "XAT to XLRI: what XLRI says about interviews for PGDM (BM) and (HRM)",
+    description:
+      "What XLRI Jamshedpur publishes about shortlisting and interviews for XAT 2027 candidates, what it leaves out, and how to prepare for the PGDM (BM) and PGDM (HRM) interview.",
+    updated: "2026-12-05",
+    readingTime: "5 min",
+    summary:
+      "XLRI shortlists XAT candidates by the third week of January 2027 and interviews for PGDM (BM) and (HRM) run from mid-February to March 2027. Its XAT page names an interview but gives no format, weights or question list.",
+    sections: [
+      {
+        id: "what-xlri-says",
+        title: "What XLRI says",
+        paragraphs: [
+          "These facts are from XLRI's XAT admission page (checked 22 November 2026), for PGDM (BM) and PGDM (HRM). XLRI says all dates may change.",
+        ],
+        list: [
+          "XAT 2027 candidates (and GMAT candidates for some routes) are shortlisted by the third week of January 2027, then called for interviews.",
+          "PGDM (BM) and PGDM (HRM) interviews run from mid-February to March 2027.",
+          "Applicants to more than one programme may be called for multiple interviews and group discussions.",
+          "XLRI says selection criteria may differ by programme.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What XLRI does not publish on that page",
+        paragraphs: [
+          "For PGDM (BM) and (HRM), the XAT page names an interview but does not describe a group discussion stage, the interview format, language, centres, weights or documents. Read your call letter and XLRI's current pages for these, and be careful with figures quoted elsewhere.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not XLRI's)",
+        paragraphs: [
+          "If you applied to several programmes, you may be interviewed more than once, so prepare each programme's reasons separately.",
+        ],
+        ordered: true,
+        list: [
+          "Write a separate 'why this programme' answer for BM and for HRM, using the programme's official page, if you applied to both.",
+          "Prepare your résumé or form lines as in our guide: what you did, why, what you would change.",
+          "Prepare for questions on the people side of work: a conflict, a team you led or joined, and a time you gave feedback.",
+          "Keep five current topics ready, with a view and the strongest objection to it.",
+          "Practise a group discussion with friends in case your call letter includes one.",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It is independent and not affiliated with XLRI, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/xlri", "XLRI: programmes and interview facts"],
+      [
+        "/guides/iim-personal-interview-questions",
+        "IIM personal interview: the kinds of questions panels ask",
+      ],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+    ],
+    cta: "Practise a personal interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "fms-delhi-mdi-gurgaon-selection",
+    title: "FMS Delhi and MDI Gurgaon: how selection works after CAT",
+    description:
+      "What FMS Delhi (MBA) and MDI Gurgaon (PGDM) say about their post-CAT selection: weightages, the interview components, centres and what each leaves unpublished.",
+    updated: "2026-12-05",
+    readingTime: "6 min",
+    summary:
+      "FMS Delhi's MBA uses a statement-of-purpose discussion, an extempore and a personal interview. MDI's PGDM uses a group discussion, a written analysis test and a PI. Both publish weights; neither publishes questions.",
+    sections: [
+      {
+        id: "fms",
+        title: "FMS Delhi MBA",
+        paragraphs: [
+          "From FMS's information bulletin for the MBA 2026-28 batch (checked 22 November 2026). The bulletin for the next batch may differ, so check FMS's page.",
+        ],
+        list: [
+          "CAT is required; applicants without it are not considered. Shortlisting weights CAT sections VARC 40%, DILR 30%, QA 30%, and women get 5 extra marks for shortlisting.",
+          "Final selection weights: weighted CAT score 50%, Class X 10%, Class XII 10%, discussion on statement of purpose 10%, extempore 5%, personal interview 15%.",
+          "The statement-of-purpose discussion, extempore and personal interview are each conducted individually for every candidate.",
+          "Originals of certificates and mark sheets are checked at the interview.",
+          "The bulletin does not state the length, format or language of the three spoken components.",
+        ],
+      },
+      {
+        id: "mdi",
+        title: "MDI Gurgaon PGDM",
+        paragraphs: [
+          "From MDI's PGDM admissions page for the 2027-29 batch (checked 22 November 2026). MDI labels the weightages proposed.",
+        ],
+        list: [
+          "A CAT score is required (CAT 2026 for the 2027-29 batch). The online application closed on 28 November 2026.",
+          "Stage I shortlists for GD, WAT and PI: CAT 65%, Class X 5%, Class XII 5%, graduation 5%, academic diversity 5%, gender diversity 5%, work experience 10%.",
+          "Shortlisted candidates attend the Group Discussion, Written Analysis Test and Personal Interview between February and April 2027 in Bengaluru, Gurugram, Kolkata, Hyderabad, Ahmedabad or Mumbai. MDI marks centres other than Gurugram as tentative.",
+          "Stage II final selection: CAT 35%, GD 10%, Written Analysis Test 5%, Behavioural Assessment Test 5%, PI 20%, graduation 5%, work experience 10%, plus small diversity and sports points.",
+          "Final selection results are intimated in April 2027, per MDI. The page does not describe the format or duration of the GD, WAT or PI, their language, or documents to bring.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "What to prepare (our advice)",
+        ordered: true,
+        list: [
+          "FMS: your statement of purpose is the subject of a discussion carrying 10%. Reread it, and be ready to defend every claim and goal in it.",
+          "FMS: an extempore means speaking on a subject with little notice. Practise a one-minute answer on random topics with a structure of point, reason, example.",
+          "MDI: the PI carries 20% and the GD 10% of the proposed final weights. Practise both, and write a few WAT answers using our WAT guide.",
+          "Both: keep a list of five current topics with a view, a fact and an objection.",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It is independent and not affiliated with FMS or MDI, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/fms-delhi", "FMS Delhi: programme and interview facts"],
+      ["/schools/mdi", "MDI Gurgaon: programme and interview facts"],
+      [
+        "/guides/wat-topics-2027-practice",
+        "WAT for 2027 admissions: how it works and 40 practice topics",
+      ],
+    ],
+    cta: "Practise a personal interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "iim-interview-call-7-day-plan",
+    title: "Your IIM interview call has arrived: a 7-day plan",
+    description:
+      "A day-by-day plan for the week after your IIM or other B-school interview call arrives: read the letter, fix your story, practise the PI and WAT, and prepare logistics.",
+    updated: "2026-12-05",
+    readingTime: "5 min",
+    summary:
+      "You may have days, not weeks. Spend day 1 on logistics and your form, days 2 to 5 on stories, why-MBA, current affairs and the WAT, and days 6 and 7 on a full mock and rest.",
+    sections: [
+      {
+        id: "before-you-start",
+        title: "Before day 1",
+        paragraphs: [
+          "Read the call letter twice. Note the date, centre, documents to carry, reporting time and whether a WAT or group round is mentioned. Calls from different schools may fall close together, so put each date in your calendar. Interview formats vary by school and batch, so check what your own school says on its MockMBA school page or its official site.",
+          "This plan assumes about a week. If you have more time, repeat days 2 to 5 before the mock.",
+        ],
+      },
+      {
+        id: "plan",
+        title: "The plan",
+        ordered: true,
+        list: [
+          "Day 1, logistics and form: confirm travel and stay, and gather the documents the letter names, originals and copies. Save a copy of your application form, because the panel may ask about anything on it. Mark every line you cannot explain.",
+          "Day 2, résumé and academics: pick five or six résumé lines and write what happened, why, and what you would change. Check every number. Reread the core notes of two subjects from your degree.",
+          "Day 3, why MBA, why now, why this school: write a plain answer for each, using the school's official programme page. Do a recorded run-through and cut anything vague.",
+          "Day 4, current affairs: choose five live topics. For each write two lines of fact, one line of view, one line of the strongest objection.",
+          "Day 5, WAT: write two answers of 200 to 300 words, each in 25 to 30 minutes, with the structure in our WAT guide. Read them aloud and fix the clumsy lines.",
+          "Day 6, full mock: do one complete practice interview of 20 to 30 minutes, then review the transcript or recording for filler, long openings and claims you cannot support. Fix the two weakest answers.",
+          "Day 7, light day: a short run through your introduction and why-MBA answer, then pack, sleep early and leave extra travel time. Do not learn new topics today.",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Where MockMBA fits",
+        paragraphs: [
+          "MockMBA is free to use right now. Use it for the full mock on day 6 and for extra rounds on days 2 to 4. It is independent and not affiliated with any school, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      [
+        "/guides/iim-personal-interview-questions",
+        "IIM personal interview: the kinds of questions panels ask",
+      ],
+      [
+        "/guides/wat-topics-2027-practice",
+        "WAT for 2027 admissions: how it works and 40 practice topics",
+      ],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+    ],
+    cta: "Start a mock interview",
+    next: "/app/interviews",
+  },
 ];
 
 const faqs = [
