@@ -30,7 +30,7 @@ const sibmPune = {
       "The group exercise assessed teamwork, communication, consensus-building, conceptual clarity and awareness of current trends.",
       "The personal interaction was one-on-one with a panelist, focused on communication skills and cultural fit.",
       "An Immersive Assessment of emotional intelligence, personality, focus and conflict management also fed into the GE-PI rounds.",
-      "SIBM's admission process page gives no weightage, round durations, interview format (online or in person), documents list or 2027 dates; its only dates are for the 2025 intake. It directs queries to the Aspirant Relations Team at admissionsteam@sibmpune.edu.in.",
+      "As of 6 December 2026, SIBM's admission process page carries only registration links (the SNAP 2026 portal for the MBA) and contact details. SIBM publishes no weightage, round durations, interview format (online or in person), documents list or 2027 GE-PIWAT dates; the dates in its MBA page calendar are for 2022. Queries go to admissionsteam@sibmpune.edu.in.",
     ],
     sources: ["https://sibm.edu/mba/", "https://sibm.edu/admission_process"],
   },
@@ -49,7 +49,7 @@ const sibmPune = {
     },
     {
       q: "When are the SIBM Pune GE-PI rounds?",
-      a: "For the 2025 intake they ran over 10 days, 5-9 and 12-16 February 2025. SIBM's admission process page lists no dates for the 2027 intake.",
+      a: "For the 2025 intake they ran over 10 days, 5-9 and 12-16 February 2025. SIBM's admission process page lists no GE-PIWAT dates for the 2027 intake.",
     },
   ],
   careers: {
@@ -78,6 +78,6 @@ const sibmPune = {
       url: "https://sibm.edu/assets/pdf/placement-report/CRPReport2025.pdf",
     },
   ],
-  checked: "2026-11-22",
+  checked: "2026-12-06",
 };
 export default sibmPune;
