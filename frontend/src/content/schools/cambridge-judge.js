@@ -49,6 +49,6 @@ const cambridgeJudge = {
       "url": "https://www.jbs.cam.ac.uk/programmes/mba/"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default cambridgeJudge;

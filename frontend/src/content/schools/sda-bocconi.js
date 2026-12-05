@@ -51,6 +51,6 @@ const sdaBocconi = {
       "url": "https://www.sdabocconi.it/en/mba-executive-mba/full-time-mba/career/"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default sdaBocconi;

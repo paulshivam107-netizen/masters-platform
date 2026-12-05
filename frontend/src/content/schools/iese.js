@@ -39,13 +39,13 @@ const iese = {
   ],
   careers: {
     report: "IESE MBA Employment Report",
-    year: "Class of 2025",
+    year: "Class of 2026",
     sectors: [
-      "Function: consulting 48%, sales and marketing 17%, finance 16%, general management 8%, operations and logistics 7%.",
-      "Sector: consulting 42%, diversified industries 33%, finance 16%, technology 9%.",
-      "The page also states 80% job placement and 300+ recruiting companies.",
+      "Function: consulting 42%, sales and marketing 17%, finance 13%, operations and logistics 11%, general management 5%.",
+      "Sector: consulting 39%, diversified industries 28%, finance 17%, technology 16%.",
+      "The page also states 84% job placement and 300+ recruiting companies.",
     ],
-    note: "Full-time employment figures for the Class of 2025 as shown on the career page; the full report is a download.",
+    note: "Full-time employment figures for the Class of 2026 as shown on the career page; the full report is a download.",
     source: "https://www.iese.edu/mba/career-impact/",
   },
   sources: [
@@ -62,6 +62,6 @@ const iese = {
       url: "https://www.iese.edu/mba/career-impact/",
     },
   ],
-  checked: "2026-11-16",
+  checked: "2026-12-06",
 };
 export default iese;

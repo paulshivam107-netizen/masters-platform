@@ -10,7 +10,7 @@ const imd = {
       "name": "MBA",
       "format": "One-year full-time MBA in Lausanne, with a Future Lab in Singapore and Shenzhen; class of about 90; English",
       "duration": "1 year full time, January to December",
-      "experience": "Minimum 2 years of full-time post-graduate experience; class average 6 years, typical range 3-8 (2026 class average age 30)",
+      "experience": "IMD looks for six or more years of experience; 2026 class average 6 years, average age 30",
       "intake": "About 90 students",
       "source": "https://www.imd.org/degree/mba/"
     }
@@ -35,7 +35,7 @@ const imd = {
       "Functions: Consulting 29%, Finance 18%, General Management 18%, Sales/Marketing/Product 18%, Operations 6%.",
       "78% of 78 graduates had an offer and 70% had accepted within 3 months; 71% went to Europe, 31% to Switzerland."
     ],
-    "note": "IMD's own MBA page quotes 80% with a job offer within three months, which differs from the 2025 report's 78%.",
+    "note": "IMD's MBA page now quotes the same 78% with a job offer within three months. The report PDF is password-protected, so its figures were not re-read.",
     "source": "https://imd.widen.net/s/v5vnptdpgj/mba-career-statistics-digital"
   },
   "sources": [
@@ -52,6 +52,6 @@ const imd = {
       "url": "https://imd.widen.net/s/v5vnptdpgj/mba-career-statistics-digital"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default imd;

@@ -95,6 +95,6 @@ const stGallen = {
       url: "https://www.unisg.ch/en/studying/admission/admission-master/strategy-and-international-management/",
     },
   ],
-  checked: "2026-10-18",
+  checked: "2026-12-06",
 };
 export default stGallen;
