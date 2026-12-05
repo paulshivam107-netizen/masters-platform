@@ -8,8 +8,21 @@ import {
 
 const hrefs = (slug) => guidesForSchool(schoolBySlug(slug)).map(([h]) => h);
 
+test("no school page links a guide twice or repeats the Prepare block", () => {
+  const prepare = [
+    "/guides/mba-interview-from-resume",
+    "/guides/mba-interview-story-bank",
+    "/guides/isb-pgp-interview",
+  ];
+  for (const s of schools) {
+    const h = hrefs(s.slug);
+    expect(new Set(h).size).toBe(h.length);
+    for (const p of prepare) expect(h).not.toContain(p);
+  }
+});
+
 test("every guide's /schools link is a backlink on that school page", () => {
-  for (const g of guides)
+  for (const g of guides.filter((g) => g.slug !== "isb-pgp-interview"))
     for (const [, slug] of JSON.stringify(g).matchAll(
       /\/schools\/([a-z0-9-]+)/g,
     ))

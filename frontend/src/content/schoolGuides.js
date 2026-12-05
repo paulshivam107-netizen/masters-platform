@@ -18,6 +18,13 @@ export const SEASON_GUIDE_SLUGS = [
   "fms-delhi-mdi-gurgaon-selection",
 ];
 
+// Already linked by the "How to prepare" block on every school page (ISB page adds isb-pgp-interview).
+const PREPARE_LINKED = new Set([
+  "mba-interview-from-resume",
+  "mba-interview-story-bank",
+  "isb-pgp-interview",
+]);
+
 const toLinks = (list) => list.map((g) => [`/guides/${g.slug}`, g.title]);
 export const seasonGuideLinks = () =>
   toLinks(SEASON_GUIDE_SLUGS.map(bySlug).filter(Boolean));
@@ -33,5 +40,7 @@ export function guidesForSchool(school) {
     const isIim = /^iim(-|[a-z]$)/.test(school.slug);
     for (const s of isIim ? IIM_GUIDES : INDIA_GUIDES) slugs.add(s);
   }
-  return toLinks(guides.filter((g) => slugs.has(g.slug)));
+  return toLinks(
+    guides.filter((g) => slugs.has(g.slug) && !PREPARE_LINKED.has(g.slug)),
+  );
 }
