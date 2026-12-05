@@ -15,6 +15,11 @@ const uvaDarden = {
       source: "https://www.darden.virginia.edu/mba/admissions/faq",
     },
   ],
+  seo: {
+    title: "UVA Darden Full-Time MBA interview: what to expect",
+    description:
+      "UVA Darden Full-Time MBA interview: up to 45 minutes, and your interviewer will not have read your resume, per Darden. Practise free.",
+  },
   interview: {
     points: [
       "Up to 45 minutes, on-Grounds, virtual (Zoom) or sometimes off-Grounds.",
