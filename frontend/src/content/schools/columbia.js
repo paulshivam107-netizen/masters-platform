@@ -35,6 +35,6 @@ const columbia = {
       "url": "https://business.columbia.edu/recruiters/employment-report"
     }
   ],
-  "checked": "2026-12-06"
+  "checked": "2026-10-18"
 };
 export default columbia;
