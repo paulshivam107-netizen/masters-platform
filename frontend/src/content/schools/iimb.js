@@ -99,6 +99,6 @@ const iimb = {
       "url": "https://www.iimb.ac.in/epgp-admissions"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iimb;

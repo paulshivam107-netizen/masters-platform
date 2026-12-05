@@ -51,6 +51,6 @@ const iimUdaipur = {
       "url": "https://placements.iimu.ac.in/wp-content/uploads/2026/01/Two-Year-MBA-Placement-Report-2023-25.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iimUdaipur;
