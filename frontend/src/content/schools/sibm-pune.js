@@ -78,6 +78,6 @@ const sibmPune = {
       url: "https://sibm.edu/assets/pdf/placement-report/CRPReport2025.pdf",
     },
   ],
-  checked: "2026-12-06",
+  checked: "2026-11-22",
 };
 export default sibmPune;
