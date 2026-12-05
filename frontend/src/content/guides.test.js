@@ -18,6 +18,9 @@ describe.each(guides)("guide: $slug", (guide) => {
       );
     }
   });
+  test("CTA targets a real workspace route", () => {
+    expect(guide.next).not.toMatch(/^\/app\/(tracker|compose)/);
+  });
   test("visitor copy never says pilot", () => {
     expect(JSON.stringify(guide)).not.toMatch(/pilot/i);
   });
