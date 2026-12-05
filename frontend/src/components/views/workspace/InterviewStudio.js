@@ -132,7 +132,11 @@ export default function InterviewStudio({
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [answer, setAnswer] = useState("");
+  // An unsent first answer survives a reload (e.g. a trip to the inbox to verify the email).
+  const [answer, setAnswer] = useState(() => {
+    const saved = readUserValue(user.id, "first_answer_draft", "");
+    return typeof saved === "string" ? saved : "";
+  });
   const [dictating, setDictating] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [chosenQuestion, setChosenQuestion] = useState(null);
@@ -439,6 +443,7 @@ export default function InterviewStudio({
       updateSession(next);
       createRequest.current = null;
       if (!firstAnswer) return;
+      writeUserValue(user.id, "first_answer_draft", null);
       // The session's own answer box keeps the text, so a failed send retries from there.
       setAnswer(firstAnswer);
       await sendAnswer(
@@ -737,8 +742,15 @@ export default function InterviewStudio({
                   rows={4}
                   value={answer}
                   disabled={disabled}
-                  onChange={(event) => setAnswer(event.target.value)}
-                  placeholder="Take your time. Use a specific example and explain your own contribution."
+                  onChange={(event) => {
+                    setAnswer(event.target.value);
+                    writeUserValue(
+                      user.id,
+                      "first_answer_draft",
+                      event.target.value.trim() ? event.target.value : null,
+                    );
+                  }}
+                  placeholder="Two or three sentences is enough to start: who you are, what you do now, and why an MBA."
                 />
                 <small className="studio-char-count">
                   {answer.length}/3,000 characters · Sent to OpenAI when you
