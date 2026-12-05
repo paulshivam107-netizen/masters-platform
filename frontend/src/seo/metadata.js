@@ -43,30 +43,28 @@ publicPages["/schools"] = {
   kind: "website",
 };
 // Searchers ask what a school's interview is like. Lead with the programme and the school's own
-// first interview facts (the school-level block describes the flagship programme), then the month
-// they were checked.
-const schoolDescription = ({ shortName, programmes, interview, checked }) => {
+// first interview facts (the school-level block describes the flagship programme), then a free-practice
+// hook. Kept under ~155 characters so Google shows it whole; a school's own `seo.description` wins.
+const hook = "Practise free.";
+const schoolDescription = ({ shortName, programmes, interview, seo }) => {
+  if (seo?.description) return seo.description;
   const lead = `${shortName} ${programmes[0].name} interview:`;
-  const [first, second, third] = interview?.points || [];
-  const when = `Checked ${monthYear(checked)}.`;
   return (
-    [
-      first && second && `${lead} ${first} ${second} ${when}`,
-      // The longest sourced fact that still fits; a later point beats a generic line.
-      ...[first, second, third].flatMap((point) =>
-        point ? [`${lead} ${point} ${when}`, `${lead} ${point}`] : [],
-      ),
-    ].find((text) => text && text.length <= 200) ||
-    `${lead} the format as ${shortName} describes it, with source links. ${when} Practise the follow-ups.`
+    (interview?.points || [])
+      .slice(0, 3)
+      .map((point) => `${lead} ${point} ${hook}`)
+      .find((text) => text.length <= 155) ||
+    `${lead} the format as ${shortName} describes it, with source links. ${hook}`
   );
 };
 for (const school of schools)
   publicPages[`/schools/${school.slug}`] = {
     // Indian searchers ask by programme ("IIMB EPGP interview"), so name it in the title.
     title:
-      school.region === "India"
-        ? `${school.shortName} ${school.programmes[0].name} interview: format and what to expect`
-        : `${school.shortName} MBA interview: what to expect`,
+      school.seo?.title ||
+      (school.region === "India"
+        ? `${school.shortName} ${school.programmes[0].name} interview: process, questions`
+        : `${school.shortName} MBA interview: what to expect`),
     description: schoolDescription(school),
     updated: school.checked,
     kind: "website",

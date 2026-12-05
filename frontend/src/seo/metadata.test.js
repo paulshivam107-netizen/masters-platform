@@ -118,10 +118,11 @@ test("page titles name the brand exactly once", () => {
 test("school pages name the programme, carry a checked date and breadcrumbs", () => {
   for (const school of schools) {
     const m = metadata(`/schools/${school.slug}`, live);
-    expect(m.description).toContain(
-      `${school.shortName} ${school.programmes[0].name} interview:`,
-    );
-    expect(m.description.length).toBeLessThanOrEqual(200);
+    expect(m.description).toContain(school.shortName);
+    expect(m.description).toContain("Practise free.");
+    expect(m.description.length).toBeLessThanOrEqual(155);
+    expect(m.title.length).toBeLessThanOrEqual(70);
+    expect(/pilot/i.test(m.title + m.description)).toBe(false);
     const nodes = m.jsonLd["@graph"];
     expect(nodes.map((n) => n["@type"])).toContain("BreadcrumbList");
     expect(nodes.find((n) => n["@type"] === "WebPage").dateModified).toBe(
@@ -129,8 +130,14 @@ test("school pages name the programme, carry a checked date and breadcrumbs", ()
     );
   }
   expect(metadata("/schools/isb", live).title).toBe(
-    "ISB PGP interview: format and what to expect | MockMBA",
+    "ISB PGP interview: process, questions | MockMBA",
   );
+  // A school's own seo fields override the template.
+  const sibm = metadata("/schools/sibm-pune", live);
+  expect(sibm.title).toBe(
+    "SIBM Pune MBA GE-PIWAT after SNAP: what to expect | MockMBA",
+  );
+  expect(sibm.description).toContain("GE-PIWAT");
 });
 test("the Indian mock interview hub is indexed and lists every Indian school", () => {
   const m = metadata(indiaHub.path, live);
