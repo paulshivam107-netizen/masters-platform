@@ -375,8 +375,8 @@ function Closing() {
         <div className="lp-closing-copy">
           <h2 id="closing-heading">Your turn.</h2>
           <p className="lp-closing-lead">
-            Create a free account, add your résumé and start your first mock
-            interview. <span>Free to use right now.</span>
+            Create a free account and answer your first interview question
+            straight away. No résumé needed. <span>Free to use right now.</span>
           </p>
           <hr />
           <ul className="lp-closing-features">

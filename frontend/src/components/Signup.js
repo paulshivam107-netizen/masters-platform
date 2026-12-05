@@ -73,8 +73,8 @@ function Signup({ onSwitchToLogin }) {
         </p>
         <h1 data-testid="auth-signup-heading">Start your next chapter.</h1>
         <p className="auth-subtitle">
-          Free to use right now. Add your résumé and run your first mock
-          interview in a few minutes.
+          Free to use right now. No résumé needed: you answer your first
+          interview question as soon as you sign up.
         </p>
 
         {error && (

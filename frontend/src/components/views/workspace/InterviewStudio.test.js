@@ -857,6 +857,35 @@ test("Use my résumé instead goes away once the first answer has text", async (
   expect(button("Use my résumé instead")).toBeDefined();
 });
 
+test("a typed first answer is saved as a draft and restored after a reload", async () => {
+  liveWithQ1();
+  await render();
+  await typeFirst("I run a plant.");
+  expect(writeUserValue).toHaveBeenLastCalledWith(
+    99,
+    "first_answer_draft",
+    "I run a plant.",
+  );
+  await typeFirst("  ");
+  expect(writeUserValue).toHaveBeenLastCalledWith(
+    99,
+    "first_answer_draft",
+    null,
+  );
+});
+
+test("a saved first-answer draft is back in the box on the next visit", async () => {
+  liveWithQ1();
+  readUserValue.mockImplementation((_user, key, fallback) =>
+    key === "first_answer_draft" ? "Half written" : fallback,
+  );
+  await render();
+  expect(container.querySelector("#studio-first-answer").value).toBe(
+    "Half written",
+  );
+  readUserValue.mockImplementation((_user, _key, fallback) => fallback);
+});
+
 test("a returning user sees the usual setup", async () => {
   liveWithQ1();
   api.listInterviews.mockResolvedValue({
