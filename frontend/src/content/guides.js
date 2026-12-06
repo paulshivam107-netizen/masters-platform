@@ -83,7 +83,7 @@ const guides = [
       ],
     ],
     cta: "Start your application plan",
-    next: "/app/tracker",
+    next: "/app/applications",
   },
   {
     slug: "mba-interview-story-bank",
