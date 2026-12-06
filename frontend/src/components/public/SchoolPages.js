@@ -13,6 +13,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import TryOneQuestion from "./TryOneQuestion";
 import { monthYear } from "../../content/dates";
 import { indiaHub, indiaProgrammeRows } from "../../content/indiaHub";
+import { guidesForSchool, seasonGuideLinks } from "../../content/schoolGuides";
 import "./SchoolPages.css";
 export const practiceNext = (school, programme = school.programmes[0]) =>
   `/app/interviews?programme=${encodeURIComponent(
@@ -53,6 +54,10 @@ export function SchoolsPage() {
             <Link to={indiaHub.path}>the Indian MBA mock interview page</Link>{" "}
             for each programme&rsquo;s interview format in one place.
           </p>
+          <RelatedLinks
+            heading="PI and WAT season guides"
+            links={seasonGuideLinks()}
+          />
           <p className="sp-note">
             More schools are on the way. Facts are only added when a school
             states them on its own website or in its official employment report.
@@ -177,6 +182,10 @@ export function IndiaMockInterviewPage() {
             cycle.
           </p>
         </section>
+        <RelatedLinks
+          heading="PI and WAT season guides"
+          links={seasonGuideLinks()}
+        />
         <p className="sp-disclaimer">
           Independent preparation guide, not affiliated with any school. Check
           each school&rsquo;s own pages for current requirements.
@@ -514,6 +523,10 @@ export function SchoolPage() {
         <Careers school={school} />
         <Prepare school={school} />
         <Sources school={school} />
+        <RelatedLinks
+          heading="Guides for this school"
+          links={guidesForSchool(school)}
+        />
         <RelatedLinks
           heading="More schools"
           links={schools
