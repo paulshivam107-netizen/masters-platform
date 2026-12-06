@@ -53,6 +53,6 @@ const rsm = {
       "url": "https://www.rsm.nl/fileadmin/Education/MBA/FTMBA/Employment_Report_for_Full-time_MBA_Class_of_2026.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default rsm;

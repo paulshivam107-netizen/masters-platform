@@ -88,6 +88,6 @@ const lbs = {
       "url": "https://www.london.edu/masters-degrees/masters-in-management/apply"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default lbs;
