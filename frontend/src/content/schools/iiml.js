@@ -77,6 +77,6 @@ const iiml = {
       "url": "https://www.iiml.ac.in/programme/mba-executives/ipmx"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iiml;

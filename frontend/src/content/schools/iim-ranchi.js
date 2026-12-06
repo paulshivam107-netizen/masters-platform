@@ -56,6 +56,6 @@ const iimRanchi = {
       url: "https://iimranchi.ac.in/media/2024/01/Audited-Final-Placement-Report-2025-26-compressed.pdf",
     },
   ],
-  checked: "2026-10-18",
+  checked: "2026-12-06",
 };
 export default iimRanchi;
