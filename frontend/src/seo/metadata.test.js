@@ -135,9 +135,9 @@ test("school pages name the programme, carry a checked date and breadcrumbs", ()
   // A school's own seo fields override the template.
   const sibm = metadata("/schools/sibm-pune", live);
   expect(sibm.title).toBe(
-    "SIBM Pune MBA GE-PIWAT after SNAP: what to expect | MockMBA",
+    "SIBM Pune interview dates 2027 and GE-PI format | MockMBA",
   );
-  expect(sibm.description).toContain("GE-PIWAT");
+  expect(sibm.description).toContain("SNAP 2026");
 });
 test("the Indian mock interview hub is indexed and lists every Indian school", () => {
   const m = metadata(indiaHub.path, live);

@@ -18,26 +18,40 @@ const sibmPune = {
     },
   ],
   seo: {
-    title: "SIBM Pune MBA GE-PIWAT after SNAP: what to expect",
+    title: "SIBM Pune interview dates 2027 and GE-PI format",
     description:
-      "SIBM Pune MBA: SNAP, then a Group Exercise, Personal Interview and Written Ability Test (GE-PIWAT) in Pune, per SIBM. Practise free.",
+      "When are SIBM Pune MBA interviews after SNAP 2026, and are they online or offline? What SIBM and SNAP have published so far. Practise free.",
   },
   interview: {
     points: [
-      "Step I: SNAP is required. Appearing for SNAP does not automatically qualify an applicant for the next step.",
-      "Step II: candidates shortlisted on SNAP scores are called for Group Exercise, Personal Interview and Written Ability Test (GE-PIWAT), held in Pune only.",
-      "For the 2025 intake the process ran over 10 days in two windows (5-9 and 12-16 February 2025).",
-      "The group exercise assessed teamwork, communication, consensus-building, conceptual clarity and awareness of current trends.",
-      "The personal interaction was one-on-one with a panelist, focused on communication skills and cultural fit.",
-      "An Immersive Assessment of emotional intelligence, personality, focus and conflict management also fed into the GE-PI rounds.",
-      "As of 6 December 2026, SIBM's admission process page carries only registration links (the SNAP 2026 portal for the MBA) and contact details. SIBM publishes no weightage, round durations, interview format (online or in person), documents list or 2027 GE-PIWAT dates; the dates in its MBA page calendar are for 2022. Queries go to admissionsteam@sibmpune.edu.in.",
+      "Dates for the 2027 intake: not published yet. SNAP 2026 tests are on 13, 19 and 26 December 2026 and results come out on 12 January 2027; SIBM announces its GE-PI dates on its own website after that.",
+      "Online or offline: SIBM has not said for 2027. For the 2025 intake the GE-PIWAT was held in Pune only, in person.",
+      "Shortlisting is on your overall SNAP percentile, separately for each programme. If you are shortlisted for more than one Symbiosis programme, you attend each programme's GE-PI.",
+      "The SNAP 2026 score is valid only for admission in the 2027-28 academic year.",
+      "For the 2025 intake the process was a Group Exercise, Personal Interview and Written Ability Test (GE-PIWAT), run over 10 days in two windows (5-9 and 12-16 February 2025).",
+      "The group exercise assessed teamwork, communication, consensus-building, conceptual clarity and awareness of current trends. The personal interaction was one-on-one with a panelist, focused on communication skills and cultural fit.",
+      "An Immersive Assessment of emotional intelligence, personality, focus and conflict management also fed into the GE-PI rounds (2025 intake).",
+      "As of 9 December 2026, SIBM's admission process page carries only registration links and contact details. It publishes no weightage, round durations, documents list or 2027 dates. Queries go to admissionsteam@sibmpune.edu.in.",
     ],
-    sources: ["https://sibm.edu/mba/", "https://sibm.edu/admission_process"],
+    sources: [
+      "https://www.snaptest.org/snap-important-dates",
+      "https://www.snaptest.org/entrance-exam-overview",
+      "https://sibm.edu/mba/",
+      "https://sibm.edu/admission_process",
+    ],
   },
   faq: [
     {
+      q: "When are the SIBM Pune interviews for 2027?",
+      a: "Not announced yet. SNAP 2026 results come out on 12 January 2027, and SIBM publishes its GE-PI dates for the MBA on its own website after that. For the 2025 intake the rounds ran 5-9 and 12-16 February 2025.",
+    },
+    {
+      q: "Is the SIBM Pune interview online or offline?",
+      a: "SIBM has not said for the 2027 intake. For the 2025 intake the GE-PIWAT was held in person, in Pune only.",
+    },
+    {
       q: "What is the SIBM Pune MBA interview process?",
-      a: "SIBM Pune requires a SNAP score. Candidates shortlisted on SNAP are called for Group Exercise, Personal Interview and Written Ability Test (GE-PIWAT), held in Pune only.",
+      a: "SIBM Pune requires a SNAP score. Candidates shortlisted on their overall SNAP percentile are called for the Group Exercise and Personal Interaction (GE-PI). For the 2025 intake this also included a Written Ability Test.",
     },
     {
       q: "Does SIBM Pune have a group discussion?",
@@ -46,10 +60,6 @@ const sibmPune = {
     {
       q: "What is asked in the SIBM Pune personal interview?",
       a: "SIBM publishes no question list. It describes the personal interaction as one-on-one with a panelist, focused on communication skills and cultural fit.",
-    },
-    {
-      q: "When are the SIBM Pune GE-PI rounds?",
-      a: "For the 2025 intake they ran over 10 days, 5-9 and 12-16 February 2025. SIBM's admission process page lists no GE-PIWAT dates for the 2027 intake.",
     },
   ],
   careers: {
@@ -74,10 +84,18 @@ const sibmPune = {
       url: "https://sibm.edu/admission_process",
     },
     {
+      label: "SNAP 2026: important dates",
+      url: "https://www.snaptest.org/snap-important-dates",
+    },
+    {
+      label: "SNAP 2026: shortlisting and selection after SNAP",
+      url: "https://www.snaptest.org/entrance-exam-overview",
+    },
+    {
       label: "SIBM Pune: Campus Recruitment Programme 2025 report (PDF)",
       url: "https://sibm.edu/assets/pdf/placement-report/CRPReport2025.pdf",
     },
   ],
-  checked: "2026-11-22",
+  checked: "2026-12-09",
 };
 export default sibmPune;
