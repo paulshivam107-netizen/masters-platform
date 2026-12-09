@@ -59,6 +59,6 @@ const tuck = {
       url: "https://tuck.dartmouth.edu/mba/career-services/employment-statistics",
     },
   ],
-  checked: "2026-10-18",
+  checked: "2026-12-06",
 };
 export default tuck;

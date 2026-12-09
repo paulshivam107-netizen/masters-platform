@@ -59,6 +59,6 @@ const kellogg = {
       "url": "https://www.kellogg.northwestern.edu/programs/full-time-mba/career-services/career-outcomes/"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default kellogg;
