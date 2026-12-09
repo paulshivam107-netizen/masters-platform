@@ -51,6 +51,6 @@ const mannheim = {
       "url": "https://www.mannheim-business-school.com/en/mba-master-and-courses/mba-programs/mannheim-full-time-mba/career/"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default mannheim;

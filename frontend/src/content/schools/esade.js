@@ -50,6 +50,6 @@ const esade = {
       "url": "https://www.esade.edu/mba/en/programmes/full-time-mba/careers"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default esade;
