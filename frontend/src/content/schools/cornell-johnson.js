@@ -39,7 +39,7 @@ const cornellJohnson = {
     "sectors": [
       "Industry: financial services 41%, consulting 28%, technology and telecom 11%, consumer packaged goods 5%.",
       "Function: finance and investment banking 43%, consulting 29%, marketing 12%.",
-      "Of 285 graduates, 239 sought full-time work and 85% had a job within three months; median base salary $175,000."
+      "Of 285 graduates, 239 sought full-time work and 85% had offers within three months (83% accepted); median base salary $175,000."
     ],
     "note": "Covers the two-year Cornell MBA only; the one-year program is not reported on this page.",
     "source": "https://business.cornell.edu/admissions/graduate/mba/career-outcomes/"
@@ -58,6 +58,6 @@ const cornellJohnson = {
       "url": "https://business.cornell.edu/admissions/graduate/mba/career-outcomes/"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default cornellJohnson;
