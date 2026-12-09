@@ -46,6 +46,6 @@ const insead = {
     { label: "INSEAD: MBA FAQs", url: faqs },
     { label: "INSEAD: MBA employment statistics 2025", url: stats },
   ],
-  checked: "2026-10-17",
+  checked: "2026-12-06",
 };
 export default insead;
