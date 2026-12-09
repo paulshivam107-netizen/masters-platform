@@ -3,6 +3,7 @@ import { schools, india } from "../content/schools";
 import { indiaHub } from "../content/indiaHub";
 import { practice } from "../content/practice";
 import * as defaults from "../content/site";
+const latest = (dates) => dates.filter(Boolean).sort().pop();
 const publicPages = {
   "/": {
     title: "Practise MBA interviews with résumé-based questions",
@@ -14,6 +15,7 @@ const publicPages = {
     title: "MBA interview and application guides, with free templates",
     description:
       "Interview story templates, résumé follow-up practice and application checklists, including a checklist for Indian MBA routes. Read and download without an account.",
+    updated: latest(guides.map((guide) => guide.updated)),
     kind: "website",
   },
   "/privacy": {
@@ -39,6 +41,7 @@ publicPages["/schools"] = {
   title: "School interview preparation guides",
   description:
     "Interview preparation pages for individual MBA schools: programmes, what each school says about its interview and where graduates go, with sources. Independent, not affiliated with any school.",
+  updated: latest(schools.map((school) => school.checked)),
   kind: "website",
 };
 // Searchers ask what a school's interview is like. Lead with the programme and the school's own
@@ -161,7 +164,13 @@ function metadata(pathname, config = defaults) {
       description,
       url: canonical,
       ...(page.updated ? { dateModified: page.updated } : {}),
-      ...(page.kind === "article" ? { publisher } : {}),
+      ...(page.kind === "article"
+        ? {
+            publisher,
+            author: publisher,
+            image: `${origin}/social-preview-v2.png`,
+          }
+        : {}),
       ...(page.about
         ? {
             about: { "@type": "EducationalOrganization", name: page.about },
