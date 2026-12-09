@@ -19,7 +19,9 @@ const dukeFuqua = {
       "Interviews may be conducted by alumni, staff, or trained second-year MBA students called Admissions Fellows.",
       "On-campus interviews (in person) are offered in Early Action, Round 1 and Round 2; off-campus interviews are mainly virtual and offered in every round.",
       "All interviews are valued equally regardless of format or interviewer.",
-      "Interviews generally last 45-60 minutes."
+      "Interviews generally last 45-60 minutes.",
+      "Interviewers receive only your resume, not the rest of your application.",
+      "Round 3 interviews are virtual only."
     ],
     "sources": [
       "https://www.fuqua.duke.edu/programs/daytime-mba/application-instructions",
@@ -51,6 +53,6 @@ const dukeFuqua = {
       "url": "https://www.fuqua.duke.edu/sites/default/files/media/programs/daytime/duke-mba-employment-2025.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default dukeFuqua;
