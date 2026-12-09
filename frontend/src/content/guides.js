@@ -789,10 +789,10 @@ const guides = [
     title: "SNAP to SIBM Pune: how the GE-PIWAT works",
     description:
       "How SIBM Pune selects for its MBA after SNAP: what SIBM says about the Group Exercise, Personal Interview and Written Ability Test, what it does not publish, and how to prepare.",
-    updated: "2026-12-05",
+    updated: "2026-12-09",
     readingTime: "5 min",
     summary:
-      "SIBM Pune requires a SNAP score, then calls shortlisted candidates to Pune for a Group Exercise, Personal Interview and Written Ability Test. SIBM publishes no question list, weightage or 2027 dates on its admission page.",
+      "SIBM Pune requires a SNAP score, then calls shortlisted candidates to Pune for a Group Exercise, Personal Interview and Written Ability Test. SNAP 2026 results come out on 12 January 2027; SIBM has not yet published its 2027 interview dates or format.",
     sections: [
       {
         id: "what-sibm-says",
@@ -807,6 +807,14 @@ const guides = [
           "The group exercise assessed teamwork, communication, consensus-building, conceptual clarity and awareness of current trends.",
           "The personal interaction was one-on-one with a panelist, focused on communication skills and cultural fit.",
           "An Immersive Assessment of emotional intelligence, personality, focus and conflict management also fed into the GE-PI rounds.",
+        ],
+      },
+      {
+        id: "dates-2027",
+        title: "When are the 2027 interviews, and are they online?",
+        paragraphs: [
+          "SNAP 2026 runs on 13, 19 and 26 December 2026, and results are declared on 12 January 2027 (SNAP's important-dates page, checked 9 December 2026). SNAP says shortlisting for the Group Exercise and Personal Interaction (GE-PI) is on your overall SNAP percentile, done separately for each programme, and that each institute publishes its own GE-PI dates.",
+          "As of 9 December 2026, SIBM Pune has not published its GE-PI dates or whether the rounds will be online or in person for the 2027 intake. For the 2025 intake they were held in Pune only, in February. Check sibm.edu after 12 January 2027.",
         ],
       },
       {
