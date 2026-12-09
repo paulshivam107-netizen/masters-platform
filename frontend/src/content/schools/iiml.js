@@ -37,14 +37,14 @@ const iiml = {
   ],
   "interview": {
     "points": [
-      "Stage 1: shortlist for the WAT-PI on CAT sectional and total cut-offs, then a composite (CAT 60, Class XII 10, graduation 10, work experience 10, diversity 5 + 5).",
-      "Stage 2 is a Writing Ability Test (WAT) and Personal Interview (PI), held in Bangalore, Kolkata, Lucknow, Mumbai, New Delhi and Hyderabad from the end of February.",
+      "Stage 1 (batch 2027-29): shortlist for the WAT-PI on CAT 2026 sectional and total cut-offs (MBA General: 85 in each section, 90 overall), then a composite (CAT 60, Class XII 10, graduation 10, work experience 10, diversity 5 + 5).",
+      "Stage 2 is a Writing Ability Test (WAT) and Personal Interview (PI), held in Bangalore, Kolkata, Lucknow, Mumbai, Pune, New Delhi and Hyderabad from the end of February.",
       "Final score weights for MBA and MBA-SM: CAT 30, academics 5+5, diversity 5, work experience 5, WAT 10, PI 40.",
       "MBA-ABM final weights: CAT 35, academics 5+5, diversity 5, WAT 10, PI 40, no work experience component.",
       "A minimum of 12 out of 40 marks in PI is required; candidates who fail PI are left off the final merit list."
     ],
     "sources": [
-      "https://www.iiml.ac.in/sites/default/files/upload/news/2143004504IIML%20Admission%20Policy%20Batch%202026-2028.pdf",
+      "https://www.iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf",
       "https://www.iiml.ac.in/master-business-administration"
     ]
   },
@@ -61,8 +61,8 @@ const iiml = {
   },
   "sources": [
     {
-      "label": "IIML: Admission Policy for MBA, MBA-ABM and MBA-SM, 2026-28 (PDF)",
-      "url": "https://www.iiml.ac.in/sites/default/files/upload/news/2143004504IIML%20Admission%20Policy%20Batch%202026-2028.pdf"
+      "label": "IIML: Admission Policy for MBA, MBA-ABM and MBA-SM, 2027-29 (PDF)",
+      "url": "https://www.iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf"
     },
     {
       "label": "IIML: MBA (PGP) programme page",
@@ -77,6 +77,6 @@ const iiml = {
       "url": "https://www.iiml.ac.in/programme/mba-executives/ipmx"
     }
   ],
-  "checked": "2026-12-06"
+  "checked": "2026-12-09"
 };
 export default iiml;

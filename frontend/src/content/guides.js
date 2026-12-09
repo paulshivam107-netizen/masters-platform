@@ -918,43 +918,52 @@ const guides = [
     slug: "fms-delhi-mdi-gurgaon-selection",
     title: "FMS Delhi and MDI Gurgaon: how selection works after CAT",
     description:
-      "What FMS Delhi (MBA) and MDI Gurgaon (PGDM) say about their post-CAT selection: weightages, the interview components, centres and what each leaves unpublished.",
-    updated: "2026-12-05",
+      "What FMS Delhi (MBA) and MDI Gurgaon (PGDM) say about post-CAT selection for the 2027-29 batch: weightages, the interview components, centres and what each leaves unpublished.",
+    updated: "2026-12-09",
     readingTime: "6 min",
     summary:
-      "FMS Delhi's MBA uses a statement-of-purpose discussion, an extempore and a personal interview. MDI's PGDM uses a group discussion, a written analysis test and a PI. Both publish weights; neither publishes questions.",
+      "FMS Delhi’s MBA 2027-29 uses a statement-of-purpose discussion, an extempore and a personal interview. MDI’s PGDM 2027-29 uses a group discussion, a written analysis test and a PI. Both publish weights; neither publishes questions.",
     sections: [
       {
         id: "fms",
-        title: "FMS Delhi MBA",
+        title: "FMS Delhi MBA (2027-29)",
         paragraphs: [
-          "From FMS's information bulletin for the MBA 2026-28 batch (checked 22 November 2026). The bulletin for the next batch may differ, so check FMS's page.",
+          "From FMS’s information bulletin for the MBA Full Time programme 2027-2029, which FMS links from its MBA Full Time page (checked 9 December 2026). The weights below are the same as in the 2026-28 bulletin, now tied to CAT 2026.",
         ],
         list: [
-          "CAT is required; applicants without it are not considered. Shortlisting weights CAT sections VARC 40%, DILR 30%, QA 30%, and women get 5 extra marks for shortlisting.",
-          "Final selection weights: weighted CAT score 50%, Class X 10%, Class XII 10%, discussion on statement of purpose 10%, extempore 5%, personal interview 15%.",
+          "CAT 2026 is required; applicants who have not taken it are not considered. Shortlisting for the interview process weights CAT sections VARC 40%, DILR 30%, QA 30%, and women get 5 extra marks for shortlisting.",
+          "Final selection weights: weighted CAT 2026 score 50%, Class X 10%, Class XII 10%, discussion on statement of purpose 10%, extempore 5%, personal interview 15%. For Class X and XII, 60% and above but under 75% earns half the weight (5%), and 75% and above earns the full 10%.",
           "The statement-of-purpose discussion, extempore and personal interview are each conducted individually for every candidate.",
-          "Originals of certificates and mark sheets are checked at the interview.",
-          "The bulletin does not state the length, format or language of the three spoken components.",
+          "Women who appear for the interview get 5 additional marks. Originals of certificates and mark sheets are checked at the interview.",
+          "The bulletin lists 251 sanctioned seats for the MBA 2027-2029 programme, plus supernumerary seats. The application fee is Rs. 1,000 (Rs. 350 for SC, ST and PWD applicants).",
+          "The bulletin does not give registration or interview dates, and does not state the length, format or language of the three spoken components. FMS says to check www.fms.edu for notifications, and we found no 2027-29 interview dates published yet.",
         ],
       },
       {
         id: "mdi",
-        title: "MDI Gurgaon PGDM",
+        title: "MDI Gurgaon PGDM (2027-29)",
         paragraphs: [
-          "From MDI's PGDM admissions page for the 2027-29 batch (checked 22 November 2026). MDI labels the weightages proposed.",
+          "From MDI’s PGDM admissions page for the PGP 2027-29 batch (checked 9 December 2026). MDI labels the weightages proposed. The page covers PGDM and some other MDI Gurgaon PGDM programmes, and uses one set of tables for all of them.",
         ],
         list: [
-          "A CAT score is required (CAT 2026 for the 2027-29 batch). The online application closed on 28 November 2026.",
+          "A CAT 2026 score is required for Indian applicants. The online application ran from 24 September 2026 to 28 November 2026 (5:00 PM IST) and the page now shows applications as closed. GMAT is accepted only for the PGDM-IB programme.",
           "Stage I shortlists for GD, WAT and PI: CAT 65%, Class X 5%, Class XII 5%, graduation 5%, academic diversity 5%, gender diversity 5%, work experience 10%.",
-          "Shortlisted candidates attend the Group Discussion, Written Analysis Test and Personal Interview between February and April 2027 in Bengaluru, Gurugram, Kolkata, Hyderabad, Ahmedabad or Mumbai. MDI marks centres other than Gurugram as tentative.",
-          "Stage II final selection: CAT 35%, GD 10%, Written Analysis Test 5%, Behavioural Assessment Test 5%, PI 20%, graduation 5%, work experience 10%, plus small diversity and sports points.",
-          "Final selection results are intimated in April 2027, per MDI. The page does not describe the format or duration of the GD, WAT or PI, their language, or documents to bring.",
+          "Shortlisted candidates attend the Group Discussion, Written Analysis Test and Personal Interview between February and April 2027 at a centre in Bengaluru, Gurugram, Kolkata, Hyderabad, Ahmedabad or Mumbai. MDI marks centres other than Gurugram as tentative.",
+          "Stage II final selection: CAT 35%, GD 10%, Written Analysis Test 5%, Behavioural Assessment Test 5%, PI 20%, graduation 5%, academic diversity 2.5%, gender diversity 2.5%, regional diversity 2.5%, sports 2.5% (national and international competitions only), work experience 10%.",
+          "MDI says successful candidates will be intimated of final selection in April 2027. NRI and international applicants apply on a GMAT score and are invited for personal interviews in April 2027.",
+          "The page does not describe the format or duration of the GD, WAT, Behavioural Assessment Test or PI, their language, or documents to bring.",
+        ],
+      },
+      {
+        id: "changes",
+        title: "Compared with the 2026-28 intake",
+        paragraphs: [
+          "FMS: the selection weights and Class X and XII bands are unchanged from the 2026-28 bulletin; the exam year moves from CAT 2025 to CAT 2026. MDI: the page already described the 2027-29 batch, and we found the same stage weights as before. Both schools’ documents can change, so check them again before you apply.",
         ],
       },
       {
         id: "prepare",
-        title: "What to prepare (our advice)",
+        title: "What to prepare (our advice, not FMS’s or MDI’s)",
         ordered: true,
         list: [
           "FMS: your statement of purpose is the subject of a discussion carrying 10%. Reread it, and be ready to defend every claim and goal in it.",
@@ -1034,6 +1043,784 @@ const guides = [
       ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
     ],
     cta: "Start a mock interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "iim-indore-pgp-interview",
+    title: "IIM Indore PGP interview: what to expect and how to prepare",
+    description:
+      "What IIM Indore says about the PGP personal interview for the 2027-29 batch, how the final score is weighted, and how to prepare, with practice questions.",
+    updated: "2026-12-09",
+    readingTime: "5 min",
+    summary:
+      "IIM Indore’s PGP 2027-29 procedure has three stages: CAT eligibility, a shortlist for the Personal Interview (PI), and final selection. The PI carries 45 of 100 marks in the final score. The procedure lists no written test or group discussion and does not publish interview questions.",
+    sections: [
+      {
+        id: "what-iim-indore-says",
+        title: "What IIM Indore says about the PGP selection",
+        paragraphs: [
+          "These facts are for the two-year PGP at IIM Indore, from its 2027-29 batch admission procedure for CAT 2026 applicants (checked 9 December 2026). Other IIM Indore programmes have their own procedures. For the school’s full profile, see the IIM Indore page.",
+        ],
+        list: [
+          "Selection has three stages: eligibility on CAT 2026 sectional and overall percentiles, a shortlist for the Personal Interview (PI), and final selection.",
+          "The PI shortlist uses a composite score: Class X 10, Class XII 25, CAT 2026 sections 55 (VARC 16, DILR 16, QA 23), diversity factor 7, and work experience 0 to 3.",
+          "Shortlisted candidates are informed in January 2027. IIM Indore does not send regret letters to those not shortlisted.",
+          "PIs are held offline in Bangalore, Chennai, Delhi, Hyderabad, Indore, Kolkata and Mumbai, or online, depending on the situation. IIM Indore may change the centres.",
+          "If you are shortlisted and do not attend the PI, you are not considered for final selection. IIM Indore also expects minimum performance in every PI parameter, and candidates below it in any parameter are not considered further.",
+          "The final composite score is out of 100: PI 45, CAT 2026 sections 40 (VARC 20, DILR 10, QA 10), Class X 5, Class XII 5 and diversity factor 5.",
+        ],
+      },
+      {
+        id: "dates",
+        title: "Dates",
+        paragraphs: [
+          "The procedure says CAT 2026 is on 29 November 2026 and that PI-shortlisted candidates will be informed in January 2027. It gives no PI dates and no date for final offers. Watch your email and the IIM Indore website, as the procedure itself advises.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What IIM Indore does not publish",
+        paragraphs: [
+          "The 2027-29 PGP procedure does not give the PI’s length, the size or make-up of the panel, the language, the names of the PI parameters, the minimum marks, or any questions or topics. It lists no written test or group discussion for the PGP, though one general note in the document refers to GD/WAT shortlists across IIMs. Treat anything you read elsewhere on these points as unverified.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not IIM Indore’s)",
+        paragraphs: [
+          "Since the PI is 45 of the 100 final marks and IIM Indore does not say what it asks, the safest plan is to be able to talk clearly about yourself. This is our advice, not an IIM Indore statement.",
+        ],
+        ordered: true,
+        list: [
+          "Write a two-minute introduction that covers your education, one or two things you have done, and why management.",
+          "Be ready to discuss every subject and project on your résumé or application, including the ones you scored badly in.",
+          "Prepare a plain answer for why an MBA, why IIM Indore and what you want to do after.",
+          "Read up on two or three current business or economic topics you actually follow, and form a view you can defend.",
+          "If you have work experience, be able to explain what you personally decided and what you would do differently.",
+          "Practise aloud with a timer and record yourself once. Check that you answer the question that was asked.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not IIM Indore’s)",
+        paragraphs: [
+          "These are MockMBA practice questions for a personal interview. They are not IIM Indore questions, and IIM Indore has not said it asks them.",
+        ],
+        list: [
+          "Tell me about yourself in two minutes.",
+          "Why do you want an MBA, and why now?",
+          "Why IIM Indore and why the two-year PGP?",
+          "Which subject in your graduation did you enjoy most, and why?",
+          "Tell me about a time you led others, even in a small way.",
+          "What is one business news story you followed this month, and what do you think of it?",
+          "Where do you see yourself five years after the programme?",
+          "What is a weakness you are working on, and what have you done about it?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts questions from it and follows up on your answers, so you can rehearse the kind of conversation described above. It is independent and not affiliated with IIM Indore, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/iim-indore", "IIM Indore: programmes, selection and sources"],
+      [
+        "/guides/iim-personal-interview-questions",
+        "IIM personal interview questions to practise",
+      ],
+      [
+        "/guides/iim-interview-call-7-day-plan",
+        "A 7-day plan after your IIM interview call",
+      ],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+    ],
+    cta: "Practise for your IIM Indore interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "iim-lucknow-pgp-interview",
+    title: "IIM Lucknow PGP interview: what to expect and how to prepare",
+    description:
+      "What IIM Lucknow says about the WAT-PI for the 2027-29 batch, how the final score is weighted, and how to prepare, with practice questions.",
+    updated: "2026-12-09",
+    readingTime: "5 min",
+    summary:
+      "IIM Lucknow’s admission policy for the 2027-29 batch (the two-year MBA, which IIM Lucknow also calls the PGP) shortlists candidates for a Writing Ability Test and Personal Interview (WAT-PI). In the final score the PI carries 40 of 100 marks and the WAT 10. A PI score below 12 out of 40 means you are left off the merit list.",
+    sections: [
+      {
+        id: "what-iim-lucknow-says",
+        title: "What IIM Lucknow says about the WAT-PI",
+        paragraphs: [
+          "These facts are for the two-year MBA (PGP) at IIM Lucknow, from its admission policy for the 2027-29 batch and its programme page (checked 9 December 2026). The policy also covers MBA-ABM and MBA-SM, which have different weights. For the school’s full profile, see the IIM Lucknow page.",
+        ],
+        list: [
+          "Stage 1 shortlists candidates for the WAT-PI. For the MBA, General category candidates need at least the 85th percentile in each CAT 2026 section and the 90th overall. Other categories have lower cut-offs in the policy.",
+          "The shortlist composite is out of 100: scaled CAT score 60, Class XII marks 10, graduation marks 10, work experience up to 10, and diversity 5 for non-engineering degrees plus 5 for female candidates.",
+          "The shortlist is published on www.iiml.ac.in. Shortlisted candidates must submit the WAT-PI form online by the deadline, or they are not allowed into the process.",
+          "The programme page says the WAT and PI are held at Bangalore, Kolkata, Lucknow, Mumbai, Pune, New Delhi and Hyderabad from the end of February onward.",
+          "The final score for the MBA is out of 100: CAT 30, academics 5 + 5 (Class XII and graduation), diversity 5, work experience 5, WAT 10 and PI 40.",
+          "A pass in the PI needs at least 12 out of 40 marks. Candidates who do not pass are not on the final merit list.",
+          "Work experience is verified with documents at the WAT-PI and later stages, such as an experience certificate, appointment or relieving letter, and pay slips.",
+        ],
+      },
+      {
+        id: "dates",
+        title: "Dates",
+        paragraphs: [
+          "IIM Lucknow’s programme page lists the CAT 2026 result as tentatively in the first week of January 2027, and says the WAT and PI run from the end of February onward. It gives no more exact WAT-PI dates and no date for final offers. Check the official website after the CAT result.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What IIM Lucknow does not publish",
+        paragraphs: [
+          "The policy does not give the length of the PI, the panel’s make-up, the interview language, the WAT topic, length or time limit, or any questions. It does not say how the PI marks are split across parameters. Treat anything you read elsewhere on these points as unverified.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not IIM Lucknow’s)",
+        paragraphs: [
+          "The PI is the largest single component of the final score, and the WAT is a written task. This is our advice, not an IIM Lucknow statement.",
+        ],
+        ordered: true,
+        list: [
+          "Practise writing a short, structured essay on a current topic in a fixed time. Start with a clear stand, give two or three reasons, and end with a line of conclusion. See our WAT practice topics.",
+          "Keep your documents ready, since work experience is verified at the WAT-PI.",
+          "Prepare a plain answer for why an MBA, why IIM Lucknow, and what you want to do after.",
+          "Be able to discuss your graduation subjects and any project or job on your application, in your own words.",
+          "Form a view on two or three current business topics, and be ready to hear a counter-argument without getting defensive.",
+          "Say your answers aloud and record yourself once, aiming for answers of about a minute each.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not IIM Lucknow’s)",
+        paragraphs: [
+          "These are MockMBA practice questions for a WAT-PI. They are not IIM Lucknow questions, and IIM Lucknow has not said it asks them.",
+        ],
+        list: [
+          "Write 250 words in 20 minutes: should companies allow a four-day work week?",
+          "Tell me about yourself, leaving out what is already on your résumé.",
+          "Why do you want an MBA now, and what will you do if you do not get in?",
+          "Why IIM Lucknow, and why the two-year programme?",
+          "Describe a time you disagreed with a teammate or a senior. How did it end?",
+          "If you have work experience: what did you decide yourself in your last role?",
+          "Pick one subject from your graduation and explain a concept from it to a non-expert.",
+          "What is one current economic or business issue you have followed, and what is your view?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts questions from it and follows up on your answers, so you can rehearse the kind of conversation described above. It is independent and not affiliated with IIM Lucknow, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/iiml", "IIM Lucknow: programmes, selection and sources"],
+      ["/guides/wat-topics-2027-practice", "WAT topics to practise for 2027"],
+      [
+        "/guides/iim-personal-interview-questions",
+        "IIM personal interview questions to practise",
+      ],
+      [
+        "/guides/iim-interview-call-7-day-plan",
+        "A 7-day plan after your IIM interview call",
+      ],
+    ],
+    cta: "Practise for your IIM Lucknow interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "iim-kozhikode-pgp-interview",
+    title: "IIM Kozhikode PGP interview: what to expect and how to prepare",
+    description:
+      "What IIM Kozhikode says about the PGP interview for the 2027-29 batch, a half-day process with a Personal Interview, how the final score is weighted, and how to prepare.",
+    updated: "2026-12-09",
+    readingTime: "5 min",
+    summary:
+      "IIM Kozhikode’s PGP policy for 2027-29 calls shortlisted candidates to a half-day process built around a Personal Interview. The final score is CAT 43%, PI 40%, a verbal articulation score assessed by the panel 5%, and work experience 12%. The policy does not mention a Writing Ability Test, but a programme page still does.",
+    sections: [
+      {
+        id: "what-iimk-says",
+        title: "What IIM Kozhikode says about the PGP interview",
+        paragraphs: [
+          "These facts are for the two-year PGP at IIM Kozhikode, from its PGP Admissions Policy and Procedure for the 2027-2029 batch (checked 9 December 2026). Other IIMK programmes, such as PGP-Finance, have their own policies. For the school’s full profile, see the IIM Kozhikode page.",
+        ],
+        list: [
+          "Selection has three stages: online registration for those who meet the minimum eligibility, a shortlist for the Personal Interview (PI) based on an Aggregate Index Score, and the PI itself.",
+          "The shortlist score uses CAT 2026 50%, Class X 15%, Class XII 20%, gender or academic diversity (7% or 5%) and work experience up to 8%.",
+          "The PI is held in Bengaluru, Hyderabad, Kolkata, Kozhikode, Mumbai and New Delhi. The entire process lasts half a day, morning or afternoon.",
+          "The panel evaluates academic efforts and disposition, general awareness and social disposition, attitude, personality, communication, and the quality of work experience.",
+          "The final score is CAT 2026 index 43%, PI 40%, a verbal articulation score 5% and work experience 12%. The policy says the verbal articulation score is assessed by the interview panel.",
+          "You must bring originals of all academic, reservation, work-experience and professional certificates. The policy says a candidate who does not produce a required original is disqualified from attending the PI.",
+        ],
+      },
+      {
+        id: "dates",
+        title: "Dates",
+        paragraphs: [
+          "The policy says the PI shortlist will be on the IIMK registration portal around the second week of January 2027, with call letters and venue details to be downloaded from the portal. Admission offers are expected around the first week of May 2027, after the PI process. A limited waiting list is kept.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What IIM Kozhikode does not publish",
+        paragraphs: [
+          "IIMK says it keeps interview performance details and attribute evaluations confidential, and that panels are formed and candidates assigned to them at random. The policy gives no questions, no panel size, no interview language and no minimum PI mark.",
+          "One conflict is worth knowing about. The 2027-29 policy describes a half-day PI process and a verbal articulation score, and does not mention a Writing Ability Test (WAT). IIMK’s PGP selection-process page, last updated 9 December 2026, still says shortlisted candidates appear for a PI and a WAT. We could not settle this from IIMK’s own pages. Check your call letter on the registration portal to see what your session includes.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not IIM Kozhikode’s)",
+        paragraphs: [
+          "IIMK names the areas the panel looks at, so you can prepare for each. This is our advice, not an IIM Kozhikode statement.",
+        ],
+        ordered: true,
+        list: [
+          "Academic efforts: be ready to explain your graduation choices, your scores and what you did to improve.",
+          "General awareness: follow a few current business, economic and social topics, and form a view you can state in a few sentences.",
+          "Communication: practise short, clear answers, since a verbal articulation score is assessed by the panel.",
+          "Work experience: if you have it, be able to say what you did, what you decided yourself and what you learned.",
+          "Keep all original certificates ready and organised for the day.",
+          "As a precaution, also practise a short timed written piece on a current topic, since a programme page still mentions a WAT. See our WAT practice topics.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not IIM Kozhikode’s)",
+        paragraphs: [
+          "These are MockMBA practice questions for a personal interview. They are not IIM Kozhikode questions, and IIM Kozhikode has not said it asks them.",
+        ],
+        list: [
+          "Tell me about yourself in two minutes.",
+          "What did you do in college beyond your coursework, and what did it teach you?",
+          "Why an MBA, why IIM Kozhikode and why the PGP?",
+          "Tell me about a time something went wrong at work or in a project. What did you do?",
+          "What is one social or economic issue in India you care about, and why?",
+          "Explain a business idea or news story you followed recently to someone outside the field.",
+          "What do you bring to a class of people from very different backgrounds?",
+          "Where do you want to be five years after the programme?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts questions from it and follows up on your answers, so you can rehearse the kind of conversation described above. It is independent and not affiliated with IIM Kozhikode, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/iimk", "IIM Kozhikode: programmes, selection and sources"],
+      [
+        "/guides/iim-personal-interview-questions",
+        "IIM personal interview questions to practise",
+      ],
+      ["/guides/wat-topics-2027-practice", "WAT topics to practise for 2027"],
+      [
+        "/guides/iim-interview-call-7-day-plan",
+        "A 7-day plan after your IIM interview call",
+      ],
+    ],
+    cta: "Practise for your IIM Kozhikode interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "spjimr-pgdm-interview",
+    title: "SPJIMR PGDM interview: what to expect and how to prepare",
+    description:
+      "What SPJIMR says about selection for the PGDM 2027-29 batch: profile shortlists, CAT or GMAT cut-offs, the interview window, and how to prepare, with practice questions.",
+    updated: "2026-12-09",
+    readingTime: "5 min",
+    summary:
+      "SPJIMR shortlists PGDM applicants on profile, with CAT or GMAT cut-offs, and calls them for an interview usually held in January and February. It does not publish questions, weights or the interview format.",
+    sections: [
+      {
+        id: "what-spjimr-says",
+        title: "What SPJIMR says about PGDM selection",
+        paragraphs: [
+          "These facts are for the two-year PGDM, batch 2027-29 (programme starts June 2027), taken from SPJIMR’s own PGDM admissions page, FAQ and eligibility document (checked 9 December 2026). SPJIMR’s PGDM (BM) and PGPM have separate processes.",
+        ],
+        list: [
+          "Applicants are shortlisted on profile. SPJIMR lists three factors: consistency of the academic record, relevance of work experience (if any) for the specialisation chosen, and versatility and achievements.",
+          "Applicants state two specialisation preferences from Finance, Information Management and Analytics, Marketing, and Operations and Supply Chain.",
+          "Profiles are scored and sorted into two groups: a profile-based shortlist (Phase 1) and a profile-cum-score-based shortlist (Phase 2), which is made after entrance scores are available. A shortlisted applicant is invited to one interview.",
+          "Meeting the entrance cut-off is mandatory for a profile-based shortlist too. For CAT 2026 the cut-offs are the 75th percentile in each section and the 85th percentile overall. GMAT cut-offs are the same percentiles. GMAT must be taken in person at a test centre.",
+          "The selection list is based on a composite score of profile, academic record, CAT or GMAT scores, relevance of work experience and performance in what the eligibility document calls the two rounds of group interviews.",
+          "Work experience is not mandatory. Graduates with no experience and those with less than five years can apply.",
+        ],
+      },
+      {
+        id: "dates",
+        title: "Dates SPJIMR has published",
+        paragraphs: [
+          "For the 2027-29 batch, applications opened on 15 September 2026 and closed on 27 November 2026. The PGDM page now shows admissions as closed. The FAQ says interviews are usually held in January and February, and that final results are announced in March. It does not give exact interview dates or cities. International applicants are interviewed on an online platform chosen by SPJIMR.",
+          "SPJIMR’s admissions page lists the next cycle (batch of 2028-2030) as opening in September 2027 and closing in November 2027.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What SPJIMR does not publish",
+        paragraphs: [
+          "SPJIMR says details of the interview process will be shared with shortlisted applicants after the shortlists are declared. It does not publish the weights of the composite score, the length of the interview, its language, the panel, or any questions. The FAQ says a shortlisted applicant is invited to one interview, while the eligibility document speaks of two rounds of group interviews. We cannot tell you how those fit together, so wait for your own invitation. Treat any detail you read elsewhere as unverified.",
+          "Once you confirm an interview slot, SPJIMR says it cannot be changed or rescheduled. Supporting documents for academics, work experience, achievements and extra-curricular activities are verified before the interview stage.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not SPJIMR’s)",
+        paragraphs: [
+          "SPJIMR says it looks at profile, so a sensible assumption is that what you wrote in the application is fair material. This is our advice, not an SPJIMR statement.",
+        ],
+        ordered: true,
+        list: [
+          "Reread your application and be ready to give evidence for every achievement and extra-curricular activity in it, since SPJIMR verifies them.",
+          "Write a short answer for why your first specialisation, and why your second, using one real example for each.",
+          "If you have work experience, explain in plain words how it connects to the specialisation you chose.",
+          "Be ready to explain any dip or gap in your academic record without excuses.",
+          "Because SPJIMR mentions group interviews, practise a group discussion with friends: contribute early, listen, and build on others’ points.",
+          "Say your answers aloud and record yourself once.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not SPJIMR’s)",
+        paragraphs: [
+          "These are MockMBA practice questions for a profile-based interview. They are not SPJIMR questions, and SPJIMR has not said it asks them.",
+        ],
+        list: [
+          "Why did you choose this specialisation as your first preference?",
+          "Walk me through one achievement on your application. What was your own part?",
+          "How does your work experience connect to the area you want to study?",
+          "Tell me about a time you led a group of peers. What went wrong, and what did you change?",
+          "What is one subject from your degree where you did less well than you wanted, and why?",
+          "Describe an extra-curricular activity you kept up for a long time. What did it teach you?",
+          "Why do you want a two-year residential programme rather than a shorter one?",
+          "What would you want to do in the first three years after the PGDM?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts questions from it and follows up on your answers, so you can rehearse the kind of conversation described above. It is independent and not affiliated with SPJIMR, and it cannot predict an admission result. For programme facts, see our SPJIMR school page.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/spjimr", "SPJIMR: programme and interview facts"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+      [
+        "/guides/mba-interview-work-experience",
+        "Interview preparation for experienced applicants",
+      ],
+      [
+        "/guides/iim-personal-interview-questions",
+        "Personal interview questions to practise",
+      ],
+    ],
+    cta: "Practise for your SPJIMR interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "nmims-mba-interview",
+    title: "NMIMS Mumbai MBA selection: NMAT and the second stage",
+    description:
+      "What NMIMS says about selection for its MBA (batch 2027) through NMAT by GMAC: shortlisting, the second stage, the merit list, and how to prepare, with practice questions.",
+    updated: "2026-12-09",
+    readingTime: "5 min",
+    summary:
+      "NMIMS selects MBA applicants through NMAT by GMAC, then a second stage in person that may include a competency test and/or a personal interview. It publishes no weights and no second-stage dates yet.",
+    sections: [
+      {
+        id: "what-nmims-says",
+        title: "What NMIMS says about MBA selection",
+        paragraphs: [
+          "These facts are for the full-time MBA at the School of Business Management, NMIMS Mumbai, from the NMIMS admission handout for NMAT 2026, which says it covers the batch of 2027 (checked 9 December 2026). The same handout covers other NMIMS campuses and specialised MBAs, and the Pharmaceutical Management MBA has a separate selection process.",
+        ],
+        list: [
+          "Stage 1: an NMAT by GMAC score is mandatory. You register with GMAC first, then on the NMIMS portal with your GMAC registration number. NMIMS accepts only the score of the first NMAT attempt.",
+          "You must select at least five programme preferences at registration. NMIMS says these are for information only, and final preferences are collected in Stage 2 after shortlisting.",
+          "Stage 2: shortlisting uses NMAT sectional and total scores.",
+          "NMIMS then runs a second stage for shortlisted candidates. It says this stage may include a Competency Test and/or a Personal Interview, that details will be informed later, and that the process is in person. Bring your NMAT scorecard.",
+          "The call letter appears on your dashboard. It is not sent by email or post.",
+          "The final merit list is based on the NMAT, the personal interview, the competency test, work experience and past academic performance.",
+          "Work experience of more than one year is given weightage in the merit list. NMIMS counts it only if the company is listed in both the GSTIN and TAN databases, and does not count training, internships, family business, self-employment or cash-paid salary.",
+        ],
+      },
+      {
+        id: "dates",
+        title: "Dates NMIMS has published",
+        paragraphs: [
+          "The handout shows the NMIMS application opening on 20 August 2026. The end date differs between two copies on NMIMS’s own site: the main handout says 31 October 2026, while the copy linked from the MBA programme page says 10 October 2026. Check the portal for the current date. Both copies say the dates for the second stage, the merit list and fee payment will be declared later, and we found no second-stage dates published yet.",
+        ],
+      },
+      {
+        id: "last-cycle",
+        title: "What the second stage looked like last cycle (2024)",
+        paragraphs: [
+          "NMIMS’s 2024 notice for the MBA second stage described a day on the Mumbai campus with a computer-based Written Analytical Test, a WATSON test and a personal interview, taking 4 to 4½ hours. It asked candidates to bring a photo ID and the NMAT admit card, and, if they had work experience, Form 16, the appointment letter and the latest salary slip. This is from 2024, and NMIMS’s current handout does not repeat it. Do not assume the same format applies for the batch of 2027.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What NMIMS does not publish",
+        paragraphs: [
+          "NMIMS publishes no weights for the merit list, no NMAT cut-offs, and no description of the Competency Test. It does not give the interview length, language or questions. The MBA programme page also describes the entrance as a written examination, group discussion and personal interview, which does not match the handout’s wording, so rely on the handout and your call letter.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not NMIMS’s)",
+        paragraphs: [
+          "NMIMS says work experience and academics count, so your résumé is likely to come up. This is our advice, not an NMIMS statement.",
+        ],
+        ordered: true,
+        list: [
+          "Keep your documents ready: mark sheets for every year, and, if you have experience, Form 16, appointment letter and salary slips. NMIMS says a third party verifies work experience.",
+          "Practise a short written answer to a business or current-affairs prompt against a timer, in case the second stage includes a written test. NMIMS does not confirm one for the batch of 2027.",
+          "Prepare a clear answer for why an MBA, why now, and why this programme.",
+          "Pick five résumé lines or academic projects you can discuss in detail, with your own part clearly separated from the team’s.",
+          "Say your answers aloud and record yourself once.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not NMIMS’s)",
+        paragraphs: [
+          "These are MockMBA practice questions for a personal interview. They are not NMIMS questions, and NMIMS has not said it asks them.",
+        ],
+        list: [
+          "Why do you want an MBA, and why now?",
+          "Walk me through your résumé in two minutes.",
+          "Tell me about a project where you disagreed with your team. How did it end?",
+          "How did your NMAT preparation go, and which section was hardest for you?",
+          "What did you learn from a failure in college or at work?",
+          "Which business story from the past month interests you, and why?",
+          "Where do you see yourself two years after the MBA?",
+          "If you were offered a different campus or specialisation, how would you decide?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts questions from it and follows up on your answers, so you can rehearse the kind of conversation described above. It is independent and not affiliated with NMIMS, and it cannot predict an admission result. For programme facts, see our NMIMS Mumbai school page.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/nmims-mumbai", "NMIMS Mumbai: programme and interview facts"],
+      [
+        "/guides/wat-topics-2027-practice",
+        "WAT for 2027 admissions: how it works and 40 practice topics",
+      ],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+      [
+        "/guides/iim-personal-interview-questions",
+        "Personal interview questions to practise",
+      ],
+    ],
+    cta: "Practise for your NMIMS interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "insead-mba-interview",
+    title: "INSEAD MBA interview: what to expect and how to prepare",
+    description:
+      "What INSEAD says about the MBA video assessment and the two alumni interviews, the August 2027 intake dates, and how to prepare, with practice questions.",
+    updated: "2026-12-09",
+    readingTime: "5 min",
+    summary:
+      "INSEAD’s MBA has two interview steps: a Kira video and written assessment of about 15 to 20 minutes after you apply, then, if you are pre-selected, interviews with two INSEAD alumni. INSEAD does not publish the questions.",
+    sections: [
+      {
+        id: "what-insead-says",
+        title: "What INSEAD says about the MBA interview",
+        paragraphs: [
+          "These facts are for the one-year INSEAD MBA, taken from INSEAD’s own MBA admissions page (checked 9 December 2026). INSEAD’s other programmes have their own pages. For school-level facts, see the INSEAD page.",
+        ],
+        list: [
+          "Video assessment: after you submit the online application, Kira Talent emails you a unique link. You must complete it within 48 hours of your application deadline.",
+          "It has four video questions, each with 45 seconds to prepare and 60 seconds to respond. The final question is written, with five minutes to answer. The whole assessment takes approximately 15 to 20 minutes.",
+          "Alumni interviews: if you are pre-selected, you are invited to interview with two INSEAD alumni. These interviews typically take place in your country of residence.",
+          "After that, the Admissions Committee reviews your application, using the feedback from your alumni interviewers.",
+          "INSEAD says the full process takes up to 10 weeks from the date of submission.",
+        ],
+      },
+      {
+        id: "dates",
+        title: "August 2027 intake dates",
+        paragraphs: [
+          "INSEAD’s page lists an application deadline, an interview decision notification and a final decision notification for each round. For the MBA August 2027 intake: Round 3 closes on 19 January 2027, with interview decisions on 19 February 2027 and final decisions on 19 March 2027. Round 4 closes on 9 March 2027, with interview decisions on 9 April 2027 and final decisions on 7 May 2027. Rounds 1 and 2 have already closed. Dates can change, so check the official page.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What INSEAD does not publish",
+        paragraphs: [
+          "On the page we read, INSEAD does not publish the video or alumni interview questions, the length of the alumni interviews, or whether they are in person or online. It does not say how the video assessment is scored or how much weight each step carries. Treat anything you read elsewhere about these points as unverified.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not INSEAD’s)",
+        paragraphs: [
+          "INSEAD lists four admissions criteria on the same page: ability to contribute, academic capacity, international motivation and leadership potential. It is reasonable to expect your answers to touch these. This is our advice, not an INSEAD statement.",
+        ],
+        ordered: true,
+        list: [
+          "Practise answering out loud against a timer: 45 seconds to think, 60 seconds to speak. Then practise a five-minute written answer.",
+          "Re-read your own application, including the job description answers and the motivation essays. Your interviewers are likely to have your story in front of them, so your answers should match it.",
+          "Prepare two or three real stories you can tell in under a minute: a time you led others, a stressful situation, and a time you worked across cultures.",
+          "Write a plain-sentence answer for why an MBA, why INSEAD, and what you want to do afterwards.",
+          "Know your résumé numbers and which parts were your own decisions.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not INSEAD’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. They are not INSEAD questions, and INSEAD has not said it asks them.",
+        ],
+        list: [
+          "In one minute, tell me why you want an MBA now.",
+          "Describe a time you led people who did not have to follow you.",
+          "Tell me about a stressful situation at work and how you handled it.",
+          "What is one weakness in how you lead, and what are you doing about it?",
+          "Describe working with someone from a very different culture. What did you change?",
+          "What do you want to do after the programme, and where?",
+          "Walk me through a résumé line you are proud of. What was your own part?",
+          "What would you bring to your classmates?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts questions from it and follows up on your answers, so you can rehearse the kind of conversation described above. It is independent and not affiliated with INSEAD, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/insead", "INSEAD MBA: school facts and sources"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+      [
+        "/guides/mba-interview-work-experience",
+        "Interview preparation for experienced applicants",
+      ],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+    ],
+    cta: "Practise for your INSEAD interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "lbs-mba-interview",
+    title:
+      "London Business School MBA interview: what to expect and how to prepare",
+    description:
+      "What London Business School says about the MBA interview, the August 2027 round dates, and how to prepare, with practice questions.",
+    updated: "2026-12-09",
+    readingTime: "5 min",
+    summary:
+      "London Business School says selected MBA applicants are interviewed by alumni or senior admissions staff, usually in their own region. It publishes interview windows by round but not the questions or the length.",
+    sections: [
+      {
+        id: "what-lbs-says",
+        title: "What London Business School says about the MBA interview",
+        paragraphs: [
+          "These facts are for the London Business School MBA (August 2027 intake, MBA2029 class), taken from LBS’s own MBA how-to-apply page (checked 9 December 2026). LBS’s other programmes have their own pages. For school-level facts, see the London Business School page.",
+        ],
+        list: [
+          "Selected applicants are invited to an interview conducted by alumni or senior admissions staff of the MBA programme, usually in the region where you are based.",
+          "After you submit, your Regional Admissions Manager begins finding an interviewer for you if the Admissions Committee takes your application forward.",
+          "Depending on interviewer availability, you may be asked to travel to complete your interview.",
+          "Interview feedback is combined with your initial application. The Admissions Committee then decides: offer, reject or waitlist.",
+          "LBS says offers are made by email, which may arrive outside working hours because of time zones.",
+        ],
+      },
+      {
+        id: "dates",
+        title: "August 2027 intake rounds",
+        paragraphs: [
+          "LBS’s calendar gives, for each round, the application deadline, the date interview decisions are sent, an interview period and the admission decision date. Round 2: deadline 8 January 2027, interview decisions 9 February 2027, interviews early February to early March 2027, admission decision 1 April 2027. Round 3: deadline 22 March 2027, interview decisions 15 April 2027, interviews end of April to mid-May 2027, admission decision 3 June 2027. Round 1 has closed. All deadlines are 17:00 UK time. Check the official page for changes.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What LBS does not publish",
+        paragraphs: [
+          "On the page we read, LBS does not publish the interview questions, how long the interview lasts, or whether it is online or in person. It does not say whether the interviewer has read your application. Treat anything you read elsewhere about these points as unverified.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not LBS’s)",
+        paragraphs: [
+          "LBS’s essays ask about your post-MBA goals and how your experience and the LBS programme contribute to them, and what makes you unique. Your interviewer is likely to explore the same ground, so this is our advice, not an LBS statement.",
+        ],
+        ordered: true,
+        list: [
+          "Re-read your essays and CV, and be ready to say more about every line.",
+          "Write a plain-sentence answer for your post-MBA goal, and why London Business School helps you reach it.",
+          "Prepare answers to “what makes you unique” with one real example, not a list of adjectives.",
+          "Choose three stories: one about leading, one about a setback, one about working with a team.",
+          "Check every number on your CV and know how it was measured.",
+          "Say your answers aloud and record yourself once.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not LBS’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. They are not LBS questions, and LBS has not said it asks them.",
+        ],
+        list: [
+          "What do you want to do after the MBA, and why is it the right next step?",
+          "Why London Business School rather than another school?",
+          "What makes you different from other applicants with your background?",
+          "Tell me about a time you led a team through something difficult.",
+          "Describe a decision you made with incomplete information.",
+          "Walk me through one CV line. What was your own part in it?",
+          "What would classmates say you contribute to a study group?",
+          "What are you worried about in the application?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts questions from it and follows up on your answers, so you can rehearse the kind of conversation described above. It is independent and not affiliated with London Business School, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/lbs", "London Business School MBA: school facts and sources"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+      [
+        "/guides/mba-interview-work-experience",
+        "Interview preparation for experienced applicants",
+      ],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+    ],
+    cta: "Practise for your LBS interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "hec-paris-mba-interview",
+    title: "HEC Paris MBA interview: what to expect and how to prepare",
+    description:
+      "What HEC Paris says about the MBA interviews, the two alumni interviews with a 10-minute presentation, the 2027 deadlines, and how to prepare.",
+    updated: "2026-12-09",
+    readingTime: "5 min",
+    summary:
+      "HEC Paris says MBA applicants who pass the Pre-Selection Jury have two separate interviews with HEC Paris MBA alumni, in English. Each has a 10-minute presentation on a topic of your choice, then a discussion of your application.",
+    sections: [
+      {
+        id: "what-hec-says",
+        title: "What HEC Paris says about the MBA interview",
+        paragraphs: [
+          "These facts are for the HEC Paris MBA, taken from HEC’s own MBA how-do-I-apply page (checked 9 December 2026). The Master in Management and Executive MBA have their own pages. For school-level facts, see the HEC Paris page.",
+        ],
+        list: [
+          "The Admissions Board holds a Pre-Selection Jury. It looks at your education, professional experience, international exposure, essays and recommendation letters, and decides who is invited to interview.",
+          "If you pass, you are invited to two separate interviews. The interviewers are alumni of the HEC Paris MBA.",
+          "HEC says the interviews assess communication skills, leadership potential, aspirations and values.",
+          "Both interviews have equal weight in the decision.",
+          "Each consists of a 10-minute oral presentation on the topic of your choice, followed by an in-depth discussion concerning your application. The interviews are in English.",
+          "They usually take place in the two weeks leading up to the final Admissions Jury.",
+          "After the interviews, the Admissions Jury reviews your application, including your essays, recommendation letters and the interviewers’ notes.",
+        ],
+      },
+      {
+        id: "dates",
+        title: "Deadlines for the September 2027 intake",
+        paragraphs: [
+          "HEC admits on a rolling basis and says you will know within five weeks of the deadline. Its deadlines page lists these dates for the September 2027 intake, with decision dates: 11 January 2027 (decision 19 February), 15 February (19 March), 15 March (16 April), 12 April (21 May), 17 May (18 June) and 14 June 2027 (16 July). HEC says deadlines may change. It does not publish separate interview dates on this page, only that interviews fall in the two weeks before the jury.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What HEC does not publish",
+        paragraphs: [
+          "On the pages we read, HEC does not publish the interview questions, the total length of each interview, or whether interviews are online or in person. It does not say what makes a presentation topic a good one. Treat anything you read elsewhere about these points as unverified.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not HEC’s)",
+        paragraphs: [
+          "The 10-minute presentation is the unusual part, so most of your preparation should go there. This is our advice, not an HEC statement.",
+        ],
+        ordered: true,
+        list: [
+          "Choose a topic you know well and can explain simply. HEC lets you pick, so pick one that shows how you think.",
+          "Time yourself. Aim for a clear start, three main points and a short close, and be ready for questions that interrupt.",
+          "Plan for two interviews. Prepare a second topic or angle in case your interviewers compare notes, and keep your core story consistent.",
+          "Be ready to discuss anything in your application: essays, recommendations and résumé lines.",
+          "Practise saying why an MBA, why HEC Paris, and what you want to do afterwards, in English and in plain sentences.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not HEC’s)",
+        paragraphs: [
+          "These are MockMBA practice questions for the discussion that follows a presentation. They are not HEC questions, and HEC has not said it asks them.",
+        ],
+        list: [
+          "Why did you choose that topic for your presentation?",
+          "What would you change about your presentation if you gave it again?",
+          "Why do you want an MBA now, and why HEC Paris?",
+          "Tell me about a time you led a team through a disagreement.",
+          "Which part of your application are you least sure about?",
+          "How have you worked with people from other countries?",
+          "What do you want to do after the programme?",
+          "Walk me through one résumé line. What was your own part?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts questions from it and follows up on your answers, so you can rehearse the discussion part of the interview. It is independent and not affiliated with HEC Paris, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/hec-paris", "HEC Paris MBA: school facts and sources"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+      [
+        "/guides/mba-interview-work-experience",
+        "Interview preparation for experienced applicants",
+      ],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+    ],
+    cta: "Practise for your HEC Paris interview",
     next: "/app/interviews",
   },
 ];
