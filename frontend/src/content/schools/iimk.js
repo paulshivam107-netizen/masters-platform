@@ -54,6 +54,6 @@ const iimk = {
       "url": "https://iimk.ac.in/uploads/userfiles/Final-Placements-Report-2025.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iimk;

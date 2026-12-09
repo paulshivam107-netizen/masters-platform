@@ -105,6 +105,6 @@ const iima = {
       "url": "https://www.iima.ac.in/academics/MBA-PGPX/admission"
     }
   ],
-  "checked": "2026-11-22"
+  "checked": "2026-12-06"
 };
 export default iima;

@@ -95,6 +95,6 @@ const iimc = {
       "url": "https://www.iimcal.ac.in/programs/pgpex/admissions/admissions-policy"
     }
   ],
-  "checked": "2026-11-22"
+  "checked": "2026-12-06"
 };
 export default iimc;
