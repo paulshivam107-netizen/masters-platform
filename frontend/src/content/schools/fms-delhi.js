@@ -12,8 +12,8 @@ const fmsDelhi = {
       duration: "Two years",
       experience:
         "No minimum work experience stated; eligibility is a bachelor's degree with at least 50% marks (reserved categories differ)",
-      intake: "251 sanctioned seats for 2026-28, plus supernumerary seats",
-      source: "https://www.fms.edu/static/programmes/MBA_2026.pdf",
+      intake: "251 sanctioned seats for 2027-29, plus supernumerary seats",
+      source: "https://www.fms.edu/static/programmes/MBA_2027.pdf",
     },
     {
       name: "MBA Executive",
@@ -22,9 +22,9 @@ const fmsDelhi = {
         "Two-year evening programme in four semesters; classes Monday to Friday evenings, longer on Saturday, in person at the North or South campus",
       duration: "Two years",
       experience:
-        "At least 5 years as an executive or administrator after the bachelor's degree, counted as on 1 April of the admission year; employer NOC needed",
-      intake: "200 seats (2026-28)",
-      source: "https://www.fms.edu/static/programmes/EXEC_HCA.pdf",
+        "At least 5 years as a manager, executive or administrator after the bachelor's degree, counted as on 1 April of the admission year; employer NOC needed",
+      intake: "200 seats (2027-29)",
+      source: "https://www.fms.edu/static/programmes/MBA_EXEC.pdf",
       interview: {
         points: [
           "The published criteria list no entrance test. Marks: Class XII 10, graduation 25, discussion on executive experience and statement of purpose 25, extempore 15, discussion on national and international business affairs 10.",
@@ -32,33 +32,33 @@ const fmsDelhi = {
           "Applicants submit a 150-word write-up, 'My Executive Experience and Statement of Purpose', with the online application.",
           "Applicants must be Delhi-NCR residents, and attending classes in person is compulsory.",
         ],
-        sources: ["https://www.fms.edu/static/programmes/EXEC_HCA.pdf"],
+        sources: ["https://www.fms.edu/static/programmes/MBA_EXEC.pdf"],
       },
     },
   ],
   seo: {
     title: "FMS Delhi MBA interview: SOP, extempore, PI",
     description:
-      "FMS Delhi MBA after CAT: a statement-of-purpose discussion, extempore and personal interview (15%), per the 2026-28 bulletin. Practise free.",
+      "FMS Delhi MBA after CAT: a statement-of-purpose discussion, extempore and personal interview (15%), per the 2027-29 bulletin. Practise free.",
   },
   interview: {
     points: [
-      "CAT 2025 is required; applicants without it are not considered. Shortlisting weights CAT sections VARC 40%, DILR 30%, QA 30%; women get 5 extra marks for shortlisting.",
+      "CAT 2026 is required; applicants without it are not considered. Shortlisting weights CAT sections VARC 40%, DILR 30%, QA 30%; women get 5 extra marks for shortlisting.",
       "Final selection weights: weighted CAT score 50%, Class X 10%, Class XII 10%, discussion on statement of purpose 10%, extempore 5%, personal interview 15%.",
       "The statement-of-purpose discussion, extempore and personal interview are each conducted individually for every candidate.",
       "Women who appear for the interview get 5 additional marks. Originals of certificates and mark sheets are checked at the interview.",
-      "The final list is declared after the process is complete for all candidates. These facts are from FMS's information bulletin for the MBA 2026-28 batch; the bulletin does not state the length, format or language of the three spoken components.",
+      "The final list is declared after the process is complete for all candidates. These facts are from FMS's information bulletin for the MBA 2027-29 batch; the bulletin does not state the length, format or language of the three spoken components.",
     ],
-    sources: ["https://www.fms.edu/static/programmes/MBA_2026.pdf"],
+    sources: ["https://www.fms.edu/static/programmes/MBA_2027.pdf"],
   },
   faq: [
     {
       q: "What is the FMS Delhi MBA interview process?",
-      a: "Candidates shortlisted on CAT go through three individual components: a discussion on their statement of purpose (10%), an extempore (5%) and a personal interview (15%), per FMS's bulletin for the 2026-28 batch.",
+      a: "Candidates shortlisted on CAT go through three individual components: a discussion on their statement of purpose (10%), an extempore (5%) and a personal interview (15%), per FMS's bulletin for the 2027-29 batch.",
     },
     {
       q: "Does FMS Delhi have a group discussion?",
-      a: "In the MBA 2026-28 bulletin, FMS lists no group discussion. The statement-of-purpose discussion, extempore and personal interview are each conducted individually.",
+      a: "In the MBA 2027-29 bulletin, FMS lists no group discussion. The statement-of-purpose discussion, extempore and personal interview are each conducted individually.",
     },
     {
       q: "How is the FMS Delhi MBA final selection weighted?",
@@ -83,18 +83,18 @@ const fmsDelhi = {
   },
   sources: [
     {
-      label: "FMS: MBA Full-Time information bulletin 2026-28 (PDF)",
-      url: "https://www.fms.edu/static/programmes/MBA_2026.pdf",
+      label: "FMS: MBA Full-Time information bulletin 2027-29 (PDF)",
+      url: "https://www.fms.edu/static/programmes/MBA_2027.pdf",
     },
     {
-      label: "FMS: MBA Executive and HCA information bulletin 2026-28 (PDF)",
-      url: "https://www.fms.edu/static/programmes/EXEC_HCA.pdf",
+      label: "FMS: MBA Executive information bulletin 2027-29 (PDF)",
+      url: "https://www.fms.edu/static/programmes/MBA_EXEC.pdf",
     },
     {
       label: "FMS: Final placement report 2024-26 (PDF)",
       url: "https://www.fms.edu/static/corporate-relations/placementReports/Final_Placement_Report_2024-2026.pdf",
     },
   ],
-  checked: "2026-11-22",
+  checked: "2026-12-06",
 };
 export default fmsDelhi;
