@@ -53,6 +53,6 @@ const yaleSom = {
       "url": "https://som.yale.edu/programs/mba/career-paths/employment-report-2025-26"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default yaleSom;

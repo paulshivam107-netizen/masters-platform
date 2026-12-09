@@ -71,6 +71,6 @@ const uvaDarden = {
       url: "https://www.darden.virginia.edu/sites/default/files/2025-11/UVA%20Darden%20Class%20of%202025%20FT%20Employment%20Outcome%20Data_web.pdf",
     },
   ],
-  checked: "2026-11-16",
+  checked: "2026-12-06",
 };
 export default uvaDarden;
