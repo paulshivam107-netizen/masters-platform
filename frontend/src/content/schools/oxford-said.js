@@ -38,6 +38,6 @@ const oxfordSaid = {
       "url": "https://www.sbs.ox.ac.uk/programmes/mbas/oxford-mba/how-apply"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default oxfordSaid;
