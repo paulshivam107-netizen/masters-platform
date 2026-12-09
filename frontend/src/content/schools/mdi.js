@@ -29,6 +29,7 @@ const mdi = {
           "Shortlisting uses the application details and CAT, GMAT or XAT scores.",
           "Shortlisted applicants are called for a Personal Interview, conducted online.",
           "Applicants may apply in any one admission phase; the phase does not affect the chance of an offer.",
+          "PGDM-BM 2027 phases: Phase 1 closes 10 December 2026 (result December 2026), Phase 2 closes 31 January 2027 (result February 2027), Phase 3 closes 15 April 2027 (result April 2027), Final Phase closes 15 June 2027 (result June 2027). Interviews run between December 2026 and June 2027.",
           "MDI publishes no weights for these stages on this page.",
         ],
         sources: [
@@ -109,6 +110,6 @@ const mdi = {
       url: "https://mdi.ac.in/programmes/post-graduate-diploma-in-management-business-management-pgdm-bm",
     },
   ],
-  checked: "2026-11-22",
+  checked: "2026-12-06",
 };
 export default mdi;

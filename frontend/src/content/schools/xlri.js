@@ -119,6 +119,6 @@ const xlri = {
       url: "https://pgdm-gm.xlri.ac.in/",
     },
   ],
-  checked: "2026-11-22",
+  checked: "2026-12-06",
 };
 export default xlri;
