@@ -17,6 +17,7 @@ import ShareFollowUp from "./ShareFollowUp";
 import PaidInterest from "./PaidInterest";
 import MockGoal from "./MockGoal";
 import { clearInterviewIntent } from "./interviewIntent";
+import { trackEvent } from "../../../app/telemetry";
 import DictationButton, { appendTranscript } from "./DictationButton";
 import "./InterviewStudio.css";
 import "./WorkspaceInterview.css";
@@ -174,6 +175,13 @@ export default function InterviewStudio({
   const [firstVisit, setFirstVisit] = useState(null);
   const [firstRunDone, setFirstRunDone] = useState(false);
   const firstAnswerBox = useRef(null);
+  // The first screen sends nothing until Send, so these events are the only record of who stopped where.
+  const firstTracked = useRef({});
+  const trackFirst = (name) => {
+    if (firstTracked.current[name]) return;
+    firstTracked.current[name] = true;
+    trackEvent(name);
+  };
   const active = useRef(true);
   const inFlight = useRef(false);
   const controllers = useRef(new Set());
@@ -494,10 +502,20 @@ export default function InterviewStudio({
   };
   const answerFirst = (event) => {
     event.preventDefault();
-    if (answer.trim())
-      startWith({ setup, question: null, profile: null }, answer);
+    if (!answer.trim()) return;
+    trackFirst("first_answer_sent");
+    startWith({ setup, question: null, profile: null }, answer);
+  };
+  // Dictation needs a session, so speaking starts the interview now; question 1 then shows with the mic.
+  const speakRequested = useRef(false);
+  const speakFirst = () => {
+    trackFirst("first_question_speak_chosen");
+    speakRequested.current = true;
+    setFirstRunDone(true);
+    startWith({ setup, question: null, profile: null });
   };
   const switchToResume = () => {
+    trackFirst("first_question_resume_chosen");
     setFirstRunDone(true);
     setPath("resume");
     wantResume();
@@ -624,9 +642,22 @@ export default function InterviewStudio({
   const waitingForHistory = Boolean(
     live && capabilities.first_question && firstVisit === null,
   );
+  // After "Answer by speaking", bring the Dictate button on screen and focus it once the session opens.
   useEffect(() => {
-    if (firstRun) firstAnswerBox.current?.focus();
-  }, [firstRun]);
+    if (!speakRequested.current || !session?.id || busy) return; // disabled while busy
+    const button = document.querySelector(
+      '[data-testid="dictation"] .wi-dictate__btn',
+    );
+    if (!button) return;
+    speakRequested.current = false;
+    button.scrollIntoView?.({ block: "center" });
+    button.focus();
+  }, [session?.id, busy]);
+  useEffect(() => {
+    if (!firstRun) return;
+    firstAnswerBox.current?.focus();
+    trackFirst("first_question_shown");
+  }, [firstRun]); // eslint-disable-line react-hooks/exhaustive-deps
   const sessionHadResume = Boolean(
     lastStart.current?.profile ||
     session?.context?.profile_set_id ||
@@ -744,6 +775,8 @@ export default function InterviewStudio({
                   disabled={disabled}
                   onChange={(event) => {
                     setAnswer(event.target.value);
+                    if (event.target.value.trim())
+                      trackFirst("first_answer_started");
                     writeUserValue(
                       user.id,
                       "first_answer_draft",
@@ -766,6 +799,16 @@ export default function InterviewStudio({
                   {busy || "Send answer"} <ArrowIcon />
                 </button>
                 {/* Hidden once typing starts: switching would throw the typed answer away. */}
+                {!answer.trim() && capabilities.voice && audio.supported && (
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--ghost ws-btn--sm"
+                    disabled={disabled}
+                    onClick={speakFirst}
+                  >
+                    Answer by speaking
+                  </button>
+                )}
                 {!answer.trim() && (
                   <button
                     type="button"

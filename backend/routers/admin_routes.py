@@ -71,16 +71,22 @@ def signup_funnel(db, now):
     users = db.query(User).filter(User.role != "admin")
     interviews = db.query(InterviewSession.user_id).join(User, User.id == InterviewSession.user_id).filter(User.role != "admin")
     tries = db.query(AdminEvent).filter(AdminEvent.event_name == "anon_try_answered")  # signed-out try, no user attached
+
+    def users_with(event_name):
+        return (db.query(AdminEvent.user_id).join(User, User.id == AdminEvent.user_id)
+                .filter(AdminEvent.event_name == event_name, User.role != "admin").distinct().count())
+
     return {
         "funnel_tried": tries.count(),
         "funnel_tried_7d": tries.filter(AdminEvent.created_at >= now - timedelta(days=7)).count(),
         "funnel_signups": users.count(),
         "funnel_signups_7d": users.filter(User.created_at >= now - timedelta(days=7)).count(),
         "funnel_verified": users.filter(User.email_verified == True).count(),  # noqa: E712
+        "funnel_saw_question": users_with("first_question_shown"),
+        "funnel_started_typing": users_with("first_answer_started"),
         "funnel_started": interviews.distinct().count(),
         "funnel_completed": interviews.filter(InterviewSession.status == "completed").distinct().count(),
-        "funnel_would_pay": db.query(AdminEvent.user_id).join(User, User.id == AdminEvent.user_id)
-        .filter(AdminEvent.event_name == "paid_interest_clicked", User.role != "admin").distinct().count(),
+        "funnel_would_pay": users_with("paid_interest_clicked"),
     }
 
 
