@@ -79,6 +79,6 @@ const hecParis = {
       "url": "https://www.hec.edu/en/master-s-programs/master-management/admissions"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default hecParis;

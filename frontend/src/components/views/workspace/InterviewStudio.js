@@ -17,6 +17,7 @@ import ShareFollowUp from "./ShareFollowUp";
 import PaidInterest from "./PaidInterest";
 import MockGoal from "./MockGoal";
 import { clearInterviewIntent } from "./interviewIntent";
+import { trackEvent } from "../../../app/telemetry";
 import DictationButton, { appendTranscript } from "./DictationButton";
 import "./InterviewStudio.css";
 import "./WorkspaceInterview.css";
@@ -132,7 +133,11 @@ export default function InterviewStudio({
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [answer, setAnswer] = useState("");
+  // An unsent first answer survives a reload (e.g. a trip to the inbox to verify the email).
+  const [answer, setAnswer] = useState(() => {
+    const saved = readUserValue(user.id, "first_answer_draft", "");
+    return typeof saved === "string" ? saved : "";
+  });
   const [dictating, setDictating] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [chosenQuestion, setChosenQuestion] = useState(null);
@@ -170,6 +175,13 @@ export default function InterviewStudio({
   const [firstVisit, setFirstVisit] = useState(null);
   const [firstRunDone, setFirstRunDone] = useState(false);
   const firstAnswerBox = useRef(null);
+  // The first screen sends nothing until Send, so these events are the only record of who stopped where.
+  const firstTracked = useRef({});
+  const trackFirst = (name) => {
+    if (firstTracked.current[name]) return;
+    firstTracked.current[name] = true;
+    trackEvent(name);
+  };
   const active = useRef(true);
   const inFlight = useRef(false);
   const controllers = useRef(new Set());
@@ -439,6 +451,7 @@ export default function InterviewStudio({
       updateSession(next);
       createRequest.current = null;
       if (!firstAnswer) return;
+      writeUserValue(user.id, "first_answer_draft", null);
       // The session's own answer box keeps the text, so a failed send retries from there.
       setAnswer(firstAnswer);
       await sendAnswer(
@@ -489,10 +502,20 @@ export default function InterviewStudio({
   };
   const answerFirst = (event) => {
     event.preventDefault();
-    if (answer.trim())
-      startWith({ setup, question: null, profile: null }, answer);
+    if (!answer.trim()) return;
+    trackFirst("first_answer_sent");
+    startWith({ setup, question: null, profile: null }, answer);
+  };
+  // Dictation needs a session, so speaking starts the interview now; question 1 then shows with the mic.
+  const speakRequested = useRef(false);
+  const speakFirst = () => {
+    trackFirst("first_question_speak_chosen");
+    speakRequested.current = true;
+    setFirstRunDone(true);
+    startWith({ setup, question: null, profile: null });
   };
   const switchToResume = () => {
+    trackFirst("first_question_resume_chosen");
     setFirstRunDone(true);
     setPath("resume");
     wantResume();
@@ -619,9 +642,22 @@ export default function InterviewStudio({
   const waitingForHistory = Boolean(
     live && capabilities.first_question && firstVisit === null,
   );
+  // After "Answer by speaking", bring the Dictate button on screen and focus it once the session opens.
   useEffect(() => {
-    if (firstRun) firstAnswerBox.current?.focus();
-  }, [firstRun]);
+    if (!speakRequested.current || !session?.id || busy) return; // disabled while busy
+    const button = document.querySelector(
+      '[data-testid="dictation"] .wi-dictate__btn',
+    );
+    if (!button) return;
+    speakRequested.current = false;
+    button.scrollIntoView?.({ block: "center" });
+    button.focus();
+  }, [session?.id, busy]);
+  useEffect(() => {
+    if (!firstRun) return;
+    firstAnswerBox.current?.focus();
+    trackFirst("first_question_shown");
+  }, [firstRun]); // eslint-disable-line react-hooks/exhaustive-deps
   const sessionHadResume = Boolean(
     lastStart.current?.profile ||
     session?.context?.profile_set_id ||
@@ -641,7 +677,12 @@ export default function InterviewStudio({
     >
       <header className="studio-heading">
         <div>
-          <h2 id="interview-studio-title">Mock interview</h2>
+          <h2
+            id="interview-studio-title"
+            className={firstRun ? "sr-only" : undefined}
+          >
+            Mock interview
+          </h2>
         </div>
         {session && (
           <button
@@ -700,14 +741,16 @@ export default function InterviewStudio({
               </button>
             </p>
           )}
-          <p className="studio-intro">
-            {live
-              ? "A live interviewer asks about you and follows up on your answers. Debrief at the end."
-              : "Practise one question at a time and return to your answers whenever you need."}
-          </p>
+          {!firstRun && (
+            <p className="studio-intro">
+              {live
+                ? "A live interviewer asks about you and follows up on your answers. Debrief at the end."
+                : "Practise one question at a time and return to your answers whenever you need."}
+            </p>
+          )}
           {firstRun && (
             <form
-              className="studio-conversation"
+              className="studio-conversation studio-conversation--first"
               onSubmit={answerFirst}
               data-testid="first-question"
             >
@@ -727,11 +770,20 @@ export default function InterviewStudio({
                   ref={firstAnswerBox}
                   aria-describedby="studio-first-question"
                   maxLength={3000}
-                  rows={7}
+                  rows={4}
                   value={answer}
                   disabled={disabled}
-                  onChange={(event) => setAnswer(event.target.value)}
-                  placeholder="Take your time. Use a specific example and explain your own contribution."
+                  onChange={(event) => {
+                    setAnswer(event.target.value);
+                    if (event.target.value.trim())
+                      trackFirst("first_answer_started");
+                    writeUserValue(
+                      user.id,
+                      "first_answer_draft",
+                      event.target.value.trim() ? event.target.value : null,
+                    );
+                  }}
+                  placeholder="Two or three sentences is enough to start: who you are, what you do now, and why an MBA."
                 />
                 <small className="studio-char-count">
                   {answer.length}/3,000 characters · Sent to OpenAI when you
@@ -746,14 +798,27 @@ export default function InterviewStudio({
                 >
                   {busy || "Send answer"} <ArrowIcon />
                 </button>
-                <button
-                  type="button"
-                  className="ws-btn ws-btn--ghost ws-btn--sm"
-                  disabled={disabled}
-                  onClick={switchToResume}
-                >
-                  Use my résumé instead
-                </button>
+                {/* Hidden once typing starts: switching would throw the typed answer away. */}
+                {!answer.trim() && capabilities.voice && audio.supported && (
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--ghost ws-btn--sm"
+                    disabled={disabled}
+                    onClick={speakFirst}
+                  >
+                    Answer by speaking
+                  </button>
+                )}
+                {!answer.trim() && (
+                  <button
+                    type="button"
+                    className="ws-btn ws-btn--ghost ws-btn--sm"
+                    disabled={disabled}
+                    onClick={switchToResume}
+                  >
+                    Use my résumé instead
+                  </button>
+                )}
               </div>
             </form>
           )}

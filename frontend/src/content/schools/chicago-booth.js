@@ -69,6 +69,6 @@ const chicagoBooth = {
       url: "https://www.chicagobooth.edu/why-booth/stories/mba-employment-report-2025",
     },
   ],
-  checked: "2026-11-16",
+  checked: "2026-12-06",
 };
 export default chicagoBooth;

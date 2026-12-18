@@ -50,6 +50,6 @@ const stanfordGsb = {
       "url": "https://www.gsb.stanford.edu/sites/default/files/2025-12/report-2025-mba-employment-report.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default stanfordGsb;

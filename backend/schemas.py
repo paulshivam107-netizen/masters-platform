@@ -222,6 +222,8 @@ class AdminOverviewResponse(BaseModel):
     funnel_signups: int
     funnel_signups_7d: int
     funnel_verified: int
+    funnel_saw_question: int
+    funnel_started_typing: int
     funnel_started: int
     funnel_completed: int
     funnel_would_pay: int

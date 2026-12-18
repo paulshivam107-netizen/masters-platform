@@ -48,6 +48,6 @@ const iimNagpur = {
       "url": "https://www.iimnagpur.ac.in/wp-content/uploads/2026/10/Final-Placement-Report_.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iimNagpur;

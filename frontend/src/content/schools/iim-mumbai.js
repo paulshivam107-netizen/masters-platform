@@ -47,6 +47,6 @@ const iimMumbai = {
       "url": "https://iimmumbai.ac.in/placement/storage/files/Placement_Report_Batch_of_2026.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iimMumbai;

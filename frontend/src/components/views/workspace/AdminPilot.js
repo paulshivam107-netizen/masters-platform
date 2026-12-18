@@ -978,8 +978,16 @@ export default function AdminPilot({ section, refresh, overview, onSelect }) {
             value={`${overview?.funnel_signups ?? "—"} (${overview?.funnel_signups_7d ?? "—"})`}
           />
           <Metric
-            label="Verified email"
+            label="Verified email or Google sign-in"
             value={overview?.funnel_verified ?? "—"}
+          />
+          <Metric
+            label="Saw question 1"
+            value={overview?.funnel_saw_question ?? "—"}
+          />
+          <Metric
+            label="Started typing an answer"
+            value={overview?.funnel_started_typing ?? "—"}
           />
           <Metric
             label="Started an interview"

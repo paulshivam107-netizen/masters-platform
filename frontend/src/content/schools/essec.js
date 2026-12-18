@@ -11,7 +11,7 @@ const essec = {
       format: "Full-time, on campus (Paris La Défense); September intake",
       duration: "12 months (extendable to 16 months)",
       experience:
-        "3 years of experience by the start of the programme; class average 6 years, average age 30",
+        "At least 3 years of post-university professional experience (internships excluded) and international experience; minimum age 25, average age 30",
       source: "https://www.essec.edu/en/programme/global-mba/",
     },
     {
@@ -20,7 +20,7 @@ const essec = {
         "Master in Management (MiM) - Grande École, admission with a degree; Flexible or Intensive track; campuses in France (Cergy) and Singapore",
       duration: "2 to 3 years (Flexible) or 1 year (Intensive)",
       experience:
-        "Flexible: little or no work experience. Intensive: at least 6 months of managerial experience, or 10 weeks of international study",
+        "Flexible: little or no work experience. Intensive: at least 6 months of professional experience before joining; Flexible: 8 months of professional experience completed during the programme",
       source:
         "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
       interview: {
@@ -40,7 +40,7 @@ const essec = {
       "30 to 40 minutes, in person or by video conference depending on where you live.",
       "Run by an Admissions Panel (faculty, alumni or students, career services, HR).",
       "The panel may include the Academic Director or faculty, Global MBA alumni or students, Talent Center (career services) staff, HR professionals or headhunters.",
-      "Once your complete application passes the panel's review you are contacted within 2 weeks for the interview; the result is notified within 2 weeks of it.",
+      "Once your complete application passes the panel's review you are contacted within 2 to 3 weeks for the interview; the result is notified within 2 weeks of it.",
       "ESSEC says the aim is to show your motivation: for an MBA, for ESSEC and what you hope to achieve. The page lists no sample questions.",
     ],
     sources: ["https://www.essec.edu/en/programme/global-mba/"],
@@ -81,6 +81,6 @@ const essec = {
       url: "https://www.essec.edu/en/program/master-in-management-admission-with-degree/",
     },
   ],
-  checked: "2026-11-16",
+  checked: "2026-12-06",
 };
 export default essec;

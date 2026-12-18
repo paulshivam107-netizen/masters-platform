@@ -56,6 +56,6 @@ const iimTrichy = {
       "url": "https://www.iimtrichy.ac.in/sites/default/files/reports/pdf/Interim%20Placement%20Report%20-Batch-2024-26_0.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iimTrichy;

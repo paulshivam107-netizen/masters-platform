@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import InterviewStudio from "./InterviewStudio";
 import * as api from "../../../api/interviewsApi";
 import { readUserValue, writeUserValue } from "../../../app/workspaceStorage";
+import { trackEvent } from "../../../app/telemetry";
+jest.mock("../../../app/telemetry", () => ({ trackEvent: jest.fn() }));
 jest.mock("../../../contexts/AuthContext", () => ({
   useAuth: () => ({ user: { id: 99, name: "Asha Rao" } }),
 }));
@@ -821,6 +823,122 @@ test("a first visit shows question 1 with the answer box focused and sends nothi
   expect(button("Use my résumé instead")).toBeDefined();
 });
 
+test("the first screen records seen, typing and sent once each, in order", async () => {
+  liveWithQ1();
+  api.createInterview.mockResolvedValue(
+    activeSession([{ id: "q1", role: "assistant", text: Q1 }]),
+  );
+  api.answerInterview.mockResolvedValue(
+    activeSession(
+      [
+        { id: "q1", role: "assistant", text: Q1 },
+        { id: "a1", role: "user", text: "I run a plant." },
+        { id: "q2", role: "assistant", text: "What did you decide?" },
+      ],
+      1,
+    ),
+  );
+  trackEvent.mockClear();
+  await render();
+  await typeFirst("I");
+  await typeFirst("I run a plant.");
+  await tick(() => button("Send answer").click());
+  expect(trackEvent.mock.calls.map(([name]) => name)).toEqual([
+    "first_question_shown",
+    "first_answer_started",
+    "first_answer_sent",
+  ]);
+});
+
+test("choosing the résumé on the first screen is recorded", async () => {
+  liveWithQ1();
+  trackEvent.mockClear();
+  await render();
+  await tick(() => button("Use my résumé instead").click());
+  expect(trackEvent.mock.calls.map(([name]) => name)).toEqual([
+    "first_question_shown",
+    "first_question_resume_chosen",
+  ]);
+});
+
+// Pretend this browser can record, as phones and desktop browsers on HTTPS do.
+const withRecording = () => {
+  const saved = {
+    secure: window.isSecureContext,
+    media: navigator.mediaDevices,
+    recorder: window.MediaRecorder,
+  };
+  Object.defineProperty(window, "isSecureContext", {
+    value: true,
+    configurable: true,
+  });
+  Object.defineProperty(navigator, "mediaDevices", {
+    value: { getUserMedia: jest.fn() },
+    configurable: true,
+  });
+  window.MediaRecorder = function MediaRecorder() {};
+  return () => {
+    Object.defineProperty(window, "isSecureContext", {
+      value: saved.secure,
+      configurable: true,
+    });
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: saved.media,
+      configurable: true,
+    });
+    window.MediaRecorder = saved.recorder;
+  };
+};
+
+test("Answer by speaking starts the interview at once and is recorded", async () => {
+  const restore = withRecording();
+  liveWithQ1();
+  api.createInterview.mockResolvedValue(
+    activeSession([{ id: "q1", role: "assistant", text: Q1 }]),
+  );
+  trackEvent.mockClear();
+  await render();
+  await tick(() => button("Answer by speaking").click());
+  expect(api.createInterview).toHaveBeenCalledTimes(1);
+  expect(api.answerInterview).not.toHaveBeenCalled();
+  expect(firstQuestion()).toBeNull();
+  expect(container.querySelector("#studio-answer")).not.toBeNull();
+  expect(document.activeElement.className).toContain("wi-dictate__btn");
+  expect(trackEvent.mock.calls.map(([name]) => name)).toEqual([
+    "first_question_shown",
+    "first_question_speak_chosen",
+  ]);
+  restore();
+});
+
+test("Answer by speaking is hidden without voice", async () => {
+  api.getInterviewCapabilities.mockResolvedValue({
+    chat: true,
+    voice: false,
+    first_question: Q1,
+  });
+  await render();
+  expect(firstQuestion()).not.toBeNull();
+  expect(button("Answer by speaking")).toBeUndefined();
+});
+
+test("Answer by speaking goes away once the first answer has text", async () => {
+  const restore = withRecording();
+  liveWithQ1();
+  await render();
+  expect(button("Answer by speaking")).toBeDefined();
+  await typeFirst("I run a plant.");
+  expect(button("Answer by speaking")).toBeUndefined();
+  restore();
+});
+
+test("Answer by speaking is hidden where the browser cannot record", async () => {
+  liveWithQ1();
+  await render();
+  expect(firstQuestion()).not.toBeNull();
+  expect(button("Answer by speaking")).toBeUndefined();
+});
+
 test("a first answer that fails to send stays in the session's answer box", async () => {
   liveWithQ1();
   api.createInterview.mockResolvedValue(
@@ -845,6 +963,45 @@ test("Use my résumé instead opens the résumé path", async () => {
       .checked,
   ).toBe(true);
   expect(button("Start interview")).toBeDefined();
+});
+
+test("Use my résumé instead goes away once the first answer has text", async () => {
+  liveWithQ1();
+  await render();
+  await typeFirst("I run a plant.");
+  expect(firstQuestion()).not.toBeNull();
+  expect(button("Use my résumé instead")).toBeUndefined();
+  await typeFirst("");
+  expect(button("Use my résumé instead")).toBeDefined();
+});
+
+test("a typed first answer is saved as a draft and restored after a reload", async () => {
+  liveWithQ1();
+  await render();
+  await typeFirst("I run a plant.");
+  expect(writeUserValue).toHaveBeenLastCalledWith(
+    99,
+    "first_answer_draft",
+    "I run a plant.",
+  );
+  await typeFirst("  ");
+  expect(writeUserValue).toHaveBeenLastCalledWith(
+    99,
+    "first_answer_draft",
+    null,
+  );
+});
+
+test("a saved first-answer draft is back in the box on the next visit", async () => {
+  liveWithQ1();
+  readUserValue.mockImplementation((_user, key, fallback) =>
+    key === "first_answer_draft" ? "Half written" : fallback,
+  );
+  await render();
+  expect(container.querySelector("#studio-first-answer").value).toBe(
+    "Half written",
+  );
+  readUserValue.mockImplementation((_user, _key, fallback) => fallback);
 });
 
 test("a returning user sees the usual setup", async () => {

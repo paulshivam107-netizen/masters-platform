@@ -1,9 +1,9 @@
 import { guides } from "../content/guides";
 import { schools, india } from "../content/schools";
 import { indiaHub } from "../content/indiaHub";
-import { monthYear } from "../content/dates";
 import { practice } from "../content/practice";
 import * as defaults from "../content/site";
+const latest = (dates) => dates.filter(Boolean).sort().pop();
 const publicPages = {
   "/": {
     title: "Practise MBA interviews with résumé-based questions",
@@ -15,6 +15,7 @@ const publicPages = {
     title: "MBA interview and application guides, with free templates",
     description:
       "Interview story templates, résumé follow-up practice and application checklists, including a checklist for Indian MBA routes. Read and download without an account.",
+    updated: latest(guides.map((guide) => guide.updated)),
     kind: "website",
   },
   "/privacy": {
@@ -40,33 +41,32 @@ publicPages["/schools"] = {
   title: "School interview preparation guides",
   description:
     "Interview preparation pages for individual MBA schools: programmes, what each school says about its interview and where graduates go, with sources. Independent, not affiliated with any school.",
+  updated: latest(schools.map((school) => school.checked)),
   kind: "website",
 };
 // Searchers ask what a school's interview is like. Lead with the programme and the school's own
-// first interview facts (the school-level block describes the flagship programme), then the month
-// they were checked.
-const schoolDescription = ({ shortName, programmes, interview, checked }) => {
+// first interview facts (the school-level block describes the flagship programme), then a free-practice
+// hook. Kept under ~155 characters so Google shows it whole; a school's own `seo.description` wins.
+const hook = "Practise free.";
+const schoolDescription = ({ shortName, programmes, interview, seo }) => {
+  if (seo?.description) return seo.description;
   const lead = `${shortName} ${programmes[0].name} interview:`;
-  const [first, second, third] = interview?.points || [];
-  const when = `Checked ${monthYear(checked)}.`;
   return (
-    [
-      first && second && `${lead} ${first} ${second} ${when}`,
-      // The longest sourced fact that still fits; a later point beats a generic line.
-      ...[first, second, third].flatMap((point) =>
-        point ? [`${lead} ${point} ${when}`, `${lead} ${point}`] : [],
-      ),
-    ].find((text) => text && text.length <= 200) ||
-    `${lead} the format as ${shortName} describes it, with source links. ${when} Practise the follow-ups.`
+    (interview?.points || [])
+      .slice(0, 3)
+      .map((point) => `${lead} ${point} ${hook}`)
+      .find((text) => text.length <= 155) ||
+    `${lead} the format as ${shortName} describes it, with source links. ${hook}`
   );
 };
 for (const school of schools)
   publicPages[`/schools/${school.slug}`] = {
     // Indian searchers ask by programme ("IIMB EPGP interview"), so name it in the title.
     title:
-      school.region === "India"
-        ? `${school.shortName} ${school.programmes[0].name} interview: format and what to expect`
-        : `${school.shortName} MBA interview: what to expect`,
+      school.seo?.title ||
+      (school.region === "India"
+        ? `${school.shortName} ${school.programmes[0].name} interview: process, questions`
+        : `${school.shortName} MBA interview: what to expect`),
     description: schoolDescription(school),
     updated: school.checked,
     kind: "website",
@@ -164,7 +164,13 @@ function metadata(pathname, config = defaults) {
       description,
       url: canonical,
       ...(page.updated ? { dateModified: page.updated } : {}),
-      ...(page.kind === "article" ? { publisher } : {}),
+      ...(page.kind === "article"
+        ? {
+            publisher,
+            author: publisher,
+            image: `${origin}/social-preview-v2.png`,
+          }
+        : {}),
       ...(page.about
         ? {
             about: { "@type": "EducationalOrganization", name: page.about },

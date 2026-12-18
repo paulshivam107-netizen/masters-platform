@@ -51,6 +51,6 @@ const iimVisakhapatnam = {
       "url": "https://www.iimv.ac.in/placement-report-data-view?report=eyJpdiI6IkRCaTFrcDVWVkZieldFS1ZhYzhFZmc9PSIsInZhbHVlIjoiWldqVjFpbVdENXh2TzZ5Y0MyV0hpZz09IiwibWFjIjoiNThkNGYxZTA2YWJmNzA1ZTM2N2I2MTMwNzBjZWZiN2JlOTQ2Y2YwMzJlOWNhMjg1NTlhNGM1NTMyMDY1NDc4ZiIsInRhZyI6IiJ9"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iimVisakhapatnam;

@@ -51,6 +51,6 @@ const nyuStern = {
       "url": "https://drive.google.com/file/d/1gRpVu5atAisSjb1cN4Tp2X1viDVOrhvE/view?usp=sharing"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default nyuStern;
