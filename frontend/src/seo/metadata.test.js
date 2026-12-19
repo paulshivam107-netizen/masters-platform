@@ -7,6 +7,7 @@ import {
 } from "./metadata";
 import { schools, india } from "../content/schools";
 import { indiaHub } from "../content/indiaHub";
+import { guides } from "../content/guides";
 const live = {
   siteName: "MockMBA",
   siteUrl: "https://admissions-demo.org",
@@ -165,4 +166,14 @@ test("a school with quick answers emits FAQPage markup that matches the page", (
       (n) => n["@type"] === "FAQPage",
     ),
   ).toBe(false);
+});
+
+test("guide titles and descriptions fit in search results", () => {
+  for (const guide of guides) {
+    expect([guide.slug, guide.title.length <= 60]).toEqual([guide.slug, true]);
+    expect([guide.slug, guide.description.length <= 160]).toEqual([
+      guide.slug,
+      true,
+    ]);
+  }
 });
