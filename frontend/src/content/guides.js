@@ -1832,7 +1832,7 @@ const guides = [
     slug: "mba-mock-interview-how-to-practise",
     title: "MBA mock interview: how to practise and what to review",
     description:
-      "How to run a useful MBA mock interview: set it up, time it, record it, and review your answers. A plan for CAT/PI and international applicants, with practice questions.",
+      "How to run a useful MBA mock interview: set it up, time it, record it and review your answers. For CAT/PI and international applicants, with practice questions.",
     updated: "2026-12-19",
     readingTime: "5 min",
     summary:
@@ -2077,7 +2077,7 @@ const guides = [
     slug: "yale-som-mba-interview",
     title: "Yale SOM MBA interview: video questions and interview",
     description:
-      "What Yale SOM says about its MBA interview, the video questions and the Behavioral Assessment, how invitations work, and how to prepare, with practice questions.",
+      "What Yale SOM says about its MBA interview, video questions and Behavioral Assessment, how invitations work, and how to prepare, with practice questions.",
     updated: "2026-12-19",
     readingTime: "5 min",
     summary:
@@ -2155,7 +2155,7 @@ const guides = [
     slug: "tuck-mba-interview",
     title: "Tuck MBA interview: format, timing and practice questions",
     description:
-      "What Tuck says about its Full-Time MBA interview: guaranteed and invitational paths, notification timing by round, 30 to 45 minutes, resume-based. How to prepare.",
+      "What Tuck says about its Full-Time MBA interview: guaranteed and invitational paths, notification timing by round, 30 to 45 minutes, resume-based.",
     updated: "2026-12-19",
     readingTime: "5 min",
     summary:
@@ -2232,7 +2232,7 @@ const guides = [
     slug: "darden-mba-interview",
     title: "Darden MBA interview: format, invitations and questions",
     description:
-      "What UVA Darden says about its Full-Time MBA interview: up to 45 minutes, anonymous, no application review by the interviewer, invitation-only rounds. How to prepare.",
+      "What UVA Darden says about its Full-Time MBA interview: up to 45 minutes, anonymous, interviewer has not read your file, invitation-only rounds.",
     updated: "2026-12-19",
     readingTime: "4 min",
     summary:
