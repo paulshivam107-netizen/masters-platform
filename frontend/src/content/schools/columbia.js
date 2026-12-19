@@ -15,15 +15,15 @@ const columbia = {
   ],
   "interview": null,
   "careers": {
-    "report": "Columbia Business School 2024 Employment Report",
-    "year": "Class of 2024",
+    "report": "Columbia Business School 2025 Employment Report",
+    "year": "Class of 2025",
     "sectors": [
-      "Industry share of offers: financial services 35.9% (investment banking 17.4%), consulting 30.6%, technology 10.0%, consumer products 5.2%.",
-      "Function share: consulting 39.2%, finance 36.9% (investment banking 20.6%), marketing 12.5%, management 6.9%.",
-      "Three months after graduation: 89.0% had offers and 86.4% had accepted; median base salary $175,000."
+      "Industry share of offers: financial services 35.4% (investment banking 17.1%), consulting 33.2%, technology 10.2%, consumer products 3.7%.",
+      "Function share: consulting 40.1%, finance 37.6% (investment banking 19.1%), marketing 10.3%, management 5.7%.",
+      "Three months after graduation: 92% had offers and 90% had accepted; median base salary $175,000."
     ],
-    "note": "Includes sponsored students. A 2025 report exists on the school's site but was not retrievable here (HTTP 403), so Class of 2024 is the latest read.",
-    "source": "https://business.columbia.edu/sites/default/files-efs/imce-uploads/CMC/cmc-employment-report-2025-3-ada2.pdf"
+    "note": "Includes sponsored students.",
+    "source": "https://business.columbia.edu/recruiters/employment-report"
   },
   "sources": [
     {
@@ -31,8 +31,8 @@ const columbia = {
       "url": "https://students.business.columbia.edu/sites/students/files-efs/imce-uploads/bulletins/mba-student-handbook-7-tagged.pdf"
     },
     {
-      "label": "Columbia Business School: 2024 Employment Report (PDF)",
-      "url": "https://business.columbia.edu/sites/default/files-efs/imce-uploads/CMC/cmc-employment-report-2025-3-ada2.pdf"
+      "label": "Columbia Business School: 2025 Employment Report (Class of 2025)",
+      "url": "https://business.columbia.edu/recruiters/employment-report"
     }
   ],
   "checked": "2026-10-18"

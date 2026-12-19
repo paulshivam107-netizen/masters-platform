@@ -27,11 +27,11 @@ const escp = {
       "name": "MBA in International Management",
       "format": "Full-time MBA, on campus or hybrid, across up to three of five European campuses; single September intake",
       "duration": "10 months (10 to 22 months depending on options)",
-      "experience": "Minimum 3 years of work experience; class average 6 years, average age 30",
+      "experience": "At least 2 years of full-time experience with a 4-year degree (240 ECTS) or Master's, 3 years with a 3-year degree (180 ECTS); class average 6 years, average age 30",
       "source": "https://escp.eu/programmes/MBA-in-international-management",
       "interview": {
         "points": [
-          "Online application, then selected candidates are invited to a personal interview.",
+          "Online application, then selected candidates are invited to a personal interview, usually 1 to 2 weeks after the application deadline.",
           "The school says it looks at your clarity, motivation and rationale for choosing the ESCP MBA; admission decisions are final.",
           "Decision is given within three weeks after the session."
         ],
@@ -73,6 +73,6 @@ const escp = {
       "url": "https://escp.eu/programmes/MBA-in-international-management"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default escp;

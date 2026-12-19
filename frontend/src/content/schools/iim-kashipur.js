@@ -50,6 +50,6 @@ const iimKashipur = {
       "url": "https://www.iimkashipur.ac.in/uploads/report/176597088439.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iimKashipur;

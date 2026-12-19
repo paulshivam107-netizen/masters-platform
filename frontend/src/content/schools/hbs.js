@@ -26,11 +26,11 @@ const hbs = {
     ]
   },
   "careers": {
-    "report": "HBS Employment Data (Career Journey page), Class of 2025",
-    "year": "Class of 2025",
+    "report": "HBS Employment Data (Career Journey page), Class of 2026",
+    "year": "Class of 2026",
     "sectors": [
-      "Financial Services 34% and Technology 22% are the largest grouped sectors",
-      "Consulting 21%, Health Care 6%, Manufacturing 5%, Nonprofit / Government 4%",
+      "Financial Services 27% and Technology 25% are the largest grouped sectors",
+      "Consulting 20%, Health Care 7%, Manufacturing 4%, Nonprofit / Government 4%",
       "HBS's Career Journey page does not give a function breakdown"
     ],
     "source": "https://www.hbs.edu/mba/career-journey"
@@ -49,10 +49,10 @@ const hbs = {
       "url": "https://www.hbs.edu/mba/your-interview/logistics"
     },
     {
-      "label": "HBS: Career Journey (Class of 2025 employment)",
+      "label": "HBS: Career Journey (Class of 2026 employment)",
       "url": "https://www.hbs.edu/mba/career-journey"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default hbs;

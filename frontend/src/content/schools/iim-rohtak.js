@@ -51,6 +51,6 @@ const iimRohtak = {
       "url": "https://iimrohtak.ac.in/panel/assets/images/placement/Final%20Placement%20Report%202024-26.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iimRohtak;

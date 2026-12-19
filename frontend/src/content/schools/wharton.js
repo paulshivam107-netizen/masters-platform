@@ -16,7 +16,7 @@ const wharton = {
   "interview": {
     "points": [
       "Interviews for the MBA program are offered by invitation only.",
-      "The Team-Based Discussion is a 35-minute virtual group exercise with 5-6 fellow MBA applicants, with a prompt and a team outcome to reach.",
+      "The Team-Based Discussion is a 20-minute virtual group exercise with 5-6 fellow MBA applicants, with a prompt and a team outcome to reach.",
       "Groups are assigned randomly, and the page says no specific role is expected of you.",
       "After the Team-Based Discussion, applicants have a 10-minute one-on-one interview with a member of the admissions team."
     ],
@@ -49,6 +49,6 @@ const wharton = {
       "url": "https://storage.pardot.com/327371/1776198122hoMeKEA9/2025_MBA_Career_Report.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default wharton;

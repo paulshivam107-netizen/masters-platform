@@ -62,7 +62,15 @@ function html(route, body) {
     })
       .filter(([, v]) => v)
       .map(([key, v]) => `<meta property="og:${key}" content="${esc(v)}">`),
+    `<meta property="og:site_name" content="${esc(config.siteName || "MockMBA")}">`,
     `<meta name="twitter:card" content="${m.image ? "summary_large_image" : "summary"}">`,
+    ...Object.entries({
+      title: m.title,
+      description: m.description,
+      image: m.image,
+    })
+      .filter(([, v]) => v)
+      .map(([key, v]) => `<meta name="twitter:${key}" content="${esc(v)}">`),
     ...(m.canonical
       ? [`<link rel="canonical" href="${esc(m.canonical)}">`]
       : []),

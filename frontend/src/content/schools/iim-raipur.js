@@ -58,6 +58,6 @@ const iimRaipur = {
       "url": "https://alumni.iimraipur.edu.in/IIMRaipurAnualReport/FP_Report_2023-25.pdf"
     }
   ],
-  "checked": "2026-10-18"
+  "checked": "2026-12-06"
 };
 export default iimRaipur;

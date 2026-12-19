@@ -115,13 +115,18 @@ test("page titles name the brand exactly once", () => {
     "Privacy: how your data is handled | MockMBA",
   );
 });
+test("no public page says pilot", () => {
+  for (const path of ["/", "/guides", "/privacy", "/help", "/schools"])
+    expect(/pilot/i.test(metadata(path, live).description)).toBe(false);
+});
 test("school pages name the programme, carry a checked date and breadcrumbs", () => {
   for (const school of schools) {
     const m = metadata(`/schools/${school.slug}`, live);
-    expect(m.description).toContain(
-      `${school.shortName} ${school.programmes[0].name} interview:`,
-    );
-    expect(m.description.length).toBeLessThanOrEqual(200);
+    expect(m.description).toContain(school.shortName);
+    expect(m.description).toContain("Practise free.");
+    expect(m.description.length).toBeLessThanOrEqual(155);
+    expect(m.title.length).toBeLessThanOrEqual(70);
+    expect(/pilot/i.test(m.title + m.description)).toBe(false);
     const nodes = m.jsonLd["@graph"];
     expect(nodes.map((n) => n["@type"])).toContain("BreadcrumbList");
     expect(nodes.find((n) => n["@type"] === "WebPage").dateModified).toBe(
@@ -129,8 +134,14 @@ test("school pages name the programme, carry a checked date and breadcrumbs", ()
     );
   }
   expect(metadata("/schools/isb", live).title).toBe(
-    "ISB PGP interview: format and what to expect | MockMBA",
+    "ISB PGP interview: process, questions | MockMBA",
   );
+  // A school's own seo fields override the template.
+  const sibm = metadata("/schools/sibm-pune", live);
+  expect(sibm.title).toBe(
+    "SIBM Pune interview dates 2027 and GE-PI format | MockMBA",
+  );
+  expect(sibm.description).toContain("SNAP 2026");
 });
 test("the Indian mock interview hub is indexed and lists every Indian school", () => {
   const m = metadata(indiaHub.path, live);
@@ -138,4 +149,20 @@ test("the Indian mock interview hub is indexed and lists every Indian school", (
   expect(m.canonical).toBe(live.siteUrl + indiaHub.path);
   const list = m.jsonLd["@graph"].find((n) => n["@type"] === "ItemList");
   expect(list.itemListElement).toHaveLength(india.length);
+});
+
+test("a school with quick answers emits FAQPage markup that matches the page", () => {
+  const booth = schools.find((s) => s.slug === "chicago-booth");
+  const faq = metadata("/schools/chicago-booth", live).jsonLd["@graph"].find(
+    (n) => n["@type"] === "FAQPage",
+  );
+  expect(faq.mainEntity.map((q) => q.name)).toEqual(booth.faq.map((f) => f.q));
+  expect(faq.mainEntity[0].acceptedAnswer.text).toBe(booth.faq[0].a);
+  // A school without quick answers gets no FAQPage node.
+  const none = schools.find((s) => !s.faq?.length);
+  expect(
+    metadata(`/schools/${none.slug}`, live).jsonLd["@graph"].some(
+      (n) => n["@type"] === "FAQPage",
+    ),
+  ).toBe(false);
 });
