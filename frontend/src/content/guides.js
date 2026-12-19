@@ -179,8 +179,7 @@ const guides = [
   },
   {
     slug: "mba-interview-from-resume",
-    title:
-      "MBA interview questions from your résumé: one line, three follow-ups",
+    title: "MBA interview questions from your résumé, with follow-ups",
     description:
       "A worked example showing how one résumé line becomes three levels of MBA interview follow-up questions, how to prepare each line and the traps to avoid.",
     updated: "2026-10-15",
@@ -299,9 +298,9 @@ const guides = [
   },
   {
     slug: "mba-interview-for-freshers",
-    title: "MBA interview preparation for freshers and early-career applicants",
+    title: "MBA interview prep for freshers with little work experience",
     description:
-      "How freshers and applicants with little work experience can prepare for two-year MBA interviews using coursework, clubs, internships and family responsibilities, with fictional examples.",
+      "How freshers can prepare for two-year MBA interviews using coursework, clubs, internships and family responsibilities, with fictional examples.",
     updated: "2026-10-15",
     readingTime: "7 min",
     summary:
@@ -390,7 +389,7 @@ const guides = [
     slug: "mba-interview-work-experience",
     title: "MBA interview preparation for experienced applicants",
     description:
-      "How applicants with several years of work experience can explain ownership, rejected alternatives, outcomes and why an MBA now, with fictional examples for one-year and executive MBA interviews.",
+      "How experienced applicants can explain ownership, rejected options, outcomes and why an MBA now, with fictional examples for one-year and executive MBAs.",
     updated: "2026-10-15",
     readingTime: "7 min",
     summary:
@@ -562,7 +561,7 @@ const guides = [
     slug: "iim-personal-interview-questions",
     title: "IIM personal interview: the kinds of questions panels ask",
     description:
-      "The kinds of questions commonly asked in IIM personal interviews, grouped by background, academics, work experience, why MBA and current affairs, with how to prepare each.",
+      "Questions commonly asked in IIM personal interviews, grouped by background, academics, work experience, why MBA and current affairs, and how to prepare.",
     updated: "2026-12-05",
     readingTime: "7 min",
     summary:
@@ -788,7 +787,7 @@ const guides = [
     slug: "snap-sibm-pune-ge-piwat",
     title: "SNAP to SIBM Pune: how the GE-PIWAT works",
     description:
-      "How SIBM Pune selects for its MBA after SNAP: what SIBM says about the Group Exercise, Personal Interview and Written Ability Test, what it does not publish, and how to prepare.",
+      "How SIBM Pune selects for its MBA after SNAP: what it says about the Group Exercise, Personal Interview and WAT, what it leaves out, and how to prepare.",
     updated: "2026-12-09",
     readingTime: "5 min",
     summary:
@@ -856,10 +855,9 @@ const guides = [
   },
   {
     slug: "xat-xlri-interview",
-    title:
-      "XAT to XLRI: what XLRI says about interviews for PGDM (BM) and (HRM)",
+    title: "XAT to XLRI: interviews for PGDM (BM) and PGDM (HRM)",
     description:
-      "What XLRI Jamshedpur publishes about shortlisting and interviews for XAT 2027 candidates, what it leaves out, and how to prepare for the PGDM (BM) and PGDM (HRM) interview.",
+      "What XLRI Jamshedpur publishes about shortlisting and interviews for XAT 2027 candidates, what it leaves out, and how to prepare for the interview.",
     updated: "2026-12-05",
     readingTime: "5 min",
     summary:
@@ -926,7 +924,7 @@ const guides = [
     slug: "fms-delhi-mdi-gurgaon-selection",
     title: "FMS Delhi and MDI Gurgaon: how selection works after CAT",
     description:
-      "What FMS Delhi (MBA) and MDI Gurgaon (PGDM) say about post-CAT selection for the 2027-29 batch: weightages, the interview components, centres and what each leaves unpublished.",
+      "What FMS Delhi (MBA) and MDI Gurgaon (PGDM) say about post-CAT selection for 2027-29: weightages, interview components, centres and what is unpublished.",
     updated: "2026-12-09",
     readingTime: "6 min",
     summary:
@@ -1003,7 +1001,7 @@ const guides = [
     slug: "iim-interview-call-7-day-plan",
     title: "Your IIM interview call has arrived: a 7-day plan",
     description:
-      "A day-by-day plan for the week after your IIM or other B-school interview call arrives: read the letter, fix your story, practise the PI and WAT, and prepare logistics.",
+      "A day-by-day plan for the week after your IIM or B-school interview call: read the letter, fix your story, practise the PI and WAT, sort logistics.",
     updated: "2026-12-05",
     readingTime: "5 min",
     summary:
@@ -1643,8 +1641,7 @@ const guides = [
   },
   {
     slug: "lbs-mba-interview",
-    title:
-      "London Business School MBA interview: what to expect and how to prepare",
+    title: "London Business School MBA interview and how to prepare",
     description:
       "What London Business School says about the MBA interview, the August 2027 round dates, and how to prepare, with practice questions.",
     updated: "2026-12-09",
