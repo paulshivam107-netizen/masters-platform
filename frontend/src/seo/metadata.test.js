@@ -115,6 +115,10 @@ test("page titles name the brand exactly once", () => {
     "Privacy: how your data is handled | MockMBA",
   );
 });
+test("no public page says pilot", () => {
+  for (const path of ["/", "/guides", "/privacy", "/help", "/schools"])
+    expect(/pilot/i.test(metadata(path, live).description)).toBe(false);
+});
 test("school pages name the programme, carry a checked date and breadcrumbs", () => {
   for (const school of schools) {
     const m = metadata(`/schools/${school.slug}`, live);

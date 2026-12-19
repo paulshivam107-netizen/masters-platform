@@ -1249,9 +1249,9 @@ const guides = [
   },
   {
     slug: "iim-kozhikode-pgp-interview",
-    title: "IIM Kozhikode PGP interview: what to expect and how to prepare",
+    title: "IIM Kozhikode PGP interview dates 2027 and selection process",
     description:
-      "What IIM Kozhikode says about the PGP interview for the 2027-29 batch, a half-day process with a Personal Interview, how the final score is weighted, and how to prepare.",
+      "IIMK says the PGP interview shortlist is due around the second week of January 2027. The half-day PI, how the score is weighted, and how to prepare.",
     updated: "2026-12-09",
     readingTime: "5 min",
     summary:
@@ -1345,9 +1345,9 @@ const guides = [
   },
   {
     slug: "spjimr-pgdm-interview",
-    title: "SPJIMR PGDM interview: what to expect and how to prepare",
+    title: "SPJIMR PGDM interview dates 2027 and selection criteria",
     description:
-      "What SPJIMR says about selection for the PGDM 2027-29 batch: profile shortlists, CAT or GMAT cut-offs, the interview window, and how to prepare, with practice questions.",
+      "SPJIMR says PGDM interviews are usually in January and February, results in March. How profile shortlists and CAT or GMAT cut-offs work, and how to prepare.",
     updated: "2026-12-09",
     readingTime: "5 min",
     summary:
@@ -1445,9 +1445,9 @@ const guides = [
   },
   {
     slug: "nmims-mba-interview",
-    title: "NMIMS Mumbai MBA selection: NMAT and the second stage",
+    title: "NMIMS MBA selection process and interview dates, batch 2027",
     description:
-      "What NMIMS says about selection for its MBA (batch 2027) through NMAT by GMAC: shortlisting, the second stage, the merit list, and how to prepare, with practice questions.",
+      "NMIMS selects its MBA on NMAT, then an in-person interview and/or competency test. What NMIMS has published, which dates are still to come, and how to prepare.",
     updated: "2026-12-09",
     readingTime: "5 min",
     summary:
@@ -1550,9 +1550,9 @@ const guides = [
   },
   {
     slug: "insead-mba-interview",
-    title: "INSEAD MBA interview: what to expect and how to prepare",
+    title: "INSEAD MBA interview: Kira video, alumni rounds, 2027 dates",
     description:
-      "What INSEAD says about the MBA video assessment and the two alumni interviews, the August 2027 intake dates, and how to prepare, with practice questions.",
+      "INSEAD MBA Round 3 closes 19 January 2027, with interview decisions on 19 February. What the Kira video and two alumni interviews involve, and how to prepare.",
     updated: "2026-12-09",
     readingTime: "5 min",
     summary:
