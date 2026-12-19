@@ -2090,7 +2090,7 @@ const guides = [
           "These facts are for the Yale SOM MBA, from its application guide (checked 19 December 2026). The page lists three deadlines: 15 September 2026, 6 January 2027 and 7 April 2027.",
         ],
         list: [
-          "The Behavioral Assessment is an online exercise run by ETS. Yale says it is never the deciding factor and is used with the rest of your profile.",
+          "The Behavioral Assessment is an online exercise that takes about 25 minutes. Yale says it is never the deciding factor and is used with the rest of your profile.",
           "The video questions come after you submit and pay the fee: two previously recorded questions from admissions team members, 60 seconds to answer each. Yale says they are not a substitute for the interview and are used with a light touch.",
           "Interviews are by invitation on a rolling basis through each round. Yale says a late invitation is not a cause for concern.",
           "An interview is 30 minutes with a current second-year student, recent alum or Admissions Committee member. It is blind: the interviewer sees only your résumé.",
