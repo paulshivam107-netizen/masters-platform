@@ -1828,6 +1828,484 @@ const guides = [
     cta: "Practise for your HEC Paris interview",
     next: "/app/interviews",
   },
+  {
+    slug: "mba-mock-interview-how-to-practise",
+    title: "MBA mock interview: how to practise and what to review",
+    description:
+      "How to run a useful MBA mock interview: set it up, time it, record it and review your answers. For CAT/PI and international applicants, with practice questions.",
+    updated: "2026-12-19",
+    readingTime: "5 min",
+    summary:
+      "A mock interview is useful only if you review it. Run it aloud with a timer, record it, and check three things afterwards: did you answer the question asked, can you back every claim, and are you too long.",
+    sections: [
+      {
+        id: "why",
+        title: "What a mock interview is for",
+        paragraphs: [
+          "A mock interview shows you how your answers sound out loud. Most weak answers are not wrong, they are long, vague or unsupported, and you only notice that when you hear yourself. Schools differ in format, so check what your own school says on its MockMBA school page or its official site before you decide what to practise.",
+        ],
+      },
+      {
+        id: "set-up",
+        title: "How to set one up",
+        ordered: true,
+        list: [
+          "Pick the target: one school and one programme, for example a two-year PGP or a full-time MBA. Read that school’s official interview page first.",
+          "Keep your résumé or application form open beside you, because the panel may ask about any line on it.",
+          "Set a timer for 20 to 30 minutes and do not pause it. Answer aloud, not in your head.",
+          "Record audio or video. Do not skip this step. It is the part that makes the mock useful.",
+          "Ask for follow-ups. Whoever asks the questions, a friend, a mentor or software, should push on your last answer, not move on.",
+        ],
+      },
+      {
+        id: "review",
+        title: "What to check afterwards",
+        paragraphs: [
+          "Play the recording back once and mark each answer against these checks. This is our method, not a school’s.",
+        ],
+        list: [
+          "Did you answer the question that was asked, in the first two sentences?",
+          "Is every claim backed by one concrete example, with your own role and a number you can defend?",
+          "Is the answer under about two minutes, with no long warm-up?",
+          "Would you be comfortable if the next question dug into it?",
+          "Fix the two weakest answers, then redo only those.",
+        ],
+      },
+      {
+        id: "questions",
+        title: "Practice questions (ours, not any school’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. No school has said it asks them.",
+        ],
+        list: [
+          "Tell me about yourself in two minutes.",
+          "Why an MBA, and why now?",
+          "Why this school and this programme?",
+          "Walk me through one line on your résumé and what you personally did.",
+          "Tell me about a time something went wrong and what you did.",
+          "What is one current business topic you follow, and what is your view?",
+          "What do you want to do after the programme, and why that?",
+          "What would you like to ask me?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts questions from it and follows up on your answers, by typed chat or turn-based voice, with a saved transcript to review. It is independent and not affiliated with any school, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+      [
+        "/guides/iim-interview-call-7-day-plan",
+        "A 7-day plan after your IIM interview call",
+      ],
+    ],
+    cta: "Start a mock interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "what-is-wat-gd-pi-mba-admissions",
+    title: "What is WAT, GD and PI in MBA admissions? How to prepare",
+    description:
+      "What WAT, GD and PI mean in Indian MBA admissions, how schools weigh them (MDI as an example), and a plain way to prepare for each round, with practice prompts.",
+    updated: "2026-12-19",
+    readingTime: "5 min",
+    summary:
+      "WAT is a timed written essay, GD is a group discussion (some schools call it a group exercise) and PI is a one-on-one personal interview. Schools run them after CAT and weigh them differently, so read your own school’s page.",
+    sections: [
+      {
+        id: "meanings",
+        title: "What the three rounds are",
+        list: [
+          "WAT, Written Ability or Written Analysis Test: a short essay on a topic, written against a clock. Schools use different names for it.",
+          "GD, Group Discussion: a small group is given a topic and discusses it while assessors watch. Some schools call this a Group Exercise.",
+          "PI, Personal Interview: a one-on-one or panel conversation about you, your résumé, your reasons for an MBA and sometimes current affairs.",
+        ],
+        paragraphs: [
+          "These are common labels, not one national format. Each school sets its own rounds, order, length and weights.",
+        ],
+      },
+      {
+        id: "example",
+        title: "One example: MDI Gurgaon’s PGDM",
+        paragraphs: [
+          "MDI Gurgaon’s PGDM page for the 2027-29 batch (checked 19 December 2026) says shortlisted candidates are called for a Group Discussion, Written Analysis Test and Personal Interview between February and April 2027. Its proposed final weightage includes GD 10%, Written Analysis Test 5%, Behavioural Assessment Test 5% and PI 20%. Other schools weigh these differently, and some, such as IIM Indore for its PGP, list a personal interview without a GD. See the school pages and guides below, and the official page of the school you applied to.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not any school’s)",
+        ordered: true,
+        list: [
+          "WAT: write two answers of 200 to 300 words in 25 to 30 minutes each. Use a simple shape: a position, two reasons with an example each, one counterpoint, a closing line. Our WAT guide has a topic bank.",
+          "GD: practise entering early with a point that moves the group forward, listening for what others said, and summarising where the group agrees. Keep five or six current topics ready.",
+          "PI: write a two-minute introduction, plain answers for why an MBA, why now and why this school, and a story for each major résumé line.",
+          "For all three: practise aloud against a timer and review a recording.",
+        ],
+      },
+      {
+        id: "practice-prompts",
+        title: "Practice prompts (ours, not any school’s)",
+        paragraphs: [
+          "These are MockMBA prompts. No school has said it uses them.",
+        ],
+        list: [
+          "WAT: Should companies be allowed to track employee productivity with software? Write 250 words.",
+          "GD: Is a four-day work week realistic for Indian companies?",
+          "PI: Tell me about a decision you made that you would now make differently.",
+          "PI: What is one economic or business story from this month, and why does it matter?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It practises the personal interview side, by typed chat or turn-based voice. It does not run a group discussion. It is independent and not affiliated with any school, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      [
+        "/guides/wat-topics-2027-practice",
+        "WAT for 2027 admissions: how it works and 40 practice topics",
+      ],
+      [
+        "/guides/iim-personal-interview-questions",
+        "IIM personal interview questions to practise",
+      ],
+      [
+        "/guides/fms-delhi-mdi-gurgaon-selection",
+        "FMS Delhi and MDI Gurgaon selection",
+      ],
+      ["/schools/mdi", "MDI Gurgaon: programmes, selection and sources"],
+    ],
+    cta: "Practise a personal interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "mdi-gurgaon-pgdm-selection-process",
+    title: "MDI Gurgaon PGDM selection: GD, WAT and PI after CAT",
+    description:
+      "What MDI Gurgaon says about PGDM selection for the 2027-29 batch: shortlisting, GD, WAT and PI, proposed weights, centres and months. Plus how to prepare.",
+    updated: "2026-12-19",
+    readingTime: "5 min",
+    summary:
+      "MDI shortlists PGDM applicants on CAT 2026 and the application form, then calls them for a Group Discussion, Written Analysis Test and Personal Interview between February and April 2027. Its proposed weights put the PI at 20% of the final score.",
+    sections: [
+      {
+        id: "what-mdi-says",
+        title: "What MDI Gurgaon says",
+        paragraphs: [
+          "These facts are for the PGDM at MDI Gurgaon, from MDI’s admission page for the PGP 2027-29 batch (checked 19 December 2026). The same page also covers PGDM-HRM, PGDM-IB, PGDM-Business Analytics and PGDM-BFS. MDI labels the weights below as proposed.",
+        ],
+        list: [
+          "A CAT 2026 score is required. The MDI application was open from 24 September to 28 November 2026 and the page now shows applications closed. CAT was on 29 November 2026.",
+          "Stage I shortlists for WAT, GD and PI using CAT 65%, Class X 5%, Class XII 5%, graduation 5%, academic diversity 5%, gender diversity 5% and work experience 10%.",
+          "Shortlisted candidates are called between February and April 2027 for Group Discussion, Written Analysis Test and Personal Interview in one of Bengaluru, Gurugram, Kolkata, Hyderabad, Ahmedabad or Mumbai. Centres other than Gurugram are tentative.",
+          "Stage II final selection: CAT 35%, GD 10%, Written Analysis Test 5%, Behavioural Assessment Test 5%, PI 20%, graduation 5%, work experience 10%, and 2.5% each for academic diversity, gender diversity, regional diversity and sports.",
+          "MDI says successful candidates will be intimated of final selection in April 2027.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What MDI does not publish",
+        paragraphs: [
+          "The page does not give the format, length or language of the GD, WAT or PI, the Behavioural Assessment Test format, exact dates for each centre, or any questions or topics. It does not say whether rounds are online or in person. Treat figures you see elsewhere for these as unverified, and recheck the page and your call letter.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not MDI’s)",
+        ordered: true,
+        list: [
+          "Since the PI is 20% and the GD, WAT and Behavioural test together are 20%, prepare all four. Do not put everything into the interview.",
+          "WAT: practise 200 to 300 word essays against a timer and read them back for clumsy lines.",
+          "GD: keep five or six current topics ready, practise opening with a point and summarising, and listen more than you think you should.",
+          "PI: write a two-minute introduction, plain answers for why an MBA, why now and why MDI from its programme page, and a story for each résumé line. Be ready on your graduation subjects.",
+          "Because MDI does not give formats, practise each round in more than one style.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not MDI’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. MDI has not said it asks them.",
+        ],
+        list: [
+          "Tell me about yourself in two minutes.",
+          "Why the PGDM at MDI Gurgaon rather than another programme?",
+          "Which subject in your graduation did you like most, and why?",
+          "Tell me about a time you worked in a team and disagreed.",
+          "What business or economic news have you followed this month?",
+          "Where do you want to be five years after the programme?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It practises the personal interview by typed chat or turn-based voice. It does not run a group discussion or timed essay. It is independent and not affiliated with MDI, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/mdi", "MDI Gurgaon: programmes, selection and sources"],
+      [
+        "/guides/fms-delhi-mdi-gurgaon-selection",
+        "FMS Delhi and MDI Gurgaon selection",
+      ],
+      [
+        "/guides/wat-topics-2027-practice",
+        "WAT for 2027 admissions: how it works and 40 practice topics",
+      ],
+      [
+        "/guides/what-is-wat-gd-pi-mba-admissions",
+        "What is WAT, GD and PI in MBA admissions?",
+      ],
+    ],
+    cta: "Practise for your MDI interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "yale-som-mba-interview",
+    title: "Yale SOM MBA interview: video questions and interview",
+    description:
+      "What Yale SOM says about its MBA interview, video questions and Behavioral Assessment, how invitations work, and how to prepare, with practice questions.",
+    updated: "2026-12-19",
+    readingTime: "5 min",
+    summary:
+      "Yale SOM’s MBA has three parts besides the written application: a Behavioral Assessment, two 60-second video questions, and an invitation-only 30-minute blind interview. Yale does not give dates for interview invitations.",
+    sections: [
+      {
+        id: "what-yale-says",
+        title: "What Yale SOM says",
+        paragraphs: [
+          "These facts are for the Yale SOM MBA, from its application guide (checked 19 December 2026). The page lists three deadlines: 15 September 2026, 6 January 2027 and 7 April 2027.",
+        ],
+        list: [
+          "The Behavioral Assessment is an online exercise that takes about 25 minutes. Yale says it is never the deciding factor and is used with the rest of your profile.",
+          "The video questions come after you submit and pay the fee: two previously recorded questions from admissions team members, 60 seconds to answer each. Yale says they are not a substitute for the interview and are used with a light touch.",
+          "Interviews are by invitation on a rolling basis through each round. Yale says a late invitation is not a cause for concern.",
+          "An interview is 30 minutes with a current second-year student, recent alum or Admissions Committee member. It is blind: the interviewer sees only your résumé.",
+          "Yale says the questions are largely behavioral, about how you handled situations, plus your MBA and post-MBA plans.",
+          "Yale says you can be waitlisted without an interview, and may be invited to interview and admitted at any point in the cycle.",
+        ],
+      },
+      {
+        id: "invitation-dates",
+        title: "When are Round 2 interview invitations sent?",
+        paragraphs: [
+          "The application guide gives the Round 2 deadline (6 January 2027) but no dates for interview invitations. Yale says it does not begin review until after each deadline. Watch your application portal and email rather than relying on dates posted by others.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not Yale’s)",
+        ordered: true,
+        list: [
+          "Reread your résumé and application. A blind interviewer will start from the résumé, so be ready on every line.",
+          "Prepare six to eight behavioral stories, each with the situation, what you did, and the result. Our story bank guide shows a structure.",
+          "Write a clear answer for why an MBA, why now and why Yale SOM.",
+          "For the video questions, practise 60-second answers aloud so you reach the point before the clock runs out. Do not read from a script.",
+          "Practise aloud with a timer and review a recording.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not Yale’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. Yale has not said it asks them.",
+        ],
+        list: [
+          "Walk me through your résumé.",
+          "Tell me about a time you worked with someone you disagreed with.",
+          "Describe a decision you made with incomplete information.",
+          "Why an MBA now, and what do you plan to do after?",
+          "Why Yale SOM?",
+          "Tell me about a time you led without formal authority.",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts behavioral questions from it and follows up on your answers. It is independent and not affiliated with Yale, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/yale-som", "Yale SOM: programme, interview and sources"],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+    ],
+    cta: "Practise for your Yale SOM interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "tuck-mba-interview",
+    title: "Tuck MBA interview: format, timing and practice questions",
+    description:
+      "What Tuck says about its Full-Time MBA interview: guaranteed and invitational paths, notification timing by round, 30 to 45 minutes, resume-based.",
+    updated: "2026-12-19",
+    readingTime: "5 min",
+    summary:
+      "Every admitted Tuck applicant interviews first. The interview runs 30 to 45 minutes, is usually with a trained second-year student, and uses only your resume. Round 2 notifications run from early December 2026 to mid-March 2027.",
+    sections: [
+      {
+        id: "what-tuck-says",
+        title: "What Tuck says",
+        paragraphs: [
+          "These facts are for the Tuck Full-Time MBA, from Tuck’s interview page (checked 19 December 2026).",
+        ],
+        list: [
+          "All applicants admitted to Tuck interview before an offer.",
+          "Guaranteed interviews: a complete application, including test scores and Letters of Reference, by 5:00pm ET on 1 September 2026 (Round 1/Consortium 1) or 1 December 2026 (Round 2/Consortium 2). Everyone else is invited by Tuck if it helps the team assess the criteria.",
+          "Tuck values all interviews equally, guaranteed or invitational, in person or virtual. For 2026-2027 it offers virtual interviews and a limited number on campus.",
+          "Most interviews are with trained second-year students called Tuck Admissions Associates. They last 30 to 45 minutes.",
+          "The interviewer uses only your resume and asks behavioral questions meant to draw out the Tuck criteria. You can ask questions at the end.",
+        ],
+      },
+      {
+        id: "timing",
+        title: "When do interview notifications go out?",
+        paragraphs: [
+          "Tuck sends notifications on a rolling basis. From its page: Round 2 from early December 2026 to mid-March 2027; Round 3 from mid-March to late April 2027; Consortium 2 from early January to mid-March 2027. Tuck says most invitations go out at least one to two weeks before decisions, and that timing does not reflect interest in your application.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not Tuck’s)",
+        ordered: true,
+        list: [
+          "Know your resume cold. The interviewer starts from it.",
+          "Prepare behavioral stories for the four Tuck criteria on its criteria page: smart, accomplished, aware and encouraging.",
+          "Write plain answers for why an MBA, why now and why Tuck, using Tuck’s own pages.",
+          "Prepare two or three real questions for your interviewer.",
+          "Practise aloud with a timer, keeping answers under about two minutes.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not Tuck’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. Tuck has not said it asks them.",
+        ],
+        list: [
+          "Walk me through your resume.",
+          "Tell me about a time you helped a teammate succeed.",
+          "Describe a time you changed your mind after new information.",
+          "What is an accomplishment you are proud of, and what was your part?",
+          "Why Tuck, and what would you contribute?",
+          "What do you want to do after the MBA?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. Add your résumé, and it drafts behavioral questions from it and follows up on your answers. It is independent and not affiliated with Tuck or Dartmouth, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/tuck", "Tuck: programme, interview and sources"],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+    ],
+    cta: "Practise for your Tuck interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "darden-mba-interview",
+    title: "Darden MBA interview: format, invitations and questions",
+    description:
+      "What UVA Darden says about its Full-Time MBA interview: up to 45 minutes, anonymous, interviewer has not read your file, invitation-only rounds.",
+    updated: "2026-12-19",
+    readingTime: "4 min",
+    summary:
+      "Darden interviews are required, last up to 45 minutes, and are anonymous: your interviewer has not read your application or resume. Round 1, 2 and 3 applicants are interviewed by invitation only.",
+    sections: [
+      {
+        id: "what-darden-says",
+        title: "What UVA Darden says",
+        paragraphs: [
+          "These facts are for the Full-Time MBA, from Darden’s interviews page (checked 19 December 2026).",
+        ],
+        list: [
+          "Interviews are required before acceptance and are up to 45 minutes.",
+          "Darden’s policy is anonymous interviews. Your interviewer will not have read or reviewed your application or resume, and you do not need to send your resume for the interview.",
+          "Interviewers are Admissions Committee members or second-year students, and Darden says interviews carry equal weight for any interviewer type.",
+          "Interviews may be on-Grounds, virtual via Zoom and, in some select cases, off-Grounds.",
+          "Early Action applicants could interview from August through September on a first come, first served basis, not guaranteed.",
+          "For Rounds 1, 2 or 3, an invitation-only interview follows review of your application. Invitations go out on a rolling basis up to and including each round’s decision release date, and Darden says an invitation is a positive indicator whenever it arrives.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What Darden does not publish on this page",
+        paragraphs: [
+          "The page does not list interview questions, a scoring rubric or exact invitation dates for each round. Treat question lists you see elsewhere as unverified.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not Darden’s)",
+        ordered: true,
+        list: [
+          "Since the interviewer has not read your file, you must tell your story from scratch. Prepare a two-minute introduction that covers who you are, what you have done and where you are going.",
+          "Prepare behavioral stories with the situation, your action and the result.",
+          "Write plain answers for why an MBA, why now and why Darden, using Darden’s own pages.",
+          "Be ready to explain your résumé lines in one or two sentences each, since you cannot assume they are known.",
+          "Practise aloud with a timer and review a recording.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not Darden’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. Darden has not said it asks them.",
+        ],
+        list: [
+          "Tell me about yourself.",
+          "Why an MBA, and why now?",
+          "Why Darden?",
+          "Tell me about a team you were part of and your role in it.",
+          "Describe a mistake you made and what you changed afterwards.",
+          "What do you want to do after the MBA?",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It practises interview answers by typed chat or turn-based voice, with a saved transcript. It is independent and not affiliated with UVA or Darden, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/uva-darden", "UVA Darden: programme, interview and sources"],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+    ],
+    cta: "Practise for your Darden interview",
+    next: "/app/interviews",
+  },
 ];
 
 const faqs = [
