@@ -27,7 +27,7 @@ const publicPages = {
   "/help": {
     title: "Getting started and help",
     description:
-      "Set up your first application, save an essay and practise an interview answer. Learn what the MockMBA pilot saves and how to get help.",
+      "Set up your first application, save an essay and practise an interview answer. Learn what MockMBA saves and how to get help.",
     kind: "website",
   },
 };
