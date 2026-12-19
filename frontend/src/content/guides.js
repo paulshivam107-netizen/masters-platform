@@ -2568,7 +2568,7 @@ const guides = [
     slug: "escp-mba-interview",
     title: "ESCP MBA interview: what the school says, how to prepare",
     description:
-      "What ESCP says about the MBA in International Management interview: invited after review, 1 to 2 weeks after the deadline, decision within three weeks.",
+      "What ESCP says about its MBA interview: invited after review, usually 1 to 2 weeks after the deadline, with a decision within three weeks.",
     updated: "2026-12-20",
     readingTime: "4 min",
     summary:
@@ -2578,7 +2578,7 @@ const guides = [
         id: "what-escp-says",
         title: "What ESCP says",
         paragraphs: [
-          "These facts are for the MBA in International Management, from ESCP’s MBA programme page (checked 20 December 2026). The Master in Management has its own process.",
+          "These facts are for the ESCP MBA, from ESCP’s MBA programme page (checked 20 December 2026). The Master in Management has its own process.",
         ],
         list: [
           "Step 1 is an online application with the required documents. Step 2 is the personal interview.",
@@ -2625,9 +2625,7 @@ const guides = [
       {
         id: "sources",
         title: "Source",
-        list: [
-          "ESCP, MBA in International Management: https://escp.eu/programmes/MBA-in-international-management",
-        ],
+        list: ["ESCP, MBA: https://escp.eu/programmes/MBA"],
       },
       {
         id: "practise",
