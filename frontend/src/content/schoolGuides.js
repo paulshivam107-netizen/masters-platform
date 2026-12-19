@@ -16,6 +16,8 @@ export const SEASON_GUIDE_SLUGS = [
   "snap-sibm-pune-ge-piwat",
   "xat-xlri-interview",
   "fms-delhi-mdi-gurgaon-selection",
+  "mdi-gurgaon-pgdm-selection-process",
+  "what-is-wat-gd-pi-mba-admissions",
 ];
 
 // Already linked by the "How to prepare" block on every school page (ISB page adds isb-pgp-interview).
