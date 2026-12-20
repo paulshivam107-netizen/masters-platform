@@ -2306,6 +2306,346 @@ const guides = [
     cta: "Practise for your Darden interview",
     next: "/app/interviews",
   },
+  {
+    slug: "stanford-gsb-mba-interview",
+    title: "Stanford GSB MBA interview: format, timing, questions",
+    description:
+      "What Stanford GSB says about its MBA interview: invitation only, structured and behavioral, 45 to 60 minutes, with Round 2 interviews mid-January to mid-March.",
+    updated: "2026-12-20",
+    readingTime: "4 min",
+    summary:
+      "Stanford GSB interviews by invitation only, and requires one before any offer. It is a structured behavioral interview of 45 to 60 minutes about what you have done. Round 2 interviews take place from mid-January to mid-March.",
+    sections: [
+      {
+        id: "what-stanford-says",
+        title: "What Stanford GSB says",
+        paragraphs: [
+          "These facts are for the Stanford MBA, from the GSB interviews page (checked 20 December 2026).",
+        ],
+        list: [
+          "After reviewing your application, Stanford may invite you to interview. Interviews are by invitation only.",
+          "All candidates must interview before receiving an offer of admission. Being invited is a positive sign but does not guarantee admission.",
+          "Your interviewer is a trained member of the global MBA alumni community or a member of the admissions team.",
+          "It is a structured behavioral interview focused on your past actions, not hypothetical situations. Stanford invites you to discuss meaningful professional or community experiences from the past few years.",
+          "Interviews may be remote or in person. Stanford does not accept requests to interview on campus, and says the location and date will not affect your candidacy.",
+          "The interview lasts 45 to 60 minutes and is conducted in English. Stanford recommends business attire.",
+          "You and your interviewer schedule it together, generally within a week of the invitation. The interviewer submits a written assessment to the admissions office.",
+          "Interview windows: Round 1 mid-September to mid-November, Round 2 mid-January to mid-March, Round 3 mid-April to mid-May.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What the page does not say",
+        paragraphs: [
+          "Stanford does not publish interview questions or a scoring rubric on that page. Treat question lists you see elsewhere as unverified.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not Stanford’s)",
+        ordered: true,
+        list: [
+          "Pick five or six real episodes from the last few years, work or community, and write down what you did, step by step.",
+          "For each, be ready to answer “what exactly did you do?” and “what would you change?”, since the format asks about how you did things.",
+          "Keep answers specific and past-tense. Avoid answering with what you would do in theory.",
+          "Prepare your own questions about the programme.",
+          "Practise aloud with a timer and review a recording.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not Stanford’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. Stanford has not said it asks them.",
+        ],
+        list: [
+          "Tell me about a time you led others without formal authority.",
+          "Describe a project that did not go as planned. What did you do?",
+          "Tell me about something you did in your community that mattered to you.",
+          "Walk me through a hard decision you made and how you made it.",
+          "Tell me about feedback that changed how you work.",
+        ],
+      },
+      {
+        id: "sources",
+        title: "Source",
+        list: [
+          "Stanford GSB, Interviews: https://www.gsb.stanford.edu/programs/mba/admission/interviews",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It practises interview answers by typed chat or turn-based voice, with a saved transcript. It is independent and not affiliated with Stanford, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      [
+        "/schools/stanford-gsb",
+        "Stanford GSB: programme, interview and sources",
+      ],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+    ],
+    cta: "Practise for your Stanford interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "chicago-booth-mba-interview",
+    title: "Chicago Booth MBA interview and video simulation guide",
+    description:
+      "What Chicago Booth says about its Full-Time MBA interview: invitation, about 45 minutes, virtual, one interview, plus the two-question video simulation.",
+    updated: "2026-12-20",
+    readingTime: "4 min",
+    summary:
+      "Booth has one MBA interview of about 45 minutes, held virtually with a member of the Booth community. Full-Time MBA applicants also record a two-question Video Simulation, which Booth says needs no preparation.",
+    sections: [
+      {
+        id: "what-booth-says",
+        title: "What Chicago Booth says",
+        paragraphs: [
+          "These facts are for the Full-Time MBA, from Booth’s MBA interview advice page dated 22 October 2026 (checked 20 December 2026).",
+        ],
+        list: [
+          "After you receive an invitation, you have roughly a few weeks to schedule and complete your virtual interview.",
+          "There is only one MBA admissions interview, conducted by a member of the Booth community.",
+          "It is about 45 minutes long. Booth says questions can range from your work experience and projects to how you work in teams and how your short- and long-term goals align with a Booth MBA.",
+          "All interviews are conducted virtually. Booth expects business professional attire.",
+          "Full-Time MBA applicants must also complete a Video Simulation: using a third-party platform, you record yourself answering two questions in real time.",
+          "Booth calls the Video Simulation a separate experience from the interview and says there is nothing you need to do to prepare for it.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What the page does not say",
+        paragraphs: [
+          "The page gives no sample questions, no scoring rubric and no recording length for the Video Simulation.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not Booth’s)",
+        ordered: true,
+        list: [
+          "Booth asks you to be succinct yet comprehensive. Practise answers that give full context in under two minutes.",
+          "Prepare your personal story: experiences, interests and goals in one connected thread.",
+          "Write plain answers for why an MBA, why now and why Booth, using Booth’s own pages.",
+          "Prepare questions for your interviewer that the website does not answer.",
+          "Test your camera, audio and connection in advance, and join early.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not Booth’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. Booth has not said it asks them.",
+        ],
+        list: [
+          "Walk me through your career so far.",
+          "Tell me about a project you are proud of and your part in it.",
+          "Describe how you work in a team when you disagree with someone.",
+          "How do your short-term and long-term goals connect to a Booth MBA?",
+          "What would you bring to the Booth community?",
+        ],
+      },
+      {
+        id: "sources",
+        title: "Source",
+        list: [
+          "Chicago Booth, MBA interview advice: https://www.chicagobooth.edu/why-booth/stories/chicago-booth-mba-interview-advice",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It practises interview answers by typed chat or turn-based voice, with a saved transcript. It is independent and not affiliated with Chicago Booth, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      [
+        "/schools/chicago-booth",
+        "Chicago Booth: programme, interview and sources",
+      ],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+    ],
+    cta: "Practise for your Booth interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "columbia-mba-interview",
+    title: "Columbia MBA interview: invitation, format, practice",
+    description:
+      "What Columbia says about its full-time MBA interview: invitation only, cannot be requested, virtual, run by a student, an alumnus or admissions staff.",
+    updated: "2026-12-20",
+    readingTime: "4 min",
+    summary:
+      "Columbia interviews by invitation only and you cannot request one. Interviews are virtual, run by a second-year MBA student, an alumnus or an admissions team member. The pages we read do not give a length or questions.",
+    sections: [
+      {
+        id: "what-columbia-says",
+        title: "What Columbia Business School says",
+        paragraphs: [
+          "These facts are for the full-time MBA, from Columbia’s MBA admissions and application requirements pages (checked 20 December 2026).",
+        ],
+        list: [
+          "Interviews are by invitation only and cannot be requested. The Admissions Office contacts you if you are selected.",
+          "Interviews are conducted virtually by a current second-year MBA student, an alumnus or an admissions team member.",
+          "For January entry, Columbia says it aims to release an interview invitation or a deny decision as soon as possible and no later than each round’s deadline.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What Columbia does not publish on those pages",
+        paragraphs: [
+          "The pages we read do not give an interview length, sample questions or a scoring rubric. Treat question lists you see elsewhere as unverified.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not Columbia’s)",
+        ordered: true,
+        list: [
+          "Reread your own application. Columbia’s essays ask about your three-to-five-year goals, a time you made a team more collaborative or inclusive, and how you would co-create your MBA experience, so expect your interviewer to know your story.",
+          "Prepare behavioral stories with the situation, your action and the result.",
+          "Write plain answers for why an MBA, why now and why Columbia, using Columbia’s own pages.",
+          "Prepare two or three real questions for your interviewer.",
+          "Practise aloud with a timer and test your setup before a virtual call.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not Columbia’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. Columbia has not said it asks them.",
+        ],
+        list: [
+          "Walk me through your resume.",
+          "What are your goals for the next three to five years?",
+          "Tell me about a time you helped a team work better together.",
+          "How would you use your time at Columbia?",
+          "Describe a time you received difficult feedback.",
+        ],
+      },
+      {
+        id: "sources",
+        title: "Sources",
+        list: [
+          "Columbia Business School, Full-Time MBA Admissions: https://academics.business.columbia.edu/admissions/mba",
+          "Columbia Business School, MBA Application Requirements: https://academics.business.columbia.edu/admissions/mba/application-requirements",
+        ],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It practises interview answers by typed chat or turn-based voice, with a saved transcript. It is independent and not affiliated with Columbia, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/columbia", "Columbia Business School: programme and sources"],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+    ],
+    cta: "Practise for your Columbia interview",
+    next: "/app/interviews",
+  },
+  {
+    slug: "escp-mba-interview",
+    title: "ESCP MBA interview: what the school says, how to prepare",
+    description:
+      "What ESCP says about its MBA interview: invited after review, usually 1 to 2 weeks after the deadline, with a decision within three weeks.",
+    updated: "2026-12-20",
+    readingTime: "4 min",
+    summary:
+      "ESCP invites selected MBA applicants to a personal interview, usually 1 to 2 weeks after the application deadline. It looks at your clarity, motivation and rationale for choosing the ESCP MBA, and you hear within three weeks of the session.",
+    sections: [
+      {
+        id: "what-escp-says",
+        title: "What ESCP says",
+        paragraphs: [
+          "These facts are for the ESCP MBA, from ESCP’s MBA programme page (checked 20 December 2026). The Master in Management has its own process.",
+        ],
+        list: [
+          "Step 1 is an online application with the required documents. Step 2 is the personal interview.",
+          "After review, selected candidates are invited for a personal interview.",
+          "ESCP says your application’s clarity, motivation and rationale for choosing the ESCP MBA are crucial factors for the Admissions Team, and that its decisions are final.",
+          "The interview generally takes place within 1 to 2 weeks after the application deadline.",
+          "You receive your admission decision within three weeks after the session.",
+          "ESCP says the personal interview is one of the factors the Admissions Committee considers when awarding grants.",
+        ],
+      },
+      {
+        id: "not-published",
+        title: "What ESCP does not publish on this page",
+        paragraphs: [
+          "The page does not give an interview length, format details such as in-person or online for the MBA, interviewer type or sample questions.",
+        ],
+      },
+      {
+        id: "prepare",
+        title: "How to prepare (our advice, not ESCP’s)",
+        ordered: true,
+        list: [
+          "Since ESCP names clarity, motivation and rationale, write a plain one-minute answer to “why the ESCP MBA”.",
+          "Use ESCP’s own pages on its multi-campus structure to say what you would use and why.",
+          "Be ready to explain your career goals and how the MBA connects them to your experience.",
+          "Prepare to talk through your CV in a few sentences per role.",
+          "Practise aloud with a timer.",
+        ],
+      },
+      {
+        id: "practice-questions",
+        title: "Practice questions (ours, not ESCP’s)",
+        paragraphs: [
+          "These are MockMBA practice questions. ESCP has not said it asks them.",
+        ],
+        list: [
+          "Why do you want an MBA, and why now?",
+          "Why ESCP rather than another European MBA?",
+          "Which campuses would you choose, and why?",
+          "What do you want to do after the MBA?",
+          "Tell me about a time you worked with people from a different background.",
+        ],
+      },
+      {
+        id: "sources",
+        title: "Source",
+        list: ["ESCP, MBA: https://escp.eu/programmes/MBA"],
+      },
+      {
+        id: "practise",
+        title: "Practise on MockMBA",
+        paragraphs: [
+          "MockMBA is free to use right now. It practises interview answers by typed chat or turn-based voice, with a saved transcript. It is independent and not affiliated with ESCP, and it cannot predict an admission result.",
+        ],
+      },
+    ],
+    related: [
+      ["/schools/escp", "ESCP: programmes, interview and sources"],
+      ["/guides/mba-interview-story-bank", "Build an MBA interview story bank"],
+      [
+        "/guides/mba-interview-from-resume",
+        "One résumé line, three levels of follow-up",
+      ],
+    ],
+    cta: "Practise for your ESCP interview",
+    next: "/app/interviews",
+  },
 ];
 
 const faqs = [
