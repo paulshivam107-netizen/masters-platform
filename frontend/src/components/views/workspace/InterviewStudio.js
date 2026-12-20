@@ -132,6 +132,7 @@ export default function InterviewStudio({
   const [reload, setReload] = useState(0);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
+  const [retry, setRetry] = useState(null);
   const [notice, setNotice] = useState("");
   // An unsent first answer survives a reload (e.g. a trip to the inbox to verify the email).
   const [answer, setAnswer] = useState(() => {
@@ -308,19 +309,26 @@ export default function InterviewStudio({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user.id, reload]);
 
-  const run = async (label, action) => {
+  // resend: the step sends the open session's answer, so a retryable failure offers Try again.
+  const run = async (label, action, { resend = false } = {}) => {
     if (inFlight.current) return;
     inFlight.current = true;
     setBusy(label);
     setError("");
+    setRetry(null);
     setNotice("");
     const controller = new AbortController();
     controllers.current.add(controller);
     try {
       await action(controller.signal);
     } catch (err) {
-      if (active.current && !controller.signal.aborted)
-        setError(await api.interviewError(err));
+      if (active.current && !controller.signal.aborted) {
+        const message = await api.interviewError(err);
+        setError(message);
+        // Network drops and server/provider failures can succeed on a second try; a 4xx or a cap cannot.
+        const status = err.response?.status;
+        if (resend && (!status || status >= 500)) setRetry(message);
+      }
     } finally {
       controllers.current.delete(controller);
       inFlight.current = false;
@@ -432,38 +440,42 @@ export default function InterviewStudio({
     const signature = JSON.stringify(payload);
     if (createRequest.current?.signature !== signature)
       createRequest.current = { signature, id: requestId() };
-    run(firstAnswer ? THINKING : "Starting your interview…", async (signal) => {
-      let next;
-      try {
-        next = await api.createInterview(
-          { ...payload, request_id: createRequest.current.id },
+    run(
+      firstAnswer ? THINKING : "Starting your interview…",
+      async (signal) => {
+        let next;
+        try {
+          next = await api.createInterview(
+            { ...payload, request_id: createRequest.current.id },
+            signal,
+          );
+        } catch (err) {
+          // Taster already used or the try expired: it can never work, so do not offer it again.
+          if (settings.handoff && [409, 422].includes(err.response?.status))
+            dropCarried();
+          throw err;
+        }
+        if (settings.handoff) dropCarried();
+        if (!active.current) return;
+        openSession(next);
+        updateSession(next);
+        createRequest.current = null;
+        if (!firstAnswer) return;
+        writeUserValue(user.id, "first_answer_draft", null);
+        // The session's own answer box keeps the text, so a failed send retries from there.
+        setAnswer(firstAnswer);
+        await sendAnswer(
+          next,
+          {
+            text: firstAnswer,
+            expected_version: next.version,
+            request_id: requestId(),
+          },
           signal,
         );
-      } catch (err) {
-        // Taster already used or the try expired: it can never work, so do not offer it again.
-        if (settings.handoff && [409, 422].includes(err.response?.status))
-          dropCarried();
-        throw err;
-      }
-      if (settings.handoff) dropCarried();
-      if (!active.current) return;
-      openSession(next);
-      updateSession(next);
-      createRequest.current = null;
-      if (!firstAnswer) return;
-      writeUserValue(user.id, "first_answer_draft", null);
-      // The session's own answer box keeps the text, so a failed send retries from there.
-      setAnswer(firstAnswer);
-      await sendAnswer(
-        next,
-        {
-          text: firstAnswer,
-          expected_version: next.version,
-          request_id: requestId(),
-        },
-        signal,
-      );
-    });
+      },
+      { resend: Boolean(firstAnswer) },
+    );
   };
   // Picks up a saved try. Falls back to the normal first screen if anything about it is off.
   const continueTry = () =>
@@ -544,6 +556,11 @@ export default function InterviewStudio({
   };
   const submitAnswer = (event) => {
     event.preventDefault();
+    sendCurrent();
+  };
+  // Also the error banner's Try again: the kept draft carries its request_id, so a retry
+  // cannot send the answer twice.
+  const sendCurrent = () => {
     if (!answer.trim()) return;
     audio.stopPlayback();
     const payload = draft.current || {
@@ -552,7 +569,9 @@ export default function InterviewStudio({
       request_id: requestId(),
     };
     setGuard("");
-    run(THINKING, (signal) => sendAnswer(session, payload, signal));
+    run(THINKING, (signal) => sendAnswer(session, payload, signal), {
+      resend: true,
+    });
   };
   const finish = () => {
     audio.stopPlayback();
@@ -697,6 +716,15 @@ export default function InterviewStudio({
       {error && (
         <div className="studio-message error" role="alert">
           <p>{error}</p>
+          {retry === error && session && answer.trim() && (
+            <button
+              className="ws-btn ws-btn--sm"
+              disabled={disabled}
+              onClick={sendCurrent}
+            >
+              Try again
+            </button>
+          )}
           <button
             className="ws-btn ws-btn--ghost ws-btn--sm"
             disabled={disabled}

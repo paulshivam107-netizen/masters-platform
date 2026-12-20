@@ -15,6 +15,7 @@ import SiteFooter from "./SiteFooter";
 import "./PublicPages.css";
 import LiveInterview from "./LiveInterview";
 import HeroDots from "./HeroDots";
+import { useTryStatus } from "./TryOneQuestion";
 import { DebriefSpotlight, SchoolBand } from "./LandingBands";
 
 const SIGNUP_PATH = "/auth?mode=signup&next=%2Fapp%2Finterviews";
@@ -62,13 +63,18 @@ function useCompact() {
 // (when the server offers it) one AI follow-up. See TryOneQuestion.
 function TryLink() {
   const { user } = useAuth();
+  // Without the server's AI follow-up the practice page offers only a recorder, so say so.
+  const withAi = Boolean(useTryStatus());
   return user ? (
     <a className="lp-link" href="#how_it_works">
       See how a session works <ArrowIcon />
     </a>
   ) : (
     <Link className="lp-link" to="/mba-interview-practice#try">
-      Try one question, no sign-up <ArrowIcon />
+      {withAi
+        ? "Try one question, no sign-up"
+        : "Rehearse one question aloud, no sign-up"}{" "}
+      <ArrowIcon />
     </Link>
   );
 }
