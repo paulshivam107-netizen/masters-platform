@@ -2655,7 +2655,7 @@ const faqs = [
   ],
   [
     "Is it free?",
-    "The current pilot is free. Paid features and future prices have not been finalised.",
+    "MockMBA is free to use right now. Paid features and future prices have not been finalised.",
   ],
   [
     "Can it take a live AI interview?",

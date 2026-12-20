@@ -7,7 +7,7 @@ import {
 } from "./metadata";
 import { schools, india } from "../content/schools";
 import { indiaHub } from "../content/indiaHub";
-import { guides } from "../content/guides";
+import { guides, faqs } from "../content/guides";
 const live = {
   siteName: "MockMBA",
   siteUrl: "https://admissions-demo.org",
@@ -119,6 +119,8 @@ test("page titles name the brand exactly once", () => {
 test("no public page says pilot", () => {
   for (const path of ["/", "/guides", "/privacy", "/help", "/schools"])
     expect(/pilot/i.test(metadata(path, live).description)).toBe(false);
+  // Visitors read every guide and FAQ answer too.
+  expect(/pilot/i.test(JSON.stringify([guides, faqs]))).toBe(false);
 });
 test("school pages name the programme, carry a checked date and breadcrumbs", () => {
   for (const school of schools) {

@@ -953,6 +953,41 @@ test("a first answer that fails to send stays in the session's answer box", asyn
   expect(container.textContent).toContain("Try again.");
 });
 
+test("a failed send offers Try again, which re-sends the same request", async () => {
+  liveWithQ1();
+  const opened = activeSession([{ id: "q1", role: "assistant", text: Q1 }]);
+  api.createInterview.mockResolvedValue(opened);
+  api.answerInterview
+    .mockRejectedValueOnce(failure(503, "The AI response timed out."))
+    .mockResolvedValueOnce(opened);
+  api.interviewError.mockResolvedValue("The AI response timed out.");
+  await render();
+  await typeFirst("My answer");
+  await tick(() => button("Send answer").click());
+  expect(container.textContent).toContain("The AI response timed out.");
+  await tick(() => button("Try again").click());
+  const [first, second] = api.answerInterview.mock.calls.map(
+    ([, body]) => body,
+  );
+  expect(second.request_id).toBe(first.request_id);
+  expect(second.text).toBe("My answer");
+  expect(button("Try again")).toBeFalsy();
+});
+
+test("a refused send (4xx) offers no Try again", async () => {
+  liveWithQ1();
+  api.createInterview.mockResolvedValue(
+    activeSession([{ id: "q1", role: "assistant", text: Q1 }]),
+  );
+  api.answerInterview.mockRejectedValue(failure(409, "This session moved on."));
+  api.interviewError.mockResolvedValue("This session moved on.");
+  await render();
+  await typeFirst("My answer");
+  await tick(() => button("Send answer").click());
+  expect(container.textContent).toContain("This session moved on.");
+  expect(button("Try again")).toBeFalsy();
+});
+
 test("Use my résumé instead opens the résumé path", async () => {
   liveWithQ1();
   await render();
