@@ -68,6 +68,7 @@ import { useAppEffects } from "./app/hooks/useAppEffects";
 import { useAppActions } from "./app/hooks/useAppActions";
 import { useWorkspaceComputed } from "./app/hooks/useWorkspaceComputed";
 import { trackEvent } from "./app/telemetry";
+import { useShowWorkspaceTools } from "./app/hooks/useShowWorkspaceTools";
 
 function AppContent() {
   const { user, logout, updateProfile } = useAuth();
@@ -188,6 +189,12 @@ function AppContent() {
     feedbackStatus,
     setFeedbackStatus,
   } = useAppState(user?.id);
+
+  const showTools = useShowWorkspaceTools(
+    !Object.values(dataLoadState).includes("loading"),
+    essays.length > 0 || applications.length > 0,
+    activeNav,
+  );
 
   const actions = useAppActions({
     setDataLoadState,
@@ -617,7 +624,8 @@ function AppContent() {
               actions.handleOpenApplicationForm();
             }}
             // Applications has its own Add application button, so the top bar drops the duplicate.
-            showCreate={activeNav !== "tracker"}
+            showCreate={showTools && activeNav !== "tracker"}
+            showSearch={showTools}
             notificationCount={notificationCount}
             onOpenNotifications={() => actions.handleNavChange("notifications")}
             profileMenuRef={profileMenuRef}

@@ -850,7 +850,6 @@ export default function InterviewStudio({
               </div>
             </form>
           )}
-          {!firstRun && <MockGoal userId={user.id} completed={mocksDone} />}
           {!capabilities.chat && (
             <p className="studio-message" data-testid="demo-notice">
               AI interviews are temporarily unavailable. You can still rehearse
@@ -1170,7 +1169,7 @@ export default function InterviewStudio({
               </details>
             </fieldset>
           </form>
-          {firstRun && <MockGoal userId={user.id} completed={mocksDone} />}
+          {mocksDone > 0 && <MockGoal userId={user.id} completed={mocksDone} />}
           {history.length > 0 && (
             <div className="studio-history">
               <h3>Your recent sessions</h3>

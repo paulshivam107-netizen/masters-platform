@@ -795,12 +795,8 @@ test("a first visit shows question 1 with the answer box focused and sends nothi
   expect(button("Start interview")).toBeUndefined();
   expect(container.querySelector(".studio-paths")).toBeNull();
   expect(button("Use my résumé instead")).toBeDefined();
-  // The interview date and options sit below the question.
-  const date = container.querySelector("#interview-date");
-  expect(
-    firstQuestion().compareDocumentPosition(date) &
-      Node.DOCUMENT_POSITION_FOLLOWING,
-  ).toBeTruthy();
+  // No interview date picker until a first mock is completed.
+  expect(container.querySelector("#interview-date")).toBeNull();
   expect(container.querySelectorAll(".ws-btn--primary")).toHaveLength(1);
   expect(api.createInterview).not.toHaveBeenCalled();
   await typeFirst("I run a plant.");
@@ -1086,4 +1082,19 @@ test("?programme= on a first visit is preselected and sent with the first answer
   await tick(() => button("Send answer").click());
   expect(api.createInterview.mock.calls[0][0].programme_name).toBe("IIMA PGPX");
   window.history.pushState({}, "", "/");
+});
+
+test("the interview date picker appears after a completed mock, below Start", async () => {
+  api.listInterviews.mockResolvedValue({
+    items: [],
+    has_more: false,
+    completed_count: 1,
+  });
+  await act(async () => root.render(<InterviewStudio applications={[]} />));
+  const date = container.querySelector("#interview-date");
+  expect(
+    container
+      .querySelector("#studio-start-form")
+      .compareDocumentPosition(date) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
 });
