@@ -88,7 +88,11 @@ class NextQuestionRequestTest(unittest.TestCase):
         self.assertEqual(schema["properties"]["anchor_turn_id"]["enum"], ["", "a3"])
         self.assertEqual(list(schema["properties"])[0], "conflict")
         self.assertEqual(schema["required"], list(schema["properties"]))
+        # The model writes fields in order: a question written before its topic stayed on the old story.
+        fields = list(schema["properties"])
+        self.assertLess(max(fields.index("kind"), fields.index("topic")), fields.index("question"))
         self.assertIn("move_on is TRUE", body["instructions"])
+        self.assertNotIn("Go one topic deep", body["instructions"])
         self.assertEqual(result["kind"], "new_topic")
 
     def test_open_branch_schema_allows_follow_ups(self):
