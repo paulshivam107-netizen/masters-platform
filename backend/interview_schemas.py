@@ -57,9 +57,10 @@ class NextQuestion(BaseModel):
     conflict: str = Field(default="", max_length=300)
     # Kept on the question's turn: a student is owed a question on their studies.
     career_stage: Literal["student", "working", "unclear"] = "unclear"
-    question: str = Field(min_length=10, max_length=650)
     kind: Literal["follow_up", "clarification", "new_topic", "end_requested", "off_topic"]
     topic: Literal["education", "experience", "projects", "behaviour", "motivation", "contribution", "interests"]
+    # After kind and topic: the model writes fields in order, and a question written first ignores a forced topic.
+    question: str = Field(min_length=10, max_length=650)
     anchor_turn_id: str = Field(pattern=r"^(a([1-9]|1[0-6]))?$")
     anchor_quote: str = Field(max_length=240)
 

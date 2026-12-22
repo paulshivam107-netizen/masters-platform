@@ -13,7 +13,7 @@ from services.interview_questions import follow_up_questions
 from services.interview_plan import make_plan, next_step
 from services.readiness import DIMENSIONS
 
-PROMPT_VERSION = "mba-interview-v15"
+PROMPT_VERSION = "mba-interview-v16"
 OFF_TOPIC_RETRY = "That didn't seem to answer the question, so let me ask it again:"
 MAX_AUDIO_BYTES = 3 * 1024 * 1024
 MAX_RECORDING_SECONDS = 120
@@ -195,9 +195,11 @@ def next_question(context, transcript):
     elif context.get("question_id"):
         context["optional_question_bank_follow_ups"] = follow_up_questions(context["question_id"], context["route"])
     result, usage = _structured(
-        "Ask the next interview question. Go one topic deep: clarify a concrete claim, then probe its reasoning, "
-        "alternatives or consequences. Use the latest answer rather than reading a prewritten sequence. "
-        "A clarification MUST anchor to the latest answer: use it when that answer is vague, evasive or unclear. "
+        "Ask the next interview question. "
+        + ("Choose kind and topic first, then write a question that is only about that topic. " if move_on else
+           "Go one topic deep: clarify a concrete claim, then probe its reasoning, "
+           "alternatives or consequences. Use the latest answer rather than reading a prewritten sequence. ")
+        + "A clarification MUST anchor to the latest answer: use it when that answer is vague, evasive or unclear. "
         "First fill conflict: if the latest answer conflicts with the resume or an earlier answer (a different title, "
         "team size, reports, dates, figures or who made a decision), state the conflict in one short sentence; "
         "otherwise leave it empty. Set career_stage to student if they are studying, or have just finished a degree, "
