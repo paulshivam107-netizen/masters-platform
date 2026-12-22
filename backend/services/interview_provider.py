@@ -13,7 +13,7 @@ from services.interview_questions import follow_up_questions
 from services.interview_plan import make_plan, next_step
 from services.readiness import DIMENSIONS
 
-PROMPT_VERSION = "mba-interview-v16"
+PROMPT_VERSION = "mba-interview-v17"
 OFF_TOPIC_RETRY = "That didn't seem to answer the question, so let me ask it again:"
 MAX_AUDIO_BYTES = 3 * 1024 * 1024
 MAX_RECORDING_SECONDS = 120
@@ -304,14 +304,15 @@ def validate_feedback(result, transcript):
     levels, dropped = {}, 0
     # The model breaks both of these rules when they are only in the prompt, so they are enforced here.
     employed = result["described_employment"]
-    criticised = {point["dimension"] for point in result["improvements"]}
+    # Only the most important one: every debrief lists improvements, so counting them all capped good interviews at 50-70.
+    top_improvement = result["improvements"][0]["dimension"]
     for item in result["dimensions"]:
         if item["dimension"] in levels:
             continue
         if item["dimension"] == "work_experience" and not employed:
             levels["work_experience"] = _unassessed("work_experience")
             continue
-        if item["level"] == "strong" and item["dimension"] in criticised:
+        if item["level"] == "strong" and item["dimension"] == top_improvement:
             item = {**item, "level": "partial"}
         span = None
         if item["level"] != "not_assessed" and item["turn_id"] in answers:
@@ -350,7 +351,7 @@ def feedback(context, transcript):
         "the applicant's own answers or resume and a concrete way to practise it (for example, retell that example "
         "in 60 seconds with the decision, the alternative rejected and the result); never give generic advice such "
         "as 'provide more detail' or 'be specific'. "
-        "Set each improvement's dimension to the one area it criticises. Set described_employment to true only if "
+        "List improvements most important first and set each one's dimension to the one area it is about. Set described_employment to true only if "
         "an answer describes the applicant's own paid job, internship or self-employment; running a college fest, "
         "club or volunteer project is false. "
         "For academic or factual answers, avoid claiming correctness without reliable supplied reference material. "
@@ -365,8 +366,8 @@ def feedback(context, transcript):
         "missing = the interviewer asked about it but the answer did not address it. Use not_assessed, with an "
         "empty turn_id and quote, when the interview did not cover it. Communication is assessed whenever there is "
         "at least one substantive answer. Judge only what was said in the answers, never the resume, and apply the "
-        "same standard regardless of background or work experience. A dimension that one of your improvements "
-        "criticises cannot be strong, and communication is strong only if the summary raises no clarity or structure "
+        "same standard regardless of background or work experience. The dimension of your first improvement "
+        "cannot be strong; a later improvement may be a next step in an area that is already strong. Communication is strong only if the summary raises no clarity or structure "
         "issue.",
         context, transcript, InterviewFeedback,
     )

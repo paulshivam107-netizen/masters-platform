@@ -76,7 +76,7 @@ Dimension = Literal["motivation", "work_experience", "academics", "projects", "c
 
 
 class Improvement(FeedbackPoint):
-    # The area it criticises; that area cannot also be rated strong.
+    # The area it is about; the first improvement's area cannot also be rated strong.
     dimension: Dimension
     suggestion: str = Field(min_length=1, max_length=600)
 

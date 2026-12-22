@@ -58,12 +58,13 @@ class DimensionEvidenceTest(unittest.TestCase):
         improvement = {**base["improvements"][0], "dimension": "academics"}
         return {**base, "improvements": [improvement], "described_employment": True, "dimensions": dimensions}
 
-    def test_criticised_area_cannot_be_strong(self):
+    def test_only_the_top_improvement_stops_an_area_being_strong(self):
         quote = {"turn_id": "a2", "quote": "I led the migration"}
         report = self.report([{"dimension": d, **quote, "level": "strong"} for d in DIMENSIONS])
-        report["improvements"][0]["dimension"] = "motivation"
+        report["improvements"] = [{**report["improvements"][0], "dimension": d} for d in ("motivation", "projects", "communication")]
         result = provider.validate_feedback(report, self.transcript)
         self.assertEqual([d["level"] for d in result["dimensions"]], ["partial"] + ["strong"] * 4)
+        self.assertEqual(readiness(result)["score"], 90)
 
     def test_no_job_described_leaves_work_experience_out_of_the_score(self):
         quote = {"turn_id": "a2", "quote": "I led the migration"}
