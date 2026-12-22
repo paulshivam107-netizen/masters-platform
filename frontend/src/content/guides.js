@@ -562,7 +562,7 @@ const guides = [
     title: "IIM personal interview: the kinds of questions panels ask",
     description:
       "Questions commonly asked in IIM personal interviews, grouped by background, academics, work experience, why MBA and current affairs, and how to prepare.",
-    updated: "2026-12-05",
+    updated: "2026-12-22",
     readingTime: "7 min",
     summary:
       "IIMs do not publish interview questions. Most panels still work from the same few areas: your background, your academics, your work, your reasons for an MBA and what you know of the world. Prepare each area with specifics.",
@@ -577,7 +577,7 @@ const guides = [
           "IIM Ahmedabad PGP: the 2027-29 policy weights the personal interview at 50% of the final composite. IIMA says panels use objective assessment criteria and candidates are allocated to panels at random. The policy does not state the interview's length or question format.",
           "IIM Bangalore PGP: the PI carries 40 of the final weights, and each panel member rates the quality of your work experience on a 5-point scale, which scales the experience score.",
           "IIM Calcutta MBA 2027-29: the PI carries 48 of 100 in the final composite. The policy page does not describe the interview format or length.",
-          "IIM Kozhikode PGP 2026-28: the panel assesses academic effort and disposition, general awareness, attitude, personality, communication and quality of work experience.",
+          "IIM Kozhikode PGP 2027-29: the panel assesses academic effort and disposition, general awareness, attitude, personality, communication and quality of work experience.",
         ],
         closing: [
           "These facts are from each school's admissions policy as recorded on its MockMBA school page. Check the school's current policy before you rely on a number.",
@@ -662,7 +662,7 @@ const guides = [
     title: "WAT for 2027 admissions: how it works and 40 practice topics",
     description:
       "How the written ability test is run at IIMs and other schools, a bank of 40 practice WAT topics, and a structure for a 200 to 300 word answer.",
-    updated: "2026-12-05",
+    updated: "2026-12-22",
     readingTime: "8 min",
     summary:
       "A WAT is a short essay written on the day, usually alongside the interview. Schools publish its weight and sometimes its length, not its topics. Practise with a timer and one repeatable structure.",
@@ -675,7 +675,7 @@ const guides = [
         ],
         list: [
           "IIM Bangalore PGP: the PI and WAT are on the same day and place. The WAT is about 30 minutes, a written note judged on content and style, and carries 10 of the final weights.",
-          "IIM Kozhikode PGP 2026-28: Stage 3 is a half-day session with a written essay on a topic announced at the venue, then the personal interview. The WAT carries 20% of the final score.",
+          "IIM Kozhikode PGP 2027-29: the admissions policy weights CAT at 43%, the PI at 40%, verbal articulation at 5% and work experience at 12%, with no WAT weight. IIMK's PGP selection-process page still lists a WAT, so check your call letter.",
           "IIM Ahmedabad PGP: shortlisted candidates take an analytical writing test (AWT) and a PI. The 2027-29 policy weights the AWT at 10%.",
           "IIM Calcutta MBA 2027-29: the WAT carries 8 of 100 in the final composite. The policy page does not describe its format or length.",
           "MDI Gurgaon PGDM: the Written Analysis Test carries 5% in the proposed weights for 2027-29. MDI's page does not describe its format or duration.",
