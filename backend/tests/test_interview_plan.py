@@ -23,7 +23,7 @@ class InterviewPlanTest(unittest.TestCase):
         answer = {"question": "Why did you compare those two approaches?", "kind": "follow_up", "topic": "projects",
                   "anchor_turn_id": "a1", "anchor_quote": "compared two approaches"}
         with patch.object(provider, "_structured", return_value=(answer, {})) as call:
-            self.assertEqual(provider.next_question({"route": "cat"}, turns)[0], {**answer, "conflict": ""})
+            self.assertEqual(provider.next_question({"route": "cat"}, turns)[0], {**answer, "conflict": "", "career_stage": "unclear"})
             self.assertEqual(call.call_args.args[1]["next_step"]["branch_depth"], 0)
         for change in [{"anchor_quote": "Managed a large team"}, {"anchor_turn_id": "a2"}, {"question": "What did you decide?"}]:
             with patch.object(provider, "_structured", return_value=({**answer, **change}, {})), self.assertRaises(provider.ProviderFailure):
@@ -215,6 +215,58 @@ class BeyondLimitSchemaTest(unittest.TestCase):
             "conflict": "", "question": "What do you hope to learn in the MBA?", "kind": "new_topic",
             "topic": "motivation", "anchor_turn_id": "", "anchor_quote": ""})
         self.assertEqual(at_limit["text"]["format"]["schema"]["properties"]["kind"]["enum"], ["new_topic", "clarification", "off_topic"])
+
+
+class TopicBreadthTest(unittest.TestCase):
+    """v15: a new topic must be an uncovered one, and a student is always asked about their studies."""
+
+    def turns(self, *questions, stage="student"):
+        turns = [{"role": "assistant", "id": "q1", "text": "Opening"}, {"role": "user", "id": "a1", "text": "I ran our college fest."}]
+        for index, (kind, topic) in enumerate(questions, 2):
+            turns += [{"role": "assistant", "id": f"q{index}", "text": f"Question {index}", "kind": kind, "topic": topic, "career_stage": stage},
+                      {"role": "user", "id": f"a{index}", "text": "I ran our college fest."}]
+        return turns
+
+    def step(self, *questions, stage="student", **context):
+        return next_step({"route": "auto", "question_limit": 5, **context}, self.turns(*questions, stage=stage))
+
+    def test_student_moves_on_to_studies_even_when_follow_ups_were_labelled_education(self):
+        step = self.step(("follow_up", "education"), ("follow_up", "projects"))
+        self.assertEqual((step["move_on"], step["allowed_topics"]), (True, ["education"]))
+
+    def test_the_last_question_can_only_be_the_studies_question(self):
+        early = (("follow_up", "projects"), ("new_topic", "behaviour"))
+        self.assertTrue(self.step(*early)["move_on"])
+        step = self.step(*early, ("clarification", "behaviour"))
+        self.assertEqual((step["new_topic_only"], step["allowed_topics"]), (True, ["education"]))
+        properties = provider._request_schema(self.turns(*early), True, True, step["allowed_topics"])["properties"]
+        self.assertEqual((properties["kind"]["enum"], properties["topic"]["enum"], properties["conflict"]["enum"]),
+                         (["new_topic", "off_topic"], ["education"], [""]))
+
+    def test_studies_are_asked_once_and_experience_is_never_assumed(self):
+        step = self.step(("new_topic", "education"), ("follow_up", "education"), ("follow_up", "education"))
+        self.assertFalse(step["studies_due"])
+        self.assertEqual(step["allowed_topics"], ["projects", "behaviour", "motivation", "contribution"])
+
+    def test_other_stages_and_a_chosen_focus_are_left_alone(self):
+        fest = (("follow_up", "projects"), ("follow_up", "projects"))
+        self.assertEqual(self.step(*fest, stage="working")["allowed_topics"],
+                         ["experience", "education", "behaviour", "motivation", "contribution"])
+        self.assertFalse(self.step(*fest, practice_focus="motivation")["studies_due"])
+
+    def test_a_clarification_keeps_the_topic_it_clarifies(self):
+        turns = self.turns(("follow_up", "projects"), ("follow_up", "projects"))
+        result = provider._check_next_question(
+            {"question": "What exactly did you run at the fest?", "kind": "clarification", "topic": "education",
+             "anchor_turn_id": "a3", "anchor_quote": "ran our college fest"},
+            {"next_step": next_step({"route": "auto"}, turns)}, turns)
+        self.assertEqual(result["topic"], "projects")
+
+    def test_the_fixed_fallback_asks_a_student_about_studies(self):
+        from services.interviews import fallback_question
+        question = fallback_question({"route": "auto"}, self.turns(("follow_up", "projects"), ("follow_up", "projects")))
+        self.assertIn("from your studies", question["question"])
+        self.assertEqual(question["topic"], "education")
 
 
 class OffTopicSchemaTest(unittest.TestCase):

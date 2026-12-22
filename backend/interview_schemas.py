@@ -55,6 +55,8 @@ class NextQuestion(BaseModel):
     model_config = ConfigDict(extra="forbid")
     # Any clash between the latest answer and the resume or earlier answers; empty when none.
     conflict: str = Field(default="", max_length=300)
+    # Kept on the question's turn: a student is owed a question on their studies.
+    career_stage: Literal["student", "working", "unclear"] = "unclear"
     question: str = Field(min_length=10, max_length=650)
     kind: Literal["follow_up", "clarification", "new_topic", "end_requested", "off_topic"]
     topic: Literal["education", "experience", "projects", "behaviour", "motivation", "contribution", "interests"]

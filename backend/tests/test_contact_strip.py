@@ -79,7 +79,7 @@ class NoResumeInterviewTest(interview_tests.InterviewApiTest):
         payload = {"request_id": str(uuid4()), "provider": "openai", "kind": "full", "consent": True, **changes}
         return await self.client.post("/interviews/sessions", json=payload, headers=self.headers)
 
-    async def test_full_openai_without_resume_is_repeatable_and_motivation_led(self):
+    async def test_full_openai_without_resume_is_repeatable_and_balanced(self):
         with patch.object(provider, "api_key", return_value="synthetic-key"):
             first, second = await self.start(question_limit=5), await self.start(question_limit=5)
             taster = await self.start(kind="taster")
@@ -87,7 +87,7 @@ class NoResumeInterviewTest(interview_tests.InterviewApiTest):
         self.assertEqual((first.status_code, second.status_code), (201, 201), first.text + second.text)
         body = first.json()
         self.assertEqual(body["kind"] if "kind" in body else body["context"]["kind"], "full")
-        self.assertEqual(body["context"]["practice_focus"], "motivation")
+        self.assertEqual(body["context"]["practice_focus"], "balanced")
         self.assertEqual(body["context"]["question_limit"], 5)
         self.assertEqual(body["transcript"][0]["text"], "Walk me through yourself, and why an MBA is the next step you want to take.")
         self.assertEqual(taster.status_code, 201)
