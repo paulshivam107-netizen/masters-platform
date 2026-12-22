@@ -197,9 +197,14 @@ export default function InterviewStudio({
   const startButton = useRef(null);
   const pathsRef = useRef(null);
   const practiceDisclosure = useRef(null);
+  const turnCount = session?.transcript.length;
   useEffect(() => {
-    if (session?.status === "active") transcriptEnd.current?.focus();
-  }, [session?.id, session?.status]);
+    // Runs after the new question (keyed by answer count) mounts, so focus lands on it, not the old one.
+    const question = transcriptEnd.current;
+    if (session?.status !== "active" || !question) return;
+    question.scrollIntoView?.({ block: "start" });
+    question.focus({ preventScroll: true });
+  }, [session?.id, session?.status, turnCount]);
   useEffect(() => {
     writeUserValue(user.id, "interview_preferences", {
       programme_name: setup.programme_name,
@@ -552,7 +557,6 @@ export default function InterviewStudio({
     draft.current = null;
     writeUserValue(user.id, draftKey(target.id), null);
     speechCache.current.clear();
-    transcriptEnd.current?.focus();
   };
   const submitAnswer = (event) => {
     event.preventDefault();
@@ -759,7 +763,7 @@ export default function InterviewStudio({
             <p className="studio-message" role="status">
               You have an interview in progress.{" "}
               <button
-                className="ws-btn ws-btn--ghost ws-btn--sm"
+                className="ws-btn ws-btn--primary ws-btn--sm"
                 onClick={() => {
                   openSession(resumable);
                   setResumable(null);
@@ -1004,7 +1008,8 @@ export default function InterviewStudio({
                   <button
                     ref={startButton}
                     type="submit"
-                    className="ws-btn ws-btn--primary studio-start"
+                    // With an interview in progress, Resume above is the main action.
+                    className={`ws-btn ${resumable ? "" : "ws-btn--primary "}studio-start`}
                     disabled={disabled}
                   >
                     {busy || (live ? "Start interview" : "Start practice")}{" "}
