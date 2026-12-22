@@ -30,7 +30,11 @@ test.describe('App smoke (authenticated)', () => {
     // First-run accounts (no interview, essay or application) have no New button.
     const create = page.getByTestId('header-create-button');
     await create.waitFor({ timeout: 10000 }).catch(() => {});
-    test.skip(!(await create.isVisible()), 'First-run test account');
+    if (!(await create.isVisible())) {
+      // First run hides Search along with New; check that instead of skipping.
+      await expect(page.getByTestId('global-search-input')).toHaveCount(0);
+      return;
+    }
     await page.getByTestId('header-create-button').click();
     await expect(page.getByTestId('create-essay-option')).toBeVisible();
     await expect(page.getByTestId('create-application-option')).toBeVisible();
