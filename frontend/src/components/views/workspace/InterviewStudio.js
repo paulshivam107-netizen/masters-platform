@@ -1324,8 +1324,12 @@ export default function InterviewStudio({
               >
                 <span className="ws-eyebrow">
                   <span aria-hidden="true" />
-                  {answers > 0 ? "Follow-up" : "Opening question"} · Question{" "}
-                  {answers + 1} of {session.question_limit}
+                  {answers === 0
+                    ? "Opening question"
+                    : question.kind === "new_topic"
+                      ? "New topic"
+                      : "Follow-up"}{" "}
+                  · Question {answers + 1} of {session.question_limit}
                 </span>
                 <h3>{question.text}</h3>
                 {session.provider === "demo" && answers > 0 && (

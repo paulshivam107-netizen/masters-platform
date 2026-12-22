@@ -56,7 +56,7 @@ STOP_REQUEST = re.compile(
 CLOSING_MESSAGE = "Of course, we will stop here. Thank you for practising today. Open the debrief whenever you are ready."
 
 # Instructions, schema and framing sent with every text call, beyond context + transcript.
-TEXT_OVERHEAD_CHARS = 8000
+TEXT_OVERHEAD_CHARS = 9000
 MAX_OUTPUT_TOKENS = {"answer": 800, "feedback": 2200}
 
 
@@ -112,12 +112,13 @@ def closing_turn(context, transcript):
 def fallback_question(context, transcript):
     """A fixed, route-appropriate new topic that has not been asked yet. No model call."""
     asked = {t["text"].strip().casefold() for t in transcript if t["role"] == "assistant"}
-    candidates = FALLBACK_QUESTIONS.get(context["route"], FALLBACK_QUESTIONS["auto"]) + list(context.get("resume_follow_ups") or []) + \
+    step = next_step(context, transcript)
+    # The "cat" list is written for students and opens with their studies.
+    route = "cat" if step["career_stage"] == "student" else context["route"]
+    candidates = FALLBACK_QUESTIONS.get(route, FALLBACK_QUESTIONS["auto"]) + list(context.get("resume_follow_ups") or []) + \
         ["What else would you like the panel to understand about you?"]
     question = next((q for q in candidates if q.strip().casefold() not in asked), candidates[-1])
-    step = next_step(context, transcript)
-    topic = next((topic for topic in step["priority_topics"] if topic not in step["covered_topics"]),
-                 step["priority_topics"][0])
+    topic = step["allowed_topics"][0]
     return {"question": question, "kind": "new_topic", "topic": topic, "anchor_turn_id": "", "anchor_quote": "",
             "fallback": True}
 

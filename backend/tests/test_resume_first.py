@@ -105,7 +105,9 @@ class ResumeFirstTest(unittest.IsolatedAsyncioTestCase):
         for _ in range(2):
             response = await self.post()
             self.assertEqual(response.status_code, 201, response.text)
-            self.assertEqual(response.json()["context"]["practice_focus"], "motivation")
+            self.assertEqual(response.json()["context"]["practice_focus"], "balanced")
+        response = await self.post(practice_focus="academics")  # the chosen focus is kept
+        self.assertEqual(response.json()["context"]["practice_focus"], "academics")
         # The workspace shows this question before the session exists, so it must match q1.
         caps = await self.client.get("/interviews/capabilities", headers=self.headers)
         self.assertEqual(caps.json()["first_question"], response.json()["transcript"][0]["text"])
@@ -227,7 +229,7 @@ class ResumeFirstTest(unittest.IsolatedAsyncioTestCase):
 
     # Prompt contract
     def test_prompt_v11_is_global_and_keeps_the_safety_rules(self):
-        self.assertEqual(provider.PROMPT_VERSION, "mba-interview-v14")
+        self.assertEqual(provider.PROMPT_VERSION, "mba-interview-v15")
         text = provider.INSTRUCTIONS
         self.assertNotIn("Indian MBA applicants", text)
         self.assertIn("MBA, executive MBA and Master in Management", text)

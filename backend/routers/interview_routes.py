@@ -107,8 +107,6 @@ def create_session(payload: InterviewCreate, user: User = Depends(interview_user
             except try_handoff.HandoffInvalid:
                 raise HTTPException(422, HANDOFF_EXPIRED) from None
     general = payload.provider == "openai" and not (payload.profile_set_id or payload.question_set_id)
-    if general and not taster:  # no résumé: same motivation-led plan and opening as the taster, but repeatable
-        payload.practice_focus = "motivation"
     application = None
     if payload.application_id:
         application = db.query(ApplicationTracker).filter_by(id=payload.application_id, user_id=user.id).first()

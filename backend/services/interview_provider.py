@@ -13,7 +13,7 @@ from services.interview_questions import follow_up_questions
 from services.interview_plan import make_plan, next_step
 from services.readiness import DIMENSIONS
 
-PROMPT_VERSION = "mba-interview-v14"
+PROMPT_VERSION = "mba-interview-v15"
 OFF_TOPIC_RETRY = "That didn't seem to answer the question, so let me ask it again:"
 MAX_AUDIO_BYTES = 3 * 1024 * 1024
 MAX_RECORDING_SECONDS = 120
@@ -155,7 +155,7 @@ def _structured(task, context, transcript, schema_class, max_tokens=None, instru
                               billing="charged", usage=usage) from None
 
 
-def _request_schema(transcript, move_on, beyond_limit=False):
+def _request_schema(transcript, move_on, new_topic_only=False, topics=None):
     """The strict output schema for one next-question call.
 
     ``conflict`` comes first so the model states any clash with the resume or earlier answers
@@ -170,11 +170,14 @@ def _request_schema(transcript, move_on, beyond_limit=False):
     # v13: one off_topic re-ask per answer; right after one, the interview must move on.
     last_assistant = next((t for t in reversed(transcript) if t["role"] == "assistant"), {})
     off_topic = [] if last_assistant.get("kind") == "off_topic" else ["off_topic"]
-    if beyond_limit:
+    if move_on and topics:
+        properties["topic"] = {"type": "string", "enum": topics}
+    if new_topic_only:
         # The one clarification allowed at the limit is used up: only a new topic remains (v10;
         # in v9 the model kept clarifying and every refusal was a billed retry).
         properties["kind"] = {"type": "string", "enum": ["new_topic"] + off_topic}
-        for field in ("anchor_turn_id", "anchor_quote"):
+        # A stated conflict would demand the clarification this step rules out, and fail the turn.
+        for field in ("conflict", "anchor_turn_id", "anchor_quote"):
             properties[field] = {"type": "string", "enum": [""]}
         return {**base, "properties": properties, "required": list(properties)}
     properties["kind"] = {"type": "string", "enum": (["new_topic", "clarification"] if move_on
@@ -197,7 +200,8 @@ def next_question(context, transcript):
         "A clarification MUST anchor to the latest answer: use it when that answer is vague, evasive or unclear. "
         "First fill conflict: if the latest answer conflicts with the resume or an earlier answer (a different title, "
         "team size, reports, dates, figures or who made a decision), state the conflict in one short sentence; "
-        "otherwise leave it empty. When conflict is not empty, kind MUST be clarification of the latest answer, "
+        "otherwise leave it empty. Set career_stage to student if they are studying, or have just finished a degree, "
+        "and have had no full-time job; working if they describe a full-time job; otherwise unclear. When conflict is not empty, kind MUST be clarification of the latest answer, "
         "politely naming both versions; never treat the new claim as fact or build a question on it. If the latest answer is real language but does not address the question asked at all (it is about "
         "something unrelated), use kind off_topic; the app then repeats the question word for word, so your question "
         "text is ignored and anchors stay empty. Examples of off_topic: chatting about a film, food, the weather or campus "
@@ -215,10 +219,16 @@ def next_question(context, transcript):
         "Follow the chosen focus; in balanced practice cover other priority topics when moving on. "
         "The optional question bank contains possible prompts, not a required sequence or claims about this applicant. "
         "Return only a question, without feedback or an example answer."
-        + (" next_step.move_on is TRUE: this branch is finished. Ask a new_topic question about a different "
-           "priority topic not yet covered, unless conflict is not empty or the latest answer is too vague to assess, "
-           "in which case ask one clarification of it; do not otherwise continue the previous story." if move_on else ""),
-        context, transcript, NextQuestion, max_tokens=800, schema=_request_schema(transcript, move_on, context["next_step"]["branch_depth"] > context["next_step"]["max_follow_ups"]),
+        + (" next_step.move_on is TRUE: this branch is finished. Ask a new_topic question about one of "
+           "next_step.allowed_topics, unless conflict is not empty or the latest answer is too vague to assess, "
+           "in which case ask one clarification of it; do not otherwise continue the previous story. "
+           "A new_topic question must stand on its own: never mention, or ask for more about, an event, project or example "
+           "already discussed." if move_on else "")
+        + (" The new topic is their studies: ask about a subject in their own degree, for example to explain one idea from "
+           "it in simple words or why it interests them. College events, clubs and teamwork are not studies."
+           if move_on and context["next_step"]["studies_due"] else ""),
+        context, transcript, NextQuestion, max_tokens=800, schema=_request_schema(
+            transcript, move_on, context["next_step"]["new_topic_only"], context["next_step"]["allowed_topics"]),
     )
     try:
         return _check_next_question(result, context, transcript), usage
@@ -248,6 +258,9 @@ def _check_next_question(result, context, transcript):
         if not last or target is None or not result["anchor_quote"].strip() or span is None:
             raise ProviderFailure("The follow-up could not be matched to your answer. Your answer is still here; please retry.")
         result["anchor_quote"] = span
+        if move_on:  # The schema only offered new topics; a clarification stays on the one just asked about.
+            asked = next((t for t in reversed(transcript) if t["role"] == "assistant"), {})
+            result["topic"] = asked.get("topic") or result["topic"]
     else:
         # Anchors carry no meaning here; rejecting would only waste a billed call.
         result["anchor_turn_id"] = result["anchor_quote"] = ""

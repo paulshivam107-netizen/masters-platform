@@ -41,6 +41,16 @@ def next_step(context, transcript):
         if turn.get("anchor_turn_id") and previous and turn["anchor_turn_id"] != previous.get("id"):
             break  # It returned to an earlier answer: that started a new branch.
     covered = list(dict.fromkeys(t["topic"] for t in transcript if t.get("topic")))
-    return {**plan, "branch_depth": depth, "covered_topics": covered,
-            "move_on": depth >= plan["max_follow_ups"],
-            "answers_remaining": max(0, context.get("question_limit", 5) - sum(t["role"] == "user" and not t.get("off_topic") for t in transcript))}
+    remaining = max(0, context.get("question_limit", 5) - sum(t["role"] == "user" and not t.get("off_topic") for t in transcript))
+    stage = next((t["career_stage"] for t in reversed(transcript) if t.get("career_stage", "unclear") != "unclear"), "unclear")
+    # Only a question that opened the topic counts: follow-ups about a college event get labelled "education" too.
+    studies_due = stage == "student" and plan["focus"] == "balanced" and not any(
+        t.get("kind") == "new_topic" and t.get("topic") == "education" for t in transcript)
+    uncovered = [topic for topic in plan["priority_topics"] if topic not in covered
+                 and not (topic == "experience" and stage == "student")]
+    return {**plan, "branch_depth": depth, "covered_topics": covered, "career_stage": stage, "studies_due": studies_due,
+            "allowed_topics": ["education"] if studies_due else uncovered or plan["priority_topics"],
+            "move_on": depth >= plan["max_follow_ups"] or (studies_due and remaining <= 2),
+            # No clarification left either: the allowance is used up, or this is the last chance to ask about studies.
+            "new_topic_only": depth > plan["max_follow_ups"] or (studies_due and remaining <= 1),
+            "answers_remaining": remaining}

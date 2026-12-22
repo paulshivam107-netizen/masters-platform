@@ -443,6 +443,25 @@ test("a stored active session shows a resume notice that opens it", async () => 
   expect(container.textContent).toContain("Resume me?");
 });
 
+test("a question that starts a new topic is not called a follow-up", async () => {
+  resumeStored();
+  api.getInterview.mockResolvedValue(
+    activeSession(
+      [
+        { id: "q1", role: "assistant", text: "Opening?" },
+        { id: "a1", role: "user", text: "My answer" },
+        { id: "q2", role: "assistant", text: "Next?", kind: "new_topic" },
+      ],
+      1,
+    ),
+  );
+  await render();
+  await tick(() => button("Resume your interview").click());
+  expect(
+    container.querySelector(".studio-question .ws-eyebrow").textContent,
+  ).toBe("New topic · Question 2 of 5");
+});
+
 test("after an answer, focus moves to the new question", async () => {
   liveWithQ1();
   const q1 = { id: "q1", role: "assistant", text: Q1 };
