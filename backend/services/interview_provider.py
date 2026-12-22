@@ -13,7 +13,7 @@ from services.interview_questions import follow_up_questions
 from services.interview_plan import make_plan, next_step
 from services.readiness import DIMENSIONS
 
-PROMPT_VERSION = "mba-interview-v13"
+PROMPT_VERSION = "mba-interview-v14"
 OFF_TOPIC_RETRY = "That didn't seem to answer the question, so let me ask it again:"
 MAX_AUDIO_BYTES = 3 * 1024 * 1024
 MAX_RECORDING_SECONDS = 120
@@ -287,9 +287,17 @@ def validate_feedback(result, transcript):
     if dropped:
         result["dropped_points"] = dropped
     levels, dropped = {}, 0
+    # The model breaks both of these rules when they are only in the prompt, so they are enforced here.
+    employed = result["described_employment"]
+    criticised = {point["dimension"] for point in result["improvements"]}
     for item in result["dimensions"]:
         if item["dimension"] in levels:
             continue
+        if item["dimension"] == "work_experience" and not employed:
+            levels["work_experience"] = _unassessed("work_experience")
+            continue
+        if item["level"] == "strong" and item["dimension"] in criticised:
+            item = {**item, "level": "partial"}
         span = None
         if item["level"] != "not_assessed" and item["turn_id"] in answers:
             span = find_quote(item["quote"], answers[item["turn_id"]], max_length=400)
@@ -327,6 +335,9 @@ def feedback(context, transcript):
         "the applicant's own answers or resume and a concrete way to practise it (for example, retell that example "
         "in 60 seconds with the decision, the alternative rejected and the result); never give generic advice such "
         "as 'provide more detail' or 'be specific'. "
+        "Set each improvement's dimension to the one area it criticises. Set described_employment to true only if "
+        "an answer describes the applicant's own paid job, internship or self-employment; running a college fest, "
+        "club or volunteer project is false. "
         "For academic or factual answers, avoid claiming correctness without reliable supplied reference material. "
         "Finally rate each dimension exactly once, in this order: motivation (why this degree, why now, goals, "
         "why this school), work_experience, academics, projects, communication (clarity and structure of the "
@@ -400,8 +411,10 @@ def demo_feedback(transcript):
     return {
         "summary": "Demo complete. These are fixed examples of the debrief format, not an AI assessment of your answers.",
         "strengths": [{**evidence, "observation": "Your answer is saved and can be revisited. Live feedback would assess the evidence in it."}],
-        "improvements": [{**evidence, "observation": "Example review prompt: can a listener identify your personal decision?", "suggestion": "Revisit your answer and check that the context, your action and the outcome are clear."}],
+        "improvements": [{**evidence, "observation": "Example review prompt: can a listener identify your personal decision?", "suggestion": "Revisit your answer and check that the context, your action and the outcome are clear.",
+                          "dimension": "communication"}],
         "next_exercise": "Repeat one answer in 90 seconds using a truthful example. This exercise is a fixed demo suggestion.",
+        "described_employment": False,
         # The demo never assesses, so it never produces a readiness score.
         "dimensions": [_unassessed(name) for name in DIMENSIONS],
     }

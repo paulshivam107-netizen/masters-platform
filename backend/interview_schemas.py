@@ -69,13 +69,18 @@ class FeedbackPoint(BaseModel):
     observation: str = Field(min_length=1, max_length=600)
 
 
+Dimension = Literal["motivation", "work_experience", "academics", "projects", "communication"]
+
+
 class Improvement(FeedbackPoint):
+    # The area it criticises; that area cannot also be rated strong.
+    dimension: Dimension
     suggestion: str = Field(min_length=1, max_length=600)
 
 
 class DimensionEvidence(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    dimension: Literal["motivation", "work_experience", "academics", "projects", "communication"]
+    dimension: Dimension
     # Evidence comes before the level so the model commits to a quote first; empty when not assessed.
     turn_id: str = Field(pattern=r"^(a([1-9]|1[0-6]))?$")
     quote: str = Field(max_length=400)
@@ -88,4 +93,6 @@ class InterviewFeedback(BaseModel):
     strengths: list[FeedbackPoint] = Field(min_length=1, max_length=2)
     improvements: list[Improvement] = Field(min_length=1, max_length=3)
     next_exercise: str = Field(min_length=1, max_length=700)
+    # Asked outright, before the levels: false leaves work_experience unassessed.
+    described_employment: bool
     dimensions: list[DimensionEvidence] = Field(min_length=5, max_length=5)

@@ -55,7 +55,25 @@ class DimensionEvidenceTest(unittest.TestCase):
 
     def report(self, dimensions):
         base = provider.demo_feedback(self.transcript)
-        return {**base, "dimensions": dimensions}
+        improvement = {**base["improvements"][0], "dimension": "academics"}
+        return {**base, "improvements": [improvement], "described_employment": True, "dimensions": dimensions}
+
+    def test_criticised_area_cannot_be_strong(self):
+        quote = {"turn_id": "a2", "quote": "I led the migration"}
+        report = self.report([{"dimension": d, **quote, "level": "strong"} for d in DIMENSIONS])
+        report["improvements"][0]["dimension"] = "motivation"
+        result = provider.validate_feedback(report, self.transcript)
+        self.assertEqual([d["level"] for d in result["dimensions"]], ["partial"] + ["strong"] * 4)
+
+    def test_no_job_described_leaves_work_experience_out_of_the_score(self):
+        quote = {"turn_id": "a2", "quote": "I led the migration"}
+        report = self.report([{"dimension": d, **quote, "level": "strong"} for d in DIMENSIONS])
+        report["described_employment"] = False
+        result = provider.validate_feedback(report, self.transcript)
+        levels = {d["dimension"]: d["level"] for d in result["dimensions"]}
+        self.assertEqual(levels["work_experience"], "not_assessed")
+        self.assertEqual(readiness(result)["assessed"], 4)
+        self.assertNotIn("dropped_levels", result)
 
     def test_unbacked_level_becomes_not_assessed(self):
         result = provider.validate_feedback(self.report([
