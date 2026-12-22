@@ -13,7 +13,7 @@ from services.interview_questions import follow_up_questions
 from services.interview_plan import make_plan, next_step
 from services.readiness import DIMENSIONS
 
-PROMPT_VERSION = "mba-interview-v17"
+PROMPT_VERSION = "mba-interview-v18"
 OFF_TOPIC_RETRY = "That didn't seem to answer the question, so let me ask it again:"
 MAX_AUDIO_BYTES = 3 * 1024 * 1024
 MAX_RECORDING_SECONDS = 120
@@ -155,7 +155,7 @@ def _structured(task, context, transcript, schema_class, max_tokens=None, instru
                               billing="charged", usage=usage) from None
 
 
-def _request_schema(transcript, move_on, new_topic_only=False, topics=None):
+def _request_schema(transcript, move_on, new_topic_only=False, topics=None, stay=False):
     """The strict output schema for one next-question call.
 
     ``conflict`` comes first so the model states any clash with the resume or earlier answers
@@ -180,9 +180,10 @@ def _request_schema(transcript, move_on, new_topic_only=False, topics=None):
         for field in ("conflict", "anchor_turn_id", "anchor_quote"):
             properties[field] = {"type": "string", "enum": [""]}
         return {**base, "properties": properties, "required": list(properties)}
+    # stay: the first answer on a topic, so no new topic yet and only that answer can be quoted.
     properties["kind"] = {"type": "string", "enum": (["new_topic", "clarification"] if move_on
-                          else ["follow_up", "clarification", "new_topic"]) + off_topic}
-    properties["anchor_turn_id"] = {"type": "string", "enum": [""] + (answers[-1:] if move_on else answers)}
+                          else ["follow_up", "clarification"] + ([] if stay else ["new_topic"])) + off_topic}
+    properties["anchor_turn_id"] = {"type": "string", "enum": [""] + (answers[-1:] if move_on or stay else answers)}
     return {**base, "properties": properties, "required": list(properties)}
 
 
@@ -226,11 +227,15 @@ def next_question(context, transcript):
            "in which case ask one clarification of it; do not otherwise continue the previous story. "
            "A new_topic question must stand on its own: never mention, or ask for more about, an event, project or example "
            "already discussed." if move_on else "")
+        + (" This is the first answer on this topic, so stay on it. If the answer is general, for example it names no "
+           "specific subject, decision, action or result, ask one clarification for exactly that missing detail; "
+           "otherwise ask a follow_up about a specific point in it." if context["next_step"]["stay_on_topic"] else "")
         + (" The new topic is their studies: ask about a subject in their own degree, for example to explain one idea from "
            "it in simple words or why it interests them. College events, clubs and teamwork are not studies."
            if move_on and context["next_step"]["studies_due"] else ""),
         context, transcript, NextQuestion, max_tokens=800, schema=_request_schema(
-            transcript, move_on, context["next_step"]["new_topic_only"], context["next_step"]["allowed_topics"]),
+            transcript, move_on, context["next_step"]["new_topic_only"], context["next_step"]["allowed_topics"],
+            context["next_step"]["stay_on_topic"]),
     )
     try:
         return _check_next_question(result, context, transcript), usage

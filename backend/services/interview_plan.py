@@ -1,4 +1,5 @@
 """Programme-aware practice plans; the applicant's answers determine the branches."""
+import re
 
 PLAN_VERSION = "resume-led-v2"
 FOCUS_TOPICS = {
@@ -27,6 +28,12 @@ def make_plan(route, focus):
     }
 
 
+# Someone who cannot or will not elaborate may be moved on at once; a missed phrase only costs one more question.
+CANNOT_ELABORATE = re.compile(
+    r"\b(do(n't| not) (know|remember|recall)|not sure|no idea|can('t|not) (say|share|discuss|remember|recall)"
+    r"|(rather|prefer) not|confidential|skip (this|that|it))\b", re.I)
+
+
 def next_step(context, transcript):
     plan = context.get("interview_plan") or make_plan(context["route"], context.get("practice_focus", "balanced"))
     depth = 0
@@ -48,9 +55,15 @@ def next_step(context, transcript):
         t.get("kind") == "new_topic" and t.get("topic") == "education" for t in transcript)
     uncovered = [topic for topic in plan["priority_topics"] if topic not in covered
                  and not (topic == "experience" and stage == "student")]
+    move_on = depth >= plan["max_follow_ups"] or (studies_due and remaining <= 2)
+    asked = next((t for t in reversed(transcript) if t["role"] == "assistant"), {})
+    answer = next((t["text"] for t in reversed(transcript) if t["role"] == "user"), "")
+    # The first answer on a topic always gets a follow-up: told only in the prompt, the model let vague answers go.
+    stay = (not move_on and asked.get("kind", "new_topic") == "new_topic"
+            and not CANNOT_ELABORATE.search(answer.replace("\u2019", "'")))
     return {**plan, "branch_depth": depth, "covered_topics": covered, "career_stage": stage, "studies_due": studies_due,
             "allowed_topics": ["education"] if studies_due else uncovered or plan["priority_topics"],
-            "move_on": depth >= plan["max_follow_ups"] or (studies_due and remaining <= 2),
+            "move_on": move_on, "stay_on_topic": stay,
             # No clarification left either: the allowance is used up, or this is the last chance to ask about studies.
             "new_topic_only": depth > plan["max_follow_ups"] or (studies_due and remaining <= 1),
             "answers_remaining": remaining}
