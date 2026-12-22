@@ -308,6 +308,8 @@ def feedback(context, transcript):
     context = {**context, "feedback_criteria": (context.get("interview_plan") or make_plan(context["route"], context.get("practice_focus", "balanced")))["criteria"]}
     result, usage = _structured(
         "Provide a short debrief with 1-2 strengths, 1-3 actionable improvements and one retry exercise. "
+        "Address the applicant directly in the second person (you, your) in every field; never write "
+        "'the candidate', 'the applicant' or 'they' about them. "
         "For EVERY strength/improvement, cite the exact user turn_id and an exact short verbatim quote "
         "from that answer: one continuous passage, never shortened with an ellipsis. A quote must genuinely "
         "support the observation. Calibrate the summary to "
@@ -328,13 +330,18 @@ def feedback(context, transcript):
         "For academic or factual answers, avoid claiming correctness without reliable supplied reference material. "
         "Finally rate each dimension exactly once, in this order: motivation (why this degree, why now, goals, "
         "why this school), work_experience, academics, projects, communication (clarity and structure of the "
-        "answers). For each, first choose the single quote that best shows the level (same quote rules as above), "
-        "then the level: strong = a specific example in the applicant's own words with their decision, reasoning "
-        "or result; partial = relevant but generic, vague or missing the applicant's own decision or result; "
+        "answers). work_experience covers only employment, including internships and self-employment; college "
+        "events, clubs and coursework go under projects, and work_experience is not_assessed when the applicant has "
+        "not discussed a job. For each, first choose the single quote that best shows the level (same quote rules "
+        "as above), then the level: strong = the standard of a well-prepared final interview: a specific example in "
+        "the applicant's own words with their decision, why they chose it over an alternative, and the result; "
+        "partial = relevant but generic or vague, or missing any one of the decision, the reasoning or the result; "
         "missing = the interviewer asked about it but the answer did not address it. Use not_assessed, with an "
         "empty turn_id and quote, when the interview did not cover it. Communication is assessed whenever there is "
         "at least one substantive answer. Judge only what was said in the answers, never the resume, and apply the "
-        "same standard regardless of background or work experience.",
+        "same standard regardless of background or work experience. A dimension that one of your improvements "
+        "criticises cannot be strong, and communication is strong only if the summary raises no clarity or structure "
+        "issue.",
         context, transcript, InterviewFeedback,
     )
     try:

@@ -434,9 +434,34 @@ test("a stored active session shows a resume notice that opens it", async () => 
     activeSession([{ id: "q1", role: "assistant", text: "Resume me?" }]),
   );
   await render();
-  expect(button("Start interview")).toBeDefined();
+  // Resume is the main action; Start drops to secondary so it is not mistaken for it.
+  expect(button("Resume your interview").className).toContain(
+    "ws-btn--primary",
+  );
+  expect(button("Start interview").className).not.toContain("ws-btn--primary");
   await tick(() => button("Resume your interview").click());
   expect(container.textContent).toContain("Resume me?");
+});
+
+test("after an answer, focus moves to the new question", async () => {
+  liveWithQ1();
+  const q1 = { id: "q1", role: "assistant", text: Q1 };
+  api.createInterview.mockResolvedValue(activeSession([q1]));
+  api.answerInterview.mockResolvedValue({
+    ...activeSession(
+      [
+        q1,
+        { id: "a1", role: "user", text: "My answer" },
+        { id: "q2", role: "assistant", text: "Why that choice?" },
+      ],
+      1,
+    ),
+    version: 3,
+  });
+  await render();
+  await typeFirst("My answer");
+  await tick(() => button("Send answer").click());
+  expect(document.activeElement.textContent).toContain("Why that choice?");
 });
 
 test("a not_an_answer 422 keeps the text and shows the message inline", async () => {
