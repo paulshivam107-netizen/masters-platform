@@ -133,8 +133,8 @@ class CallSiteTest(unittest.TestCase):
         transcript = [{"role": "assistant", "id": "q1", "text": "Tell me about it."},
                       {"role": "user", "id": "a1", "text": "I owned the client’s\nrollout end to end."}]
         point = {"turn_id": "a1", "quote": "client's rollout end to end.", "observation": "Ownership."}
-        result = {"summary": "Fine.", "strengths": [dict(point)], "improvements": [{**point, "suggestion": "Add numbers."}],
-                  "next_exercise": "Retry.", "dimensions": UNASSESSED}
+        result = {"summary": "Fine.", "strengths": [dict(point)], "improvements": [{**point, "suggestion": "Add numbers.", "dimension": "projects"}],
+                  "next_exercise": "Retry.", "described_employment": True, "dimensions": UNASSESSED}
         checked = provider.validate_feedback(result, transcript)
         for item in checked["strengths"] + checked["improvements"]:
             self.assertEqual(item["quote"], "client’s\nrollout end to end")
@@ -262,8 +262,8 @@ class PartialFeedbackTest(unittest.TestCase):
     def result(self, strengths, improvements):
         point = lambda q: {"turn_id": "a1", "quote": q, "observation": "Obs."}
         return {"summary": "Fine.", "strengths": [point(q) for q in strengths],
-                "improvements": [{**point(q), "suggestion": "Add numbers."} for q in improvements],
-                "next_exercise": "Retry.", "dimensions": UNASSESSED}
+                "improvements": [{**point(q), "suggestion": "Add numbers.", "dimension": "projects"} for q in improvements],
+                "next_exercise": "Retry.", "described_employment": True, "dimensions": UNASSESSED}
 
     def test_bad_improvement_dropped_rest_verbatim(self):
         checked = provider.validate_feedback(
