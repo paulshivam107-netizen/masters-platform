@@ -18,6 +18,7 @@ export default function TopControls({
   onCreateEssay,
   onCreateApplication,
   showCreate = true,
+  showSearch = true,
   notificationCount,
   onOpenNotifications,
   profileMenuRef,
@@ -61,24 +62,30 @@ export default function TopControls({
       <div className="ws-topbar__brand">
         <Brand compact to="/app/today" onClick={onGoHome} />
       </div>
-      <form className="ws-search" onSubmit={onGlobalSearchSubmit} role="search">
-        <SearchIcon />
-        <input
-          data-testid="global-search-input"
-          type="search"
-          value={globalSearch}
-          onChange={(event) => onGlobalSearchChange(event.target.value)}
-          placeholder="Search"
-          aria-label="Search schools or programmes"
-        />
-        <button
-          type="submit"
-          data-testid="global-search-submit"
-          aria-label="Search applications"
+      {showSearch && (
+        <form
+          className="ws-search"
+          onSubmit={onGlobalSearchSubmit}
+          role="search"
         >
-          ↵
-        </button>
-      </form>
+          <SearchIcon />
+          <input
+            data-testid="global-search-input"
+            type="search"
+            value={globalSearch}
+            onChange={(event) => onGlobalSearchChange(event.target.value)}
+            placeholder="Search"
+            aria-label="Search schools or programmes"
+          />
+          <button
+            type="submit"
+            data-testid="global-search-submit"
+            aria-label="Search applications"
+          >
+            ↵
+          </button>
+        </form>
+      )}
       <div className="ws-topbar__actions">
         <button
           type="button"

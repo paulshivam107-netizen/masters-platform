@@ -438,12 +438,16 @@ export default function LandingPage() {
               Questions come from your résumé. Follow-ups quote what you just
               said. A debrief shows what to fix next.
             </p>
+            <p className="lp-hero-note">
+              For IIM, ISB and XLRI interview rounds. Freshers welcome, no
+              résumé needed.
+            </p>
             <div className="lp-cta-row">
               <StartButton location="hero" />
               <TryLink />
             </div>
             <p className="lp-hero-note">
-              Free to use right now · Five questions · Résumé optional
+              Free to use right now · 5 questions, about 10 minutes
             </p>
           </div>
           <LiveInterview />

@@ -26,3 +26,10 @@ test("a page with its own add button can drop the top-bar New, and keeps the acc
   expect(out).not.toContain('data-testid="header-create-button"');
   expect(out).toContain('data-testid="profile-menu-trigger"');
 });
+
+test("first run drops Search", () => {
+  expect(html({})).toContain('data-testid="global-search-input"');
+  expect(html({ showSearch: false })).not.toContain(
+    'data-testid="global-search-input"',
+  );
+});
