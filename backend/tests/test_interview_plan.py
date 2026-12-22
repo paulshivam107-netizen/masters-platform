@@ -273,6 +273,42 @@ class TopicBreadthTest(unittest.TestCase):
         self.assertEqual(question["topic"], "education")
 
 
+class StayOnTopicTest(unittest.TestCase):
+    """v18: the first answer on a topic is always followed up, unless the applicant cannot elaborate."""
+    VAGUE = "It was a good course and I learned a lot of things from it."
+
+    def step(self, *answers, **context):
+        return next_step({"route": "auto", "question_limit": 5, **context}, answered(*answers))
+
+    def test_first_answer_on_a_topic_cannot_be_dropped(self):
+        turns = answered("I ran a warehouse.", self.VAGUE)
+        output = {"conflict": "", "career_stage": "working", "kind": "clarification", "topic": "education",
+                  "question": "Which one subject from that course do you use at work?",
+                  "anchor_turn_id": "a2", "anchor_quote": "learned a lot of things"}
+        body, (result, _) = NextQuestionRequestTest.sent(self, turns, output)
+        properties = body["text"]["format"]["schema"]["properties"]
+        self.assertEqual(properties["kind"]["enum"], ["follow_up", "clarification", "off_topic"])
+        self.assertEqual(properties["anchor_turn_id"]["enum"], ["", "a2"])
+        self.assertIn("first answer on this topic", body["instructions"])
+        self.assertEqual(result["kind"], "clarification")
+
+    def test_opening_answer_counts_as_a_first_answer(self):
+        self.assertTrue(self.step(self.VAGUE)["stay_on_topic"])
+
+    def test_someone_who_cannot_elaborate_is_moved_on(self):
+        for text in ("I don't know.", "I don\u2019t remember much of it.", "I'd rather not say.", "That is confidential."):
+            self.assertFalse(self.step("I ran a warehouse.", text)["stay_on_topic"], text)
+
+    def test_later_answers_and_required_moves_are_left_alone(self):
+        turns = answered("I ran a warehouse.", self.VAGUE)
+        for kind in ("follow_up", "clarification", "off_topic"):
+            turns[2]["kind"] = kind
+            self.assertFalse(next_step({"route": "auto"}, turns)["stay_on_topic"], kind)
+        turns[2].update(kind="new_topic", career_stage="student")  # studies still owed with two questions left
+        step = next_step({"route": "auto", "question_limit": 4}, turns)
+        self.assertEqual((step["move_on"], step["stay_on_topic"]), (True, False))
+
+
 class OffTopicSchemaTest(unittest.TestCase):
     def test_no_second_consecutive_off_topic(self):
         turns = answered("Do you know about hostels?", "Still talking about hostels.")
