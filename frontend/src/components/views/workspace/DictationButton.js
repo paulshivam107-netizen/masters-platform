@@ -14,13 +14,13 @@ export const appendTranscript = (current, text, limit = 3000) => {
   return (base ? `${base} ${addition}` : addition).slice(0, limit);
 };
 
-// Dictation for the typed answer box. It reuses the interview recorder and the
+// Records a spoken answer into the typed answer box. It reuses the interview recorder and the
 // backend transcription route, which enforces the quota and cost caps.
 export default function DictationButton({
   sessionId,
   version,
   available,
-  unavailableReason = "Dictation needs live AI",
+  unavailableReason = "Recording needs live AI",
   disabled = false,
   maxSeconds,
   maxBytes,
@@ -87,7 +87,7 @@ export default function DictationButton({
   const reason = !available
     ? unavailableReason
     : !audio.supported
-      ? "Dictation is not supported in this browser"
+      ? "Recording is not supported in this browser"
       : "";
   const state = audio.recording
     ? "recording"
@@ -99,7 +99,7 @@ export default function DictationButton({
           ? "error"
           : "idle";
   const label = {
-    idle: "Dictate",
+    idle: "Record answer",
     requesting: "Waiting for microphone…",
     recording: "Stop",
     transcribing: "Transcribing…",
@@ -124,7 +124,7 @@ export default function DictationButton({
     <div className={`wi-dictate is-${state}`} data-testid="dictation">
       <button
         type="button"
-        className="ws-btn ws-btn--ghost ws-btn--sm wi-dictate__btn"
+        className="ws-btn ws-btn--sm wi-dictate__btn"
         aria-pressed={audio.recording}
         aria-disabled={
           state === "transcribing" || state === "requesting" ? true : undefined

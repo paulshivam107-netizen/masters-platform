@@ -428,8 +428,11 @@
 .wi-studio .studio-conversation form {
   gap: 16px;
 }
+/* Starts short so Send stays on screen, then grows with the answer where the browser supports it. */
 .wi-studio .studio-conversation textarea {
-  min-height: 180px;
+  min-height: 112px;
+  max-height: 50vh;
+  field-sizing: content;
   font-size: 16px;
   line-height: 1.6;
 }
@@ -452,9 +455,6 @@
 }
 .wi-studio .studio-conversation--first .studio-question h3 {
   font-size: clamp(19px, 1.9vw, 22px);
-}
-.wi-studio .studio-conversation--first textarea {
-  min-height: 112px;
 }
 
 /* microphone states: idle, requesting, recording, unsupported */
@@ -1300,7 +1300,9 @@
   animation-delay: 90ms;
 }
 .wi-progress__dots i {
-  transition: background-color var(--motion-base) var(--ease-out), opacity var(--motion-base) var(--ease-out);
+  transition:
+    background-color var(--motion-base) var(--ease-out),
+    opacity var(--motion-base) var(--ease-out);
 }
 
 /* ---------- Résumé-first call to action ---------- */
@@ -1372,7 +1374,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  margin: 8px 0 12px;
 }
 .wi-dictate__btn {
   gap: 8px;

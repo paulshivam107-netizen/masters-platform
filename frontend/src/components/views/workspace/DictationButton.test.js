@@ -67,9 +67,9 @@ afterEach(() => {
   container.remove();
 });
 
-test("idle shows Dictate and starts recording with the capability limits", async () => {
+test("idle shows Record answer and starts recording with the capability limits", async () => {
   await render(props());
-  expect(button().textContent).toContain("Dictate");
+  expect(button().textContent).toContain("Record answer");
   expect(button().getAttribute("aria-pressed")).toBe("false");
   expect(hookArgs.maxSeconds).toBe(90);
   expect(hookArgs.maxBytes).toBe(1000);
@@ -80,7 +80,7 @@ test("idle shows Dictate and starts recording with the capability limits", async
 test("unavailable (demo) is disabled with a reason", async () => {
   await render(props({ available: false }));
   expect(button().disabled).toBe(true);
-  expect(container.textContent).toContain("Dictation needs live AI");
+  expect(container.textContent).toContain("Recording needs live AI");
 });
 
 test("unsupported browser is disabled with a reason", async () => {
@@ -120,7 +120,7 @@ test("transcript is handed back while transcribing is announced", async () => {
   expect(api.transcribeInterview.mock.calls[0][2].expected_version).toBe(4);
   await act(async () => finish({ text: "I led a team." }));
   expect(p.onTranscript).toHaveBeenCalledWith("I led a team.");
-  expect(button().textContent).toContain("Dictate");
+  expect(button().textContent).toContain("Record answer");
   expect(p.onActiveChange).toHaveBeenLastCalledWith(false);
 });
 
