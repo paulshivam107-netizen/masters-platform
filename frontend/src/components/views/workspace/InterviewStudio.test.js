@@ -937,17 +937,47 @@ test("Answer by speaking starts the interview at once and is recorded", async ()
     activeSession([{ id: "q1", role: "assistant", text: Q1 }]),
   );
   trackEvent.mockClear();
+  const focus = jest.spyOn(HTMLElement.prototype, "focus");
   await render();
   await tick(() => button("Answer by speaking").click());
   expect(api.createInterview).toHaveBeenCalledTimes(1);
   expect(api.answerInterview).not.toHaveBeenCalled();
   expect(firstQuestion()).toBeNull();
   expect(container.querySelector("#studio-answer")).not.toBeNull();
-  expect(document.activeElement.className).toContain("wi-dictate__btn");
+  const record = container.querySelector(".wi-dictate__btn");
+  expect(document.activeElement).toBe(record);
+  // The question must stay on screen: no scrolling to the button, which comes before the answer box.
+  expect(focus).toHaveBeenLastCalledWith({ preventScroll: true });
+  focus.mockRestore();
+  expect(
+    record.compareDocumentPosition(container.querySelector("#studio-answer")) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
   expect(trackEvent.mock.calls.map(([name]) => name)).toEqual([
     "first_question_shown",
     "first_question_speak_chosen",
   ]);
+  restore();
+});
+
+test("Answer by speaking keeps question 1 up while starting and after a failure", async () => {
+  const restore = withRecording();
+  liveWithQ1();
+  api.interviewError.mockResolvedValue("We could not reach the service.");
+  let fail;
+  api.createInterview.mockReturnValue(
+    new Promise((_, reject) => {
+      fail = reject;
+    }),
+  );
+  await render();
+  await tick(() => button("Answer by speaking").click());
+  expect(firstQuestion()).not.toBeNull();
+  expect(container.querySelector(".studio-paths")).toBeNull();
+  await tick(() => fail(new Error("offline")));
+  expect(firstQuestion()).not.toBeNull();
+  expect(container.querySelector('[role="alert"]')).not.toBeNull();
+  expect(button("Answer by speaking").disabled).toBe(false);
   restore();
 });
 

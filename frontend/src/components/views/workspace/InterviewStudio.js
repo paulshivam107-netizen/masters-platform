@@ -521,14 +521,14 @@ export default function InterviewStudio({
     event.preventDefault();
     if (!answer.trim()) return;
     trackFirst("first_answer_sent");
+    speakRequested.current = false; // typed after a failed "Answer by speaking"
     startWith({ setup, question: null, profile: null }, answer);
   };
-  // Dictation needs a session, so speaking starts the interview now; question 1 then shows with the mic.
+  // Recording needs a session, so speaking starts the interview now. This screen stays up until it opens.
   const speakRequested = useRef(false);
   const speakFirst = () => {
     trackFirst("first_question_speak_chosen");
     speakRequested.current = true;
-    setFirstRunDone(true);
     startWith({ setup, question: null, profile: null });
   };
   const switchToResume = () => {
@@ -665,7 +665,8 @@ export default function InterviewStudio({
   const waitingForHistory = Boolean(
     live && capabilities.first_question && firstVisit === null,
   );
-  // After "Answer by speaking", bring the Dictate button on screen and focus it once the session opens.
+  // After "Answer by speaking", focus the record button once the session opens. It sits right under
+  // the question, so the page must not scroll past the question to reach it.
   useEffect(() => {
     if (!speakRequested.current || !session?.id || busy) return; // disabled while busy
     const button = document.querySelector(
@@ -673,8 +674,7 @@ export default function InterviewStudio({
     );
     if (!button) return;
     speakRequested.current = false;
-    button.scrollIntoView?.({ block: "center" });
-    button.focus();
+    button.focus({ preventScroll: true });
   }, [session?.id, busy]);
   useEffect(() => {
     if (!firstRun) return;
@@ -1391,32 +1391,6 @@ export default function InterviewStudio({
                     </small>
                   </div>
                 )}
-                <div className="ws-field">
-                  <label htmlFor="studio-answer">
-                    {session.mode === "voice"
-                      ? "Review your transcript or type an answer"
-                      : "Your answer"}
-                  </label>
-                  <textarea
-                    id="studio-answer"
-                    data-testid="interview-answer"
-                    maxLength={3000}
-                    rows={7}
-                    value={answer}
-                    disabled={disabled}
-                    onChange={(event) => updateAnswer(event.target.value)}
-                    placeholder="Take your time. Use a specific example and explain your own contribution."
-                  />
-                  {guard && (
-                    <p className="studio-message error" role="alert">
-                      {guard}
-                    </p>
-                  )}
-                  <small className="studio-char-count">
-                    {answer.length}/3,000 characters · Unsent draft stays in
-                    this browser
-                  </small>
-                </div>
                 {session.mode !== "voice" && (
                   <DictationButton
                     sessionId={session.id}
@@ -1432,6 +1406,32 @@ export default function InterviewStudio({
                     }
                   />
                 )}
+                <div className="ws-field">
+                  <label htmlFor="studio-answer">
+                    {session.mode === "voice"
+                      ? "Review your transcript or type an answer"
+                      : "Your answer"}
+                  </label>
+                  <textarea
+                    id="studio-answer"
+                    data-testid="interview-answer"
+                    maxLength={3000}
+                    rows={4}
+                    value={answer}
+                    disabled={disabled}
+                    onChange={(event) => updateAnswer(event.target.value)}
+                    placeholder="Take your time. Use a specific example and explain your own contribution."
+                  />
+                  {guard && (
+                    <p className="studio-message error" role="alert">
+                      {guard}
+                    </p>
+                  )}
+                  <small className="studio-char-count">
+                    {answer.length}/3,000 characters · Unsent draft stays in
+                    this browser
+                  </small>
+                </div>
                 <div className="studio-actions">
                   <button
                     className="ws-btn ws-btn--primary"
